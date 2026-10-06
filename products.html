@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제품 — 랩241</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="products">
+<header id="site-head"></header>
+<main>
+<section class="ph"><div class="wrap">
+<nav class="crumb"><a href="index.html" data-en="Home">홈</a><span>/</span><span data-en="Products">제품</span></nav>
+<div class="ph-grid"><h1 class="ph-t" data-en="Products">제품</h1><p class="lede" data-en="Hardware, software and platforms — developed and manufactured by Lab241. Filter by family or category.">녹화 장비부터 소프트웨어, 영상 플랫폼까지 랩241이 직접 개발·생산합니다. 분류별로 찾아보세요.</p></div>
+</div></section>
+<section class="wrap"><div class="plist"><aside class="side" data-r="side"></aside><div><div class="catd" data-r="head"></div><div class="rgrid c3" data-r="grid"></div></div></div></section>
+</main>
+<footer id="site-foot"></footer>
+<script src="data.js"></script>
+<script src="site.js"></script>
+<script>
+(() => { const L = LAB, T = L.T, q = new URLSearchParams(location.search);
+let sel = q.get('cat') ? 'cat:'+q.get('cat') : q.get('fam') ? 'fam:'+q.get('fam') : 'all';
+const put = (r,h) => document.querySelector(`[data-r="${r}"]`).innerHTML = h;
+const n = c => L.products.filter(p=>p.cat===c).length;
+function draw() {
+  put('side', `<button class="all${sel==='all'?' on':''}" data-s="all">${T({ko:'전체 제품',en:'All products'})} <span class="cnt">${L.products.length}</span></button>` + L.fams.map(f => `<button class="grp${sel==='fam:'+f.id?' on':''}" data-s="fam:${f.id}">${T(f.t)}</button>` + f.cats.map(c => `<button class="${sel==='cat:'+c?'on':''}" data-s="cat:${c}">${T(L.cats[c].t)} <span class="cnt">${n(c)}</span></button>`).join('')).join(''));
+  const [k,v] = sel.split(':');
+  const list = L.products.filter(p => k==='all' || (k==='cat' && p.cat===v) || (k==='fam' && L.fams.find(f=>f.id===v).cats.includes(p.cat)));
+  const title = k==='all' ? T({ko:'전체 제품',en:'All products'}) : k==='cat' ? T(L.cats[v].t) : T(L.fams.find(f=>f.id===v).t);
+  const desc = k==='cat' ? T(L.cats[v].d) : '';
+  put('head', `<div><h2 class="h2">${title} <span class="muted fw-regular">${list.length}</span></h2>${desc?`<p class="small text-body measure mt-2">${desc}</p>`:''}</div><a class="btn btn-secondary" href="support.html#inquiry">${T({ko:'견적 문의',en:'Request a quote'})}</a>`);
+  put('grid', list.map(L.prodCell).join(''));
+}
+L.render(draw);
+document.addEventListener('click', e => { const b = e.target.closest('.side button'); if (!b) return; sel = b.dataset.s; const [k,v]=sel.split(':'); history.replaceState(null,'', k==='all'?'products.html':`products.html?${k}=${v}`); draw(); });
+})();
+</script>
+</body>
+</html>

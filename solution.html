@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>솔루션 — 랩241</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="solutions">
+<header id="site-head"></header>
+<main data-r="page"></main>
+<footer id="site-foot"></footer>
+<script src="data.js"></script>
+<script src="site.js"></script>
+<script>
+(() => { const L = LAB, T = L.T; let id = new URLSearchParams(location.search).get('id'); if (!L.solutions[id]) id = 'debriefing';
+const s = L.solutions[id], m = L.markets.find(x => x.id === s.market), arw = L.ico('arrow');
+L.render(() => {
+  document.title = T(s.t) + ' — 랩241';
+  const others = Object.keys(L.solutions);
+  document.querySelector('[data-r="page"]').innerHTML = `
+<section class="ph"><div class="wrap"><nav class="crumb"><a href="index.html">${T({ko:'홈',en:'Home'})}</a><span>/</span><span>${T({ko:'솔루션',en:'Solutions'})}</span><span>/</span><span>${T(m.t)}</span></nav>
+<div class="ph-grid"><div><span class="k">${T(m.t)}</span><h1 class="ph-t">${T(s.t)}</h1></div><div class="stack"><p class="lede">${T(s.d)}</p><div class="row"><a class="btn btn-primary btn-lg" href="support.html?s=${id}#inquiry">${T({ko:'도입 상담',en:'Talk to us'})} ${arw}</a></div></div></div></div>
+<div class="wrap"><nav class="tabs">${L.markets.map(mk=>mk.sols.map(k=>`<a href="solution.html?id=${k}" class="${k===id?'on':''}">${T(L.solutions[k].t)}</a>`).join('')).join('')}</nav></div></section>
+<section class="wrap mt-12"><div class="img band grayscale">${L.img(s.img,T(s.t))}</div></section>
+<section class="sec"><div class="wrap"><div class="shd"><div><span class="k">Features</span><h2 class="h2">${T({ko:'무엇이 다른가',en:'What sets it apart'})}</h2></div></div>
+<div class="rgrid ${s.feats.length>4?'c4':'c'+Math.min(s.feats.length,4)}">${s.feats.map(([h,d],i)=>`<div class="cell"><span class="code">${String(i+1).padStart(2,'0')}</span><div class="h4">${T(h)}</div><p class="small">${T(d)}</p></div>`).join('')}</div></div></section>
+${s.steps?`<section class="sec rule"><div class="wrap"><div class="shd"><div><span class="k">Process</span><h2 class="h2">${T({ko:'시뮬레이션 학습 3단계',en:'Three stages of simulation learning'})}</h2></div></div><div class="steps">${s.steps.map((st,i)=>`<div><div class="stat-n">0${i+1}</div><div class="h3 mt-4">${T(st)}</div></div>`).join('')}</div></div></section>`:''}
+${s.diagram?`<section class="sec rule"><div class="wrap"><div class="shd"><div><span class="k">Architecture</span><h2 class="h2">${T({ko:'구성도',en:'System diagram'})}</h2></div></div><div class="img wide contain"><img src="${s.diagram}" alt="" class="grayscale"></div></div></section>`:''}
+${s.rooms?`<section class="sec rule"><div class="wrap"><div class="shd"><div><span class="k">Installation</span><h2 class="h2">${T({ko:'구축사례 — 성인 간호학',en:'Installation — adult nursing'})}</h2></div></div><div class="rgrid c3">${s.rooms.map(([n,src])=>`<figure class="cell"><div class="img grayscale">${L.img(src,T(n))}</div><figcaption class="h4">${T(n)}</figcaption></figure>`).join('')}</div></div></section>`:''}
+<section class="sec rule"><div class="wrap"><div class="shd"><div><span class="k">Products</span><h2 class="h2">${T({ko:'구성 제품',en:'What’s in it'})}</h2></div><a class="btn btn-ghost more" href="products.html">${T({ko:'전체 제품',en:'All products'})} ${arw}</a></div><div class="rgrid c4">${s.prods.map(p=>L.prodCell(L.prod(p))).join('')}</div></div></section>
+<section class="poster"><div class="wrap"><h2 class="disp disp-sm">${T({ko:'공간에 맞춘 구성안을',en:'Get a layout'})}<span class="l">${T({ko:'받아보세요.',en:'for your room.'})}</span></h2><div class="row mt-10"><a class="btn btn-paper btn-lg" href="support.html?s=${id}#inquiry">${T({ko:'도입 상담',en:'Talk to us'})} ${arw}</a><a class="btn btn-line btn-lg" href="cases.html">${T({ko:'구축사례 보기',en:'See projects'})}</a></div></div></section>`;
+});
+})();
+</script>
+</body>
+</html>

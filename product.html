@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제품 상세 — 랩241</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="products">
+<header id="site-head"></header>
+<main data-r="page"></main>
+<footer id="site-foot"></footer>
+<script src="data.js"></script>
+<script src="site.js"></script>
+<script>
+(() => { const L = LAB, T = L.T, id = new URLSearchParams(location.search).get('id') || 'LABYII';
+const p = L.prod(id) || L.prod('LABYII'), D = L.detail[p.id], cat = L.cats[p.cat];
+const fam = L.fams.find(f => f.cats.includes(p.cat));
+const sols = Object.entries(L.solutions).filter(([k,s]) => s.prods.includes(p.id));
+const arw = L.ico('arrow');
+document.title = p.name + ' — 랩241';
+L.render(() => {
+  const imgs = D ? D.imgs : [p.img];
+  const sibs = L.products.filter(x => x.cat === p.cat);
+  document.querySelector('[data-r="page"]').innerHTML = `
+<div class="wrap"><nav class="crumb mt-8"><a href="index.html">${T({ko:'홈',en:'Home'})}</a><span>/</span><a href="products.html">${T({ko:'제품',en:'Products'})}</a><span>/</span><a href="products.html?fam=${fam.id}">${T(fam.t)}</a><span>/</span><a href="products.html?cat=${p.cat}">${T(cat.t)}</a></nav>
+<div class="pd"><div class="gal"><div class="img grayscale">${L.img(imgs[0],p.name,p.fallback)}</div>${imgs.length>1?`<div class="thumbs">${imgs.map((s,i)=>`<button type="button" class="grayscale${i?'':' on'}" data-src="${s}">${L.img(s,'')}</button>`).join('')}</div>`:''}</div>
+<div class="info"><span class="k m-0">${T(cat.t)}</span><h1 class="ph-t">${p.name}</h1><p class="h3 fw-medium">${T(D?D.head:p.d)}</p><p class="lede">${T(cat.d)}</p>
+${sibs.length>1?`<div><div class="small mb-2">${T({ko:'같은 카테고리',en:'In this category'})}</div><div class="sibs">${sibs.map(s=>`<a href="product.html?id=${s.id}" class="${s.id===p.id?'on':''}">${s.name}</a>`).join('')}</div></div>`:''}
+<div class="row"><a class="btn btn-primary btn-lg" href="support.html?p=${p.id}#inquiry">${T({ko:'견적 문의',en:'Request a quote'})} ${arw}</a><a class="btn btn-secondary btn-lg" href="#">${T({ko:'카탈로그 PDF',en:'Catalog PDF'})} ${L.ico('download')}</a></div></div></div></div>
+${D ? `<section class="sec rule"><div class="wrap"><div class="shd"><div><span class="k">Highlights</span><h2 class="h2">${T({ko:'핵심 기능',en:'Key features'})}</h2></div></div>
+<div class="rgrid c3">${D.hi.map(([h,d],i)=>`<div class="cell"><span class="code">${String(i+1).padStart(2,'0')}</span><div class="h4">${h}</div><p class="small">${T(d)}</p></div>`).join('')}</div></div></section>
+<section class="wrap ex-list">${D.ex.map(([h,d,src])=>`<div class="ex"><div><h3 class="h2 h2-sm">${T(h)}</h3><p class="lede mt-4">${T(d)}</p></div><div class="img grayscale">${L.img(src,T(h))}</div></div>`).join('')}</section>
+<section class="sec rule" id="spec"><div class="wrap spec"><div><span class="k">Specifications</span><h2 class="h2">${T({ko:'제품 사양',en:'Specifications'})}</h2><p class="small mt-4">${T({ko:'사양은 예고 없이 변경될 수 있습니다.',en:'Specifications may change without notice.'})}</p></div><dl class="dl">${D.spec.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></div></section>`
+ : `<section class="sec rule"><div class="wrap spec"><div><span class="k">Specifications</span><h2 class="h2">${T({ko:'제품 사양',en:'Specifications'})}</h2></div><div class="panel"><p class="lede">${T({ko:'이 제품의 상세 페이지는 LABY-II 상세 템플릿과 같은 구조(핵심 기능 · 기능 설명 · 사양표)로 확장됩니다.',en:'This page extends the LABY-II detail template: key features, explainers and a spec table.'})}</p><a class="btn btn-ghost mt-4" href="product.html?id=LABYII">${T({ko:'LABY-II 상세 보기',en:'See LABY-II'})} ${arw}</a></div></div></section>`}
+${sols.length?`<section class="sec rule"><div class="wrap"><div class="shd"><div><span class="k">${T({ko:'적용 솔루션',en:'Used in'})}</span><h2 class="h2">${T({ko:'이 제품이 쓰이는 곳',en:'Where it’s used'})}</h2></div></div><div class="rgrid c3">${sols.map(([k,s])=>`<a class="cell" href="solution.html?id=${k}"><div class="img wide grayscale">${L.img(s.img,T(s.t))}</div><div class="h4">${T(s.t)}</div><p class="small">${T(s.d)}</p><span class="arw">${T({ko:'솔루션 보기',en:'View solution'})} ${arw}</span></a>`).join('')}</div></div></section>`:''}
+<section class="poster"><div class="wrap"><h2 class="disp disp-sm">${T({ko:'구성과 견적,',en:'Configuration and quote,'})}<span class="l">${T({ko:'하루 안에 회신드립니다.',en:'back within one day.'})}</span></h2><div class="row mt-10"><a class="btn btn-paper btn-lg" href="support.html?p=${p.id}#inquiry">${T({ko:'문의하기',en:'Contact sales'})} ${arw}</a><a class="btn btn-line btn-lg" href="tel:0262653385">02-6265-3385</a></div></div></section>`;
+});
+document.addEventListener('click', e => { const b = e.target.closest('.thumbs button'); if (!b) return; document.querySelector('.gal .img img').src = b.dataset.src; document.querySelectorAll('.thumbs button').forEach(x => x.classList.toggle('on', x === b)); });
+})();
+</script>
+</body>
+</html>
