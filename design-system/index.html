@@ -26,6 +26,7 @@
   --muted: #5F5E60;
   --outline: #D8D6D0;          --outline-strong: #1D1D1F;
   --accent-text: #9E6100;
+  --logo-ink: #575757;
   --band: #1D1D1F;             --on-band: #FAFAF8;
 
   /* typography */
@@ -55,6 +56,7 @@
   --muted: #ACAAAD;
   --outline: #38383C;          --outline-strong: #F5F5F3;
   --accent-text: #F39800;
+  --logo-ink: #F5F5F3;
   --band: #0E0E10;             --on-band: #F5F5F3;
 }
 
@@ -106,13 +108,29 @@ a { color: inherit; }
 }
 .head .wrap { display: flex; align-items: center; gap: var(--sp-lg); height: 64px; }
 .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.logo-mark { width: 22px; height: 22px; border: 3px solid var(--accent); border-radius: 6px; }
-.logo b { font: 700 16px/1 var(--font-sans); letter-spacing: -.3px; }
 .logo span { font: 500 12px/1 var(--font-num); color: var(--muted); letter-spacing: .2px; }
 .toc { display: flex; gap: var(--sp-lg); margin-left: auto; }
 .toc a { text-decoration: none; font: 500 13px/18px var(--font-sans); color: var(--muted); transition: color var(--t-state); }
 .toc a:hover { color: var(--on-surface); }
 @media (max-width: 980px) { .toc { display: none; } .theme-btn { margin-left: auto; } }
+
+.logo-svg { height: 26px; width: auto; color: var(--logo-ink); display: block; }
+.logo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-lg); }
+@media (max-width: 760px) { .logo-grid { grid-template-columns: 1fr; } }
+.logo-tile { border: 1px solid var(--outline); border-radius: var(--r-lg); padding: var(--sp-2xl) var(--sp-xl) var(--sp-lg); display: flex; flex-direction: column; gap: var(--sp-xl); }
+.logo-tile .art { min-height: 120px; display: grid; place-items: center; }
+.logo-tile .art svg { width: min(320px, 100%); height: auto; }
+.logo-tile .cap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font: 500 13px/18px var(--font-sans); }
+.logo-tile .cap code { font: 500 12px/16px var(--font-num); opacity: .7; }
+.logo-tile.on-light { background: #FAFAF8; color: #575757; }
+.logo-tile.on-dark { background: #161618; color: #F5F5F3; border-color: #38383C; }
+.logo-tile.on-alt { background: #F1F0EC; color: #575757; }
+.logo-tile.on-accent { background: #F39800; color: #1D1D1F; border-color: transparent; }
+.clear { position: relative; display: inline-block; padding: 24px; outline: 1px dashed var(--accent); outline-offset: -1px; background: repeating-linear-gradient(45deg, transparent 0 6px, color-mix(in srgb, var(--accent) 12%, transparent) 6px 7px); }
+.clear svg { display: block; width: 240px; height: auto; background: #FAFAF8; }
+.logo-rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-lg); margin-top: var(--sp-2xl); }
+@media (max-width: 760px) { .logo-rules { grid-template-columns: 1fr; } }
+.logo-rules .stat svg { height: 40px; width: auto; color: var(--logo-ink); margin-bottom: 12px; }
 
 /* 섹션 */
 .sec { padding: var(--sp-section) 0; border-top: 1px solid var(--outline); }
@@ -307,12 +325,13 @@ button.chip:hover { border-color: var(--outline-strong); }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo-full" viewBox="0 0 254.351 59.193"><g> <g> <path d="M34.507 0 L13.152 0 C5.899 0 0 5.901 0 13.153 L0 34.508 C0 41.761 5.899 47.661 13.152 47.661 L34.507 47.661 C41.759 47.661 47.659 41.759 47.659 34.508 L47.659 13.153 C47.659 5.901 41.759 0 34.507 0 M43.431 34.508 C43.431 39.43 39.429 43.432 34.507 43.432 L13.152 43.432 C8.23 43.432 4.227 39.43 4.227 34.508 L4.227 13.153 C4.227 8.234 8.23 4.23 13.152 4.23 L34.507 4.23 C39.429 4.23 43.431 8.234 43.431 13.153 Z" fill="#F39800"/> <path d="M17.057 12.854 C17.057 15.222 15.137 17.142 12.768 17.142 C10.4 17.142 8.48 15.222 8.48 12.854 C8.48 10.485 10.4 8.564 12.768 8.564 C15.137 8.564 17.057 10.485 17.057 12.854" fill="#F39800"/> <path d="M94.888 34.78 L94.888 42.804 L61.878 42.804 L61.878 5.456 L70.529 5.456 L70.529 34.78 Z" fill="currentColor"/> <path d="M122.455 20.607 L100.682 20.607 L100.682 12.136 L122.94 12.136 C125.279 12.136 127.22 12.85 128.766 14.274 C130.312 15.701 131.084 17.616 131.084 20.02 L131.084 42.804 L106.287 42.804 C104.086 42.804 102.169 42.123 100.531 40.763 C98.893 39.402 98.072 37.595 98.072 35.34 L98.072 30.453 C98.072 28.551 98.606 26.977 99.666 25.727 C100.727 24.479 102.071 23.78 103.703 23.63 L122.455 23.63 Z M122.455 31.71 L106.725 31.71 L106.725 34.78 L122.455 34.78 Z" fill="currentColor"/> <path d="M134.269 5.456 L142.919 5.456 L142.919 12.136 L161.649 12.136 C163.231 12.211 164.558 12.887 165.628 14.163 C166.697 15.44 167.245 17.02 167.279 18.902 L167.279 35.34 C167.279 37.595 166.47 39.402 164.856 40.763 C163.241 42.123 161.335 42.804 159.135 42.804 L134.269 42.804 Z M158.675 20.354 L142.919 20.354 L142.919 34.78 L158.675 34.78 Z" fill="currentColor"/> <path d="M197.681 16.414 L197.681 13.897 L175.858 13.897 L175.858 5.456 L198.164 5.456 C200.364 5.456 202.27 6.14 203.886 7.509 C205.501 8.88 206.308 10.682 206.308 12.919 L206.308 18.426 C206.308 21.11 204.908 23.077 202.111 24.326 L182.872 33.215 C182.27 33.494 181.965 34.017 181.948 34.78 L206.308 34.78 L206.308 42.804 L173.298 42.804 L173.298 35.143 C173.298 33.037 173.656 31.272 174.372 29.846 C175.086 28.42 176.15 27.335 177.567 26.589 L195.582 18.258 C196.165 17.998 196.656 17.746 197.045 17.505 C197.439 17.261 197.651 16.899 197.681 16.414" fill="#F39800"/> <path d="M218.143 25.107 L233.876 25.107 L233.876 5.456 L242.504 5.456 L242.504 42.804 L233.876 42.804 L233.876 33.215 L215.143 33.215 C213.253 33.215 211.836 32.541 210.899 31.187 C209.962 29.837 209.494 28.09 209.494 25.946 L209.494 5.456 L218.143 5.456 Z" fill="#F39800"/> <path d="M245.689 5.456 L254.339 5.456 L254.339 42.804 L245.689 42.804 Z" fill="#F39800"/> <g> <path d="M208.092 59.515 C207.697 58.851 207.266 58.006 206.802 56.978 C206.338 55.951 206.106 54.747 206.106 53.365 C206.106 51.983 206.338 50.776 206.802 49.744 C207.266 48.713 207.697 47.865 208.092 47.201 L209.182 47.201 C208.577 48.349 208.151 49.435 207.905 50.458 C207.658 51.48 207.535 52.449 207.535 53.365 C207.535 54.28 207.658 55.247 207.905 56.265 C208.151 57.283 208.577 58.367 209.182 59.515 Z" fill="currentColor"/> <path d="M220.435 55.343 L215.808 55.343 L215.808 59.327 L214.367 59.327 L214.367 55.343 L209.776 55.343 L209.776 54.011 L220.435 54.011 Z M215.99 49.26 L219.212 49.26 L219.212 47.928 L210.975 47.928 L210.975 49.26 L214.233 49.26 C214.145 49.574 213.985 49.861 213.755 50.121 C213.525 50.381 213.244 50.628 212.913 50.861 C212.509 51.14 212.059 51.38 211.562 51.581 C211.066 51.783 210.672 51.92 210.382 51.992 L211.217 53.109 C211.508 53.037 211.865 52.921 212.289 52.759 C212.713 52.597 213.139 52.378 213.567 52.1 C213.931 51.867 214.244 51.635 214.506 51.406 C214.768 51.178 214.976 50.951 215.13 50.727 C215.275 50.951 215.477 51.178 215.736 51.406 C215.994 51.635 216.305 51.867 216.668 52.1 C217.096 52.378 217.522 52.597 217.946 52.759 C218.37 52.921 218.727 53.037 219.018 53.109 L219.854 51.992 C219.563 51.92 219.17 51.783 218.673 51.581 C218.176 51.38 217.726 51.14 217.322 50.861 C216.999 50.628 216.721 50.381 216.487 50.121 C216.252 49.861 216.087 49.574 215.99 49.26 Z" fill="currentColor"/> <path d="M223.391 49.744 C223.851 50.776 224.081 51.983 224.081 53.365 C224.081 54.747 223.851 55.951 223.391 56.978 C222.93 58.006 222.498 58.851 222.095 59.515 L221.017 59.515 C221.614 58.367 222.038 57.283 222.289 56.265 C222.539 55.247 222.664 54.28 222.664 53.365 C222.664 52.449 222.539 51.48 222.289 50.458 C222.038 49.435 221.614 48.349 221.017 47.201 L222.095 47.201 C222.498 47.865 222.93 48.713 223.391 49.744 Z" fill="currentColor"/> <path d="M230.368 53.62 C230.085 53.656 229.667 53.697 229.114 53.741 C228.561 53.787 228.058 53.813 227.606 53.823 L225.437 53.836 L225.437 50.364 L228.284 50.364 L228.284 49.462 L225.437 49.462 L225.437 48.116 L229.677 48.116 L229.677 51.656 L226.842 51.656 L226.842 52.49 L228.091 52.49 C228.518 52.481 228.936 52.459 229.344 52.423 C229.752 52.387 230.093 52.347 230.368 52.301 Z M234.704 59.193 L226.721 59.193 L226.721 54.589 L228.163 54.589 L228.163 55.626 L233.275 55.626 L233.275 54.589 L234.704 54.589 Z M233.275 57.874 L233.275 56.958 L228.163 56.958 L228.163 57.874 Z M234.752 54.092 L233.396 54.092 L233.396 51.319 L232.329 51.319 L232.329 54.092 L230.973 54.092 L230.973 47.685 L232.329 47.685 L232.329 49.798 L233.396 49.798 L233.396 47.483 L234.752 47.483 Z" fill="currentColor"/> <path d="M241.875 49.26 C242.327 49.834 242.553 50.498 242.553 51.252 C242.553 51.997 242.369 52.591 242.002 53.035 C241.634 53.479 241.273 53.84 240.918 54.119 L239.513 55.235 C239.319 55.388 239.119 55.583 238.913 55.821 C238.707 56.059 238.56 56.321 238.471 56.608 L242.517 56.595 L242.517 57.887 L236.945 57.86 C236.945 57.196 237.056 56.557 237.278 55.942 C237.5 55.328 238.003 54.711 238.786 54.092 L240.155 53.001 C240.421 52.786 240.657 52.537 240.864 52.255 C241.069 51.972 241.172 51.642 241.172 51.265 C241.18 50.808 241.069 50.429 240.839 50.128 C240.609 49.828 240.267 49.677 239.816 49.677 C239.291 49.677 238.917 49.865 238.695 50.242 C238.473 50.619 238.358 51.032 238.35 51.48 L237.139 51.48 C237.131 50.709 237.349 50.002 237.793 49.361 C238.237 48.72 238.915 48.398 239.828 48.398 C240.74 48.398 241.422 48.686 241.875 49.26 Z" fill="currentColor"/> <path d="M248.791 56.339 L248.791 58.008 L247.531 57.981 L247.519 56.339 L243.861 56.339 L243.873 54.791 L247.507 48.6 L248.791 48.614 L248.791 55.074 L249.869 55.06 L249.869 56.339 Z M247.519 50.942 L245.157 55.074 L247.519 55.074 Z" fill="currentColor"/> <path d="M253.067 57.968 L253.079 51.48 L251.347 51.453 L251.347 50.256 C251.614 50.256 251.868 50.218 252.11 50.141 C252.353 50.065 252.566 49.951 252.752 49.798 C252.89 49.69 253.017 49.527 253.134 49.307 C253.251 49.087 253.313 48.856 253.322 48.614 L254.351 48.614 L254.339 57.954 Z" fill="currentColor"/> </g> </g> </g> </symbol><symbol id="logo-mark" viewBox="0 0 47.659 47.661"><path d="M34.507 0 L13.152 0 C5.899 0 0 5.901 0 13.153 L0 34.508 C0 41.761 5.899 47.661 13.152 47.661 L34.507 47.661 C41.759 47.661 47.659 41.759 47.659 34.508 L47.659 13.153 C47.659 5.901 41.759 0 34.507 0 M43.431 34.508 C43.431 39.43 39.429 43.432 34.507 43.432 L13.152 43.432 C8.23 43.432 4.227 39.43 4.227 34.508 L4.227 13.153 C4.227 8.234 8.23 4.23 13.152 4.23 L34.507 4.23 C39.429 4.23 43.431 8.234 43.431 13.153 Z" fill="#F39800"/><path d="M17.057 12.854 C17.057 15.222 15.137 17.142 12.768 17.142 C10.4 17.142 8.48 15.222 8.48 12.854 C8.48 10.485 10.4 8.564 12.768 8.564 C15.137 8.564 17.057 10.485 17.057 12.854" fill="#F39800"/></symbol></svg>
 
 <header class="head">
   <div class="wrap">
-    <a class="logo" href="#top"><i class="logo-mark" aria-hidden="true"></i><b>LAB241</b><span>DESIGN SYSTEM</span></a>
+    <a class="logo" href="#top" aria-label="LAB241 디자인 시스템"><svg class="logo-svg" viewBox="0 0 254.351 59.193" aria-hidden="true"><use href="#logo-full"/></svg><span>DESIGN SYSTEM</span></a>
     <nav class="toc" aria-label="목차">
-      <a href="#colors">색</a><a href="#type">글자</a><a href="#layout">여백·모서리</a><a href="#depth">깊이·모션</a><a href="#components">컴포넌트</a><a href="#voice">말투</a>
+      <a href="#logo">로고</a><a href="#colors">색</a><a href="#type">글자</a><a href="#layout">여백·모서리</a><a href="#depth">깊이·모션</a><a href="#components">컴포넌트</a><a href="#voice">말투</a>
     </nav>
     <button class="btn btn-sm button-icon theme-btn" id="themeBtn" type="button" aria-label="다크 모드로 바꾸기" title="라이트/다크 전환">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -333,6 +352,32 @@ button.chip:hover { border-color: var(--outline-strong); }
       <span class="chip">기관 구매 담당자</span>
       <span class="chip">상담 중인 고객</span>
       <span class="chip-status chip on">라이트 모드 기본</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 00 로고 ================= -->
+<section class="sec" id="logo">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="idx">00 — LOGO</div></div>
+      <div>
+        <h2 class="t-headline-lg">로고</h2>
+        <p class="t-body-lg muted" style="margin-top:16px">원본은 저장소의 assets/logo.svg입니다. 둥근 네모 심볼과 241은 주황 #F39800, Lab과 (주)랩241은 회색 #575757입니다. 주황은 시스템의 강조색과 같은 값이라 따로 맞출 필요가 없습니다. 어두운 바탕에서는 회색 부분만 밝게(#F5F5F3) 바꿉니다.</p>
+      </div>
+    </div>
+
+    <div class="logo-grid">
+      <div class="logo-tile on-light"><div class="art"><svg viewBox="0 0 254.351 59.193" role="img" aria-label="LAB241 로고"><use href="#logo-full"/></svg></div><div class="cap"><span>기본 · 밝은 바탕</span><code>#F39800 · #575757 on #FAFAF8</code></div></div>
+      <div class="logo-tile on-dark"><div class="art"><svg viewBox="0 0 254.351 59.193" role="img" aria-label="LAB241 로고 다크"><use href="#logo-full"/></svg></div><div class="cap"><span>다크 모드 · 문의 띠</span><code>#F39800 · #F5F5F3 on #161618</code></div></div>
+      <div class="logo-tile on-alt"><div class="art"><svg viewBox="0 0 254.351 59.193" role="img" aria-label="LAB241 로고 강조 띠 위"><use href="#logo-full"/></svg></div><div class="cap"><span>강조 솔루션 띠 위</span><code>on #F1F0EC</code></div></div>
+      <div class="logo-tile on-accent"><div class="art"><svg viewBox="0 0 254.351 59.193" role="img" aria-label="LAB241 로고 주황 위 사용 금지" style="opacity:.35"><use href="#logo-full"/></svg></div><div class="cap"><span>쓰지 않습니다 · 주황 바탕 위에서는 주황 부분이 사라집니다</span><code>on #F39800</code></div></div>
+    </div>
+
+    <div class="logo-rules">
+      <div class="stat"><div class="clear" style="padding:12px"><svg viewBox="0 0 254.351 59.193" aria-hidden="true" style="width:160px;color:#575757"><use href="#logo-full"/></svg></div><div class="t-label-md muted" style="margin-top:12px">여백(제안) · 로고 둘레에 심볼 높이의 1/4 이상 비웁니다</div></div>
+      <div class="stat"><svg viewBox="0 0 254.351 59.193" aria-hidden="true" style="height:26px"><use href="#logo-full"/></svg><div class="t-label-md muted">최소 크기(제안) · 화면 높이 24px, 인쇄 8mm. 헤더는 26px</div></div>
+      <div class="stat"><svg viewBox="0 0 47.659 47.661" aria-hidden="true" style="height:32px"><use href="#logo-mark"/></svg><div class="t-label-md muted">심볼만 · 파비콘, 앱 아이콘, 좁은 자리에 씁니다</div></div>
     </div>
   </div>
 </section>
@@ -572,7 +617,7 @@ button.chip:hover { border-color: var(--outline-strong); }
 <section class="band">
   <div class="wrap">
     <div>
-      <div class="idx" style="color:#ACAAAD">CLOSING INQUIRY BAND</div>
+      <svg viewBox="0 0 254.351 59.193" aria-hidden="true" style="width:160px;height:auto;color:#F5F5F3;display:block;margin-bottom:32px"><use href="#logo-full"/></svg><div class="idx" style="color:#ACAAAD">CLOSING INQUIRY BAND</div>
       <h2 class="t-headline-lg" style="margin-top:16px">도입을 검토하고 계신가요</h2>
       <p class="t-body-lg">기관에 맞는 구성과 견적을 안내합니다. 마지막 문의 띠는 언제나 #1D1D1F 바탕입니다.</p>
     </div>
@@ -602,7 +647,7 @@ button.chip:hover { border-color: var(--outline-strong); }
       out += '<div class="sw"><div class="chipc" style="background:' + bg + ';color:' + fg + '">Aa 가</div><div class="meta"><b>' + k + '</b><code>' + bg + '</code><span class="t-label-sm muted">' + USE[k] + '</span></div></div>';
     });
     document.getElementById("swatches").innerHTML =
-      '<div class="sw"><div class="chipc" style="background:#F39800;color:#1D1D1F">Aa 가</div><div class="meta"><b>accent</b><code>#F39800</code><span class="t-label-sm muted">두 모드 공통</span></div></div>' + out;
+      '<div class="sw"><div class="chipc" style="background:#F39800;color:#1D1D1F">Aa 가</div><div class="meta"><b>accent</b><code>#F39800</code><span class="t-label-sm muted">두 모드 공통 · 로고 주황</span></div></div>' + out + '<div class="sw"><div class="chipc" style="background:' + (mode === 'dark' ? '#F5F5F3;color:#1D1D1F' : '#575757;color:#FAFAF8') + '">Aa 가</div><div class="meta"><b>logo-ink</b><code>' + (mode === 'dark' ? '#F5F5F3' : '#575757') + '</code><span class="t-label-sm muted">로고 회색 글자</span></div></div>';
   }
   function renderModes() {
     var out = "";
