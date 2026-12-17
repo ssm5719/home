@@ -39,7 +39,7 @@
   --sp-section: 144px;
 
   /* radius */
-  --r-sm: 6px; --r: 10px; --r-md: 12px; --r-lg: 16px; --r-xl: 20px; --r-full: 9999px;
+  --r-sm: 4px; --r: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 20px; --r-full: 9999px;
 
   /* motion */
   --t-state: 180ms ease-out;
@@ -229,7 +229,7 @@ button.chip:hover { border-color: var(--outline-strong); }
 .mode-table { border: 1px solid var(--outline); border-radius: var(--r-md); overflow: hidden; }
 .mode-table .mt-row { display: grid; grid-template-columns: 32px 1fr auto; gap: 12px; align-items: center; padding: 10px 14px; border-top: 1px solid var(--outline); background: var(--surface-card); }
 .mode-table .mt-row:first-child { border-top: 0; }
-.mode-table .mt-row i { width: 32px; height: 24px; border-radius: 6px; border: 1px solid rgba(128,128,128,.3); }
+.mode-table .mt-row i { width: 32px; height: 24px; border-radius: var(--r-sm); border: 1px solid rgba(128,128,128,.3); }
 .mode-table .mt-row span { font: 500 13px/18px var(--font-sans); }
 .mode-table .mt-row code { font: 500 12px/16px var(--font-num); color: var(--muted); }
 .mode-title { font: 600 14px/20px var(--font-sans); margin-bottom: 12px; display: flex; gap: 8px; align-items: center; }
@@ -283,7 +283,7 @@ button.chip:hover { border-color: var(--outline-strong); }
 .win:hover, .win:focus-visible { transform: scale(1.04); border-color: var(--accent); outline: none; z-index: 3; }
 .win .bar { display: flex; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--outline); }
 .win .bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--surface-muted); }
-.win .scr { height: 110px; margin: 10px; border-radius: 8px; background: var(--surface-muted); display: grid; place-items: center; font: 500 12px/16px var(--font-num); color: var(--muted); }
+.win .scr { height: 110px; margin: 10px; border-radius: var(--r); background: var(--surface-muted); display: grid; place-items: center; font: 500 12px/16px var(--font-num); color: var(--muted); }
 .win .cap { padding: 0 14px 14px; }
 .win .cap b { font: 600 14px/20px var(--font-sans); display: block; }
 .win .more { max-height: 0; overflow: hidden; color: var(--muted); font: 400 13px/18px var(--font-sans); transition: max-height var(--t-enter), margin var(--t-enter); }
@@ -478,7 +478,7 @@ button.chip:hover { border-color: var(--outline-strong); }
       <div class="stat"><div class="t-display-stat">144–160</div><div class="t-label-md muted">데스크톱 섹션 위아래 여백(px)</div></div>
     </div>
 
-    <div class="sub" style="margin-top:64px">모서리 <code>rounded</code></div>
+    <div class="sub" style="margin-top:64px">모서리 <code>rounded · 여백처럼 4의 배수 (12-17 변경: sm 6→4, DEFAULT 10→8)</code></div>
     <div class="radii" id="radii"></div>
   </div>
 </section>
@@ -685,7 +685,7 @@ button.chip:hover { border-color: var(--outline-strong); }
     return '<div class="space-item"><b>' + s[0] + '</b><code>' + s[1] + 'px</code><div class="bar" style="width:' + s[1] + 'px"></div></div>';
   }).join("");
 
-  var R = [["sm",6,"작은 요소"],["DEFAULT",10,"버튼"],["md",12,"카드"],["lg",16,"미디어 · 미리보기 창"],["xl",20,"큰 패널"],["full",9999,"태그 · 상태 칩만"]];
+  var R = [["sm",4,"작은 요소"],["DEFAULT",8,"버튼"],["md",12,"카드"],["lg",16,"미디어 · 미리보기 창"],["xl",20,"큰 패널"],["full",9999,"태그 · 상태 칩만"]];
   document.getElementById("radii").innerHTML = R.map(function (r) {
     return '<div class="radius-box" style="border-radius:' + (r[1] > 100 ? '9999px' : r[1] + 'px') + (r[1] > 100 ? ';aspect-ratio:auto;padding:14px 22px' : '') + '"><b>' + r[0] + '</b><code>' + r[1] + 'px</code><small>' + r[2] + '</small></div>';
   }).join("");

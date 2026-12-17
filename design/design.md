@@ -182,12 +182,12 @@ Surfaces rely primarily on subtle tonal shifts (`#FAFAF8` → `#F1F0EC` → `#FF
 
 ## Shapes
 
-Corners are crisp and architectural: 8px–12px for cards and buttons, 14px–16px for media frames and macOS-style preview windows, and full pill (`9999px`) exclusively for product tags and status chips.
+Corners are crisp and architectural and follow the 4px grid: 8px for buttons, 12px for cards, 16px for media frames and macOS-style preview windows, and full pill (`9999px`) exclusively for product tags and status chips.
 
 ```yaml
 rounded:
-  sm: 6px
-  DEFAULT: 10px
+  sm: 4px
+  DEFAULT: 8px
   md: 12px
   lg: 16px
   xl: 20px
