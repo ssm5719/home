@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAB241 디자인 시스템 — Editorial Hardware &amp; AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   LAB241 Editorial Hardware & AI System — 토큰
+   원본: ../design/design.md (구글 스티치). 값은 그 파일과 같게 유지합니다.
+   ===================================================================== */
+:root {
+  --accent: #F39800;
+  --on-accent: #1D1D1F;
+
+  /* light (기본) */
+  --primary: #1D1D1F;          --on-primary: #FAFAF8;
+  --surface: #FAFAF8;          --on-surface: #1D1D1F;
+  --surface-alt: #F1F0EC;      --on-surface-alt: #1D1D1F;
+  --surface-card: #FFFFFF;     --on-surface-card: #1D1D1F;
+  --surface-muted: #E8E6E1;    --on-surface-muted: #474649;
+  --muted: #5F5E60;
+  --outline: #D8D6D0;          --outline-strong: #1D1D1F;
+  --accent-text: #9E6100;
+  --band: #1D1D1F;             --on-band: #FAFAF8;
+
+  /* typography */
+  --font-sans: "Noto Sans KR", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-num: "IBM Plex Sans", "Noto Sans KR", sans-serif;
+
+  /* spacing */
+  --sp-xs: 4px; --sp-sm: 8px; --sp-md: 16px; --sp-lg: 24px; --sp-xl: 32px;
+  --sp-2xl: 48px; --sp-3xl: 64px;
+  --sp-section: 144px;
+
+  /* radius */
+  --r-sm: 6px; --r: 10px; --r-md: 12px; --r-lg: 16px; --r-xl: 20px; --r-full: 9999px;
+
+  /* motion */
+  --t-state: 180ms ease-out;
+  --t-enter: 280ms cubic-bezier(0.2, 0, 0, 1);
+
+  --container: 1200px;
+}
+[data-theme="dark"] {
+  --primary: #FAFAF8;          --on-primary: #1D1D1F;
+  --surface: #161618;          --on-surface: #F5F5F3;
+  --surface-alt: #1D1D1F;      --on-surface-alt: #F5F5F3;
+  --surface-card: #222225;     --on-surface-card: #F5F5F3;
+  --surface-muted: #2C2C30;    --on-surface-muted: #C8C6C8;
+  --muted: #ACAAAD;
+  --outline: #38383C;          --outline-strong: #F5F5F3;
+  --accent-text: #F39800;
+  --band: #0E0E10;             --on-band: #F5F5F3;
+}
+
+/* ---------- 타이포 스케일 (design.md typography) ---------- */
+.t-display-xl { font: 700 64px/78px var(--font-sans); letter-spacing: -1.5px; }
+.t-display-lg { font: 700 48px/60px var(--font-sans); letter-spacing: -1px; }
+.t-display-stat { font: 300 44px/52px var(--font-num); letter-spacing: -1px; font-variant-numeric: tabular-nums; }
+.t-headline-lg { font: 700 36px/46px var(--font-sans); letter-spacing: -.7px; }
+.t-headline-md { font: 600 28px/38px var(--font-sans); letter-spacing: -.4px; }
+.t-title-lg { font: 600 22px/32px var(--font-sans); letter-spacing: -.3px; }
+.t-title-md { font: 600 18px/26px var(--font-sans); letter-spacing: -.2px; }
+.t-body-lg { font: 400 17px/28px var(--font-sans); letter-spacing: -.1px; }
+.t-body-md { font: 400 15px/24px var(--font-sans); }
+.t-label-lg { font: 600 14px/20px var(--font-sans); }
+.t-label-md { font: 500 13px/18px var(--font-sans); }
+.t-label-sm { font: 500 12px/16px var(--font-sans); letter-spacing: .1px; }
+.t-mono-sm { font: 500 12px/16px var(--font-num); letter-spacing: .2px; font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) {
+  .t-display-xl { font-size: 32px; line-height: 42px; letter-spacing: -.8px; }
+  .t-display-lg { font-size: 30px; line-height: 38px; letter-spacing: -.6px; }
+  .t-display-stat { font-size: 28px; line-height: 34px; letter-spacing: -.5px; }
+  .t-headline-lg { font-size: 26px; line-height: 34px; letter-spacing: -.4px; }
+  :root { --sp-section: 80px; }
+}
+
+/* ---------- 기본 ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--surface); color: var(--on-surface);
+  font: 400 15px/24px var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background var(--t-state), color var(--t-state);
+}
+h1, h2, h3, h4, p { margin: 0; }
+a { color: inherit; }
+.wrap { max-width: var(--container); margin: 0 auto; padding: 0 var(--sp-xl); }
+@media (max-width: 760px) { .wrap { padding: 0 20px; } }
+.muted { color: var(--muted); }
+.accent-text { color: var(--accent-text); }
+.stack > * + * { margin-top: var(--sp-md); }
+
+/* 머리 */
+.head {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--outline);
+}
+.head .wrap { display: flex; align-items: center; gap: var(--sp-lg); height: 64px; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo-mark { width: 22px; height: 22px; border: 3px solid var(--accent); border-radius: 6px; }
+.logo b { font: 700 16px/1 var(--font-sans); letter-spacing: -.3px; }
+.logo span { font: 500 12px/1 var(--font-num); color: var(--muted); letter-spacing: .2px; }
+.toc { display: flex; gap: var(--sp-lg); margin-left: auto; }
+.toc a { text-decoration: none; font: 500 13px/18px var(--font-sans); color: var(--muted); transition: color var(--t-state); }
+.toc a:hover { color: var(--on-surface); }
+@media (max-width: 980px) { .toc { display: none; } .theme-btn { margin-left: auto; } }
+
+/* 섹션 */
+.sec { padding: var(--sp-section) 0; border-top: 1px solid var(--outline); }
+.sec.alt { background: var(--surface-alt); color: var(--on-surface-alt); }
+.sec-head { display: grid; grid-template-columns: 260px 1fr; gap: var(--sp-2xl); margin-bottom: var(--sp-3xl); }
+@media (max-width: 760px) { .sec-head { grid-template-columns: 1fr; gap: var(--sp-md); margin-bottom: var(--sp-2xl); } }
+.idx { display: flex; align-items: center; gap: 10px; font: 500 12px/16px var(--font-num); letter-spacing: .2px; color: var(--muted); }
+.idx::before { content: ""; width: 8px; height: 8px; background: var(--accent); border-radius: 2px; }
+.sec-head h2 { margin-top: var(--sp-md); }
+.sub { font: 600 14px/20px var(--font-sans); margin: var(--sp-2xl) 0 var(--sp-md); display: flex; gap: 12px; align-items: baseline; }
+.sub:first-child { margin-top: 0; }
+.sub code { font: 500 12px/16px var(--font-num); color: var(--muted); }
+
+/* 히어로 */
+.hero { padding: 160px 0 var(--sp-section); position: relative; overflow: hidden; }
+.hero .bg-num {
+  position: absolute; right: -40px; bottom: -60px; pointer-events: none;
+  font: 300 320px/1 var(--font-num); letter-spacing: -12px; color: var(--surface-muted);
+  animation: drift 40s linear infinite alternate;
+}
+@keyframes drift { from { transform: translateX(0); } to { transform: translateX(-120px); } }
+.hero .wrap { position: relative; }
+.hero p.t-body-lg { max-width: 640px; margin-top: var(--sp-lg); color: var(--muted); }
+.hero-meta { display: flex; flex-wrap: wrap; gap: var(--sp-sm); margin-top: var(--sp-2xl); }
+
+/* ---------- 컴포넌트: 버튼 ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 48px; padding: 0 22px; border-radius: var(--r);
+  font: 600 14px/20px var(--font-sans); text-decoration: none; cursor: pointer;
+  border: 1px solid transparent; background: none; color: inherit;
+  transition: background var(--t-state), border-color var(--t-state), color var(--t-state), transform var(--t-state);
+}
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.button-primary { background: var(--accent); color: var(--on-accent); }
+.button-primary:hover { background: #E08C00; }
+.button-primary:active { transform: translateY(1px); }
+.button-primary[disabled] { background: var(--surface-muted); color: var(--muted); cursor: not-allowed; }
+.button-secondary { border-color: var(--outline-strong); color: var(--on-surface); }
+.button-secondary:hover { background: var(--primary); color: var(--on-primary); }
+.button-ghost { padding: 0 4px; height: auto; color: var(--on-surface); }
+.button-ghost:hover { color: var(--accent-text); }
+.button-icon { width: 48px; padding: 0; border-color: var(--outline); color: var(--on-surface); }
+.button-icon:hover { border-color: var(--outline-strong); }
+.btn-sm { height: 36px; padding: 0 14px; font-size: 13px; }
+.btn-sm.button-icon { width: 36px; padding: 0; }
+.row { display: flex; flex-wrap: wrap; gap: var(--sp-md); align-items: center; }
+
+/* ---------- 컴포넌트: 카드 ---------- */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--sp-lg); }
+.card { background: var(--surface-card); color: var(--on-surface-card); border: 1px solid var(--outline); border-radius: var(--r-md); padding: var(--sp-xl) var(--sp-lg); display: flex; flex-direction: column; gap: var(--sp-sm); text-decoration: none; }
+.card .t-mono-sm { color: var(--muted); }
+.card p { color: var(--muted); }
+.card-action .row { margin-top: auto; padding-top: var(--sp-lg); }
+.card-interactive { transition: border-color var(--t-state), transform var(--t-enter); cursor: pointer; }
+.card-interactive:hover { border-color: var(--accent); transform: translateY(-2px); }
+.card-interactive .go { margin-top: auto; padding-top: var(--sp-lg); display: flex; align-items: center; gap: 6px; font: 600 13px/18px var(--font-sans); }
+.card-interactive .go svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.8; transition: transform var(--t-state); }
+.card-interactive:hover .go svg { transform: translateX(3px); }
+.card-interactive-2 { padding: 0; overflow: hidden; }
+.card-interactive-2 .media { aspect-ratio: 16/10; background: var(--surface-muted); border-bottom: 1px solid var(--outline); display: grid; place-items: center; }
+.card-interactive-2 .media span { font: 300 40px/1 var(--font-num); color: var(--muted); }
+.card-interactive-2 .body { padding: var(--sp-lg); display: flex; flex-direction: column; gap: var(--sp-sm); }
+
+/* ---------- 컴포넌트: 칩 ---------- */
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: var(--r-full); font: 500 13px/18px var(--font-sans); border: 1px solid var(--outline); background: var(--surface-card); color: var(--on-surface); }
+.chip svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
+button.chip { cursor: pointer; transition: border-color var(--t-state), background var(--t-state); }
+button.chip:hover { border-color: var(--outline-strong); }
+.chip[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.chip-input { padding-right: 6px; }
+.chip-input .x { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; border: 0; background: var(--surface-muted); color: var(--on-surface-muted); cursor: pointer; }
+.chip-status { background: var(--surface-muted); border-color: transparent; color: var(--on-surface-muted); font-size: 12px; height: 24px; padding: 0 10px; }
+.chip-status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.chip-status.on { color: var(--accent-text); }
+
+/* ---------- 색 ---------- */
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--sp-md); }
+.sw { border: 1px solid var(--outline); border-radius: var(--r-md); overflow: hidden; background: var(--surface-card); }
+.sw .chipc { height: 96px; display: flex; align-items: flex-end; padding: 12px; font: 600 13px/1 var(--font-sans); }
+.sw .meta { padding: 12px; display: flex; flex-direction: column; gap: 2px; }
+.sw .meta b { font: 600 13px/18px var(--font-sans); }
+.sw .meta code { font: 500 12px/16px var(--font-num); color: var(--muted); }
+.accent-hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--sp-lg); margin-bottom: var(--sp-2xl); }
+@media (max-width: 760px) { .accent-hero { grid-template-columns: 1fr; } }
+.accent-big { background: var(--accent); color: var(--on-accent); border-radius: var(--r-lg); padding: var(--sp-xl); min-height: 220px; display: flex; flex-direction: column; justify-content: space-between; }
+.rules { border: 1px solid var(--outline); border-radius: var(--r-lg); padding: var(--sp-xl); background: var(--surface-card); }
+.rules li { margin: 6px 0; }
+.rules ul { padding-left: 18px; margin: var(--sp-md) 0 0; color: var(--muted); }
+.contrast { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--sp-md); margin-top: var(--sp-lg); }
+.contrast div { border-radius: var(--r); padding: 16px; font: 600 14px/20px var(--font-sans); display: flex; justify-content: space-between; align-items: center; }
+.contrast code { font: 500 12px/16px var(--font-num); opacity: .8; }
+.mode-cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-lg); }
+@media (max-width: 760px) { .mode-cols { grid-template-columns: 1fr; } }
+.mode-table { border: 1px solid var(--outline); border-radius: var(--r-md); overflow: hidden; }
+.mode-table .mt-row { display: grid; grid-template-columns: 32px 1fr auto; gap: 12px; align-items: center; padding: 10px 14px; border-top: 1px solid var(--outline); background: var(--surface-card); }
+.mode-table .mt-row:first-child { border-top: 0; }
+.mode-table .mt-row i { width: 32px; height: 24px; border-radius: 6px; border: 1px solid rgba(128,128,128,.3); }
+.mode-table .mt-row span { font: 500 13px/18px var(--font-sans); }
+.mode-table .mt-row code { font: 500 12px/16px var(--font-num); color: var(--muted); }
+.mode-title { font: 600 14px/20px var(--font-sans); margin-bottom: 12px; display: flex; gap: 8px; align-items: center; }
+
+/* ---------- 타이포 표 ---------- */
+.type-row { display: grid; grid-template-columns: 200px 1fr; gap: var(--sp-xl); padding: var(--sp-lg) 0; border-top: 1px solid var(--outline); align-items: baseline; }
+.type-row:last-child { border-bottom: 1px solid var(--outline); }
+.type-row .spec { display: flex; flex-direction: column; gap: 4px; }
+.type-row .spec b { font: 600 13px/18px var(--font-sans); }
+.type-row .spec code { font: 500 12px/16px var(--font-num); color: var(--muted); }
+.type-row .sample { overflow-wrap: anywhere; }
+@media (max-width: 760px) { .type-row { grid-template-columns: 1fr; gap: var(--sp-sm); } }
+.fonts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-lg); margin-bottom: var(--sp-3xl); }
+@media (max-width: 760px) { .fonts { grid-template-columns: 1fr; } }
+.font-card { border: 1px solid var(--outline); border-radius: var(--r-lg); padding: var(--sp-xl); background: var(--surface-card); }
+.font-card .big { font-size: 72px; line-height: 1; margin: var(--sp-lg) 0; }
+.font-card .num { font-family: var(--font-num); font-weight: 300; letter-spacing: -2px; font-variant-numeric: tabular-nums; }
+
+/* ---------- 여백·모서리 ---------- */
+.space-list { display: flex; flex-direction: column; gap: 10px; }
+.space-item { display: grid; grid-template-columns: 140px 70px 1fr; align-items: center; gap: var(--sp-md); }
+.space-item b { font: 600 13px/18px var(--font-sans); }
+.space-item code { font: 500 12px/16px var(--font-num); color: var(--muted); }
+.space-item .bar { max-width: 100%; height: 12px; background: var(--accent); border-radius: 2px; }
+@media (max-width: 760px) { .space-item { grid-template-columns: 110px 48px minmax(0, 1fr); } }
+.radii { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--sp-md); }
+.radius-box { aspect-ratio: 1.3; border: 1px solid var(--outline-strong); background: var(--surface-card); display: flex; flex-direction: column; justify-content: flex-end; padding: 14px; gap: 2px; }
+.radius-box b { font: 600 13px/18px var(--font-sans); }
+.radius-box code { font: 500 12px/16px var(--font-num); color: var(--muted); }
+.radius-box small { font: 400 12px/16px var(--font-sans); color: var(--muted); }
+.layout-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-lg); margin-top: var(--sp-2xl); }
+@media (max-width: 760px) { .layout-grid { grid-template-columns: 1fr; } }
+.stat { border-top: 1px solid var(--outline-strong); padding-top: var(--sp-md); }
+.stat .t-display-stat { margin-bottom: 6px; }
+
+/* ---------- 깊이·모션 ---------- */
+.depth { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--outline); }
+@media (max-width: 760px) { .depth { grid-template-columns: 1fr; } }
+.depth > div { padding: var(--sp-xl); min-height: 180px; display: flex; flex-direction: column; justify-content: space-between; }
+.stage { position: relative; height: 380px; border-radius: var(--r-lg); background: var(--surface-alt); border: 1px solid var(--outline); overflow: hidden; margin-top: var(--sp-2xl); }
+.stage .bg-num { position: absolute; left: 20px; bottom: -30px; font: 300 200px/1 var(--font-num); color: var(--surface-muted); letter-spacing: -8px; animation: drift 30s linear infinite alternate; }
+.win {
+  position: absolute; width: 260px; background: var(--surface-card); border-radius: var(--r-lg);
+  border: 1px solid var(--outline); box-shadow: 0 24px 48px -16px rgba(29,29,31,.22), 0 4px 12px rgba(29,29,31,.06);
+  cursor: pointer; transition: transform var(--t-enter), border-color var(--t-state); animation: float 5.5s ease-in-out infinite;
+}
+.win:nth-child(2) { left: 6%; top: 18%; animation-duration: 4.5s; }
+.win:nth-child(3) { left: 36%; top: 34%; animation-duration: 6.5s; animation-delay: -1.5s; z-index: 2; }
+.win:nth-child(4) { left: 66%; top: 12%; animation-duration: 5.5s; animation-delay: -3s; }
+@keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+.win:hover, .win:focus-visible { transform: scale(1.04); border-color: var(--accent); outline: none; z-index: 3; }
+.win .bar { display: flex; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--outline); }
+.win .bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--surface-muted); }
+.win .scr { height: 110px; margin: 10px; border-radius: 8px; background: var(--surface-muted); display: grid; place-items: center; font: 500 12px/16px var(--font-num); color: var(--muted); }
+.win .cap { padding: 0 14px 14px; }
+.win .cap b { font: 600 14px/20px var(--font-sans); display: block; }
+.win .more { max-height: 0; overflow: hidden; color: var(--muted); font: 400 13px/18px var(--font-sans); transition: max-height var(--t-enter), margin var(--t-enter); }
+.win:hover .more, .win:focus-visible .more { max-height: 40px; margin-top: 4px; }
+@media (max-width: 760px) {
+  .stage { height: auto; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+  .win { position: static; width: auto; }
+}
+.motion-tokens { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-lg); margin-top: var(--sp-lg); }
+@media (max-width: 760px) { .motion-tokens { grid-template-columns: 1fr; } }
+.mt { border: 1px solid var(--outline); border-radius: var(--r-md); padding: var(--sp-lg); background: var(--surface-card); }
+.mt .track { height: 6px; background: var(--surface-muted); border-radius: 3px; position: relative; margin: var(--sp-lg) 0 var(--sp-md); }
+.mt .dot { position: absolute; top: -5px; left: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); }
+.mt:hover .dot.a { left: calc(100% - 16px); transition: left 180ms ease-out; }
+.mt:hover .dot.b { left: calc(100% - 16px); transition: left 280ms cubic-bezier(0.2, 0, 0, 1); }
+.mt .dot { transition: left 180ms ease-out; }
+
+/* ---------- 말투 ---------- */
+.voice { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-lg); }
+@media (max-width: 760px) { .voice { grid-template-columns: 1fr; } }
+.voice .v { border-radius: var(--r-md); padding: var(--sp-lg); border: 1px solid var(--outline); background: var(--surface-card); }
+.voice .v .lbl { font: 600 12px/16px var(--font-sans); margin-bottom: 10px; display: flex; gap: 6px; align-items: center; }
+.voice .v.do .lbl { color: var(--accent-text); }
+.voice .v.dont { background: transparent; border-style: dashed; }
+.voice .v.dont p { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--outline); }
+.names { display: flex; flex-wrap: wrap; gap: var(--sp-sm); margin-top: var(--sp-lg); }
+
+/* ---------- 마무리 띠 ---------- */
+.band { background: var(--band); color: var(--on-band); padding: var(--sp-section) 0; }
+.band .wrap { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--sp-xl); flex-wrap: wrap; }
+.band p { color: #ACAAAD; margin-top: var(--sp-md); max-width: 520px; }
+.band .button-secondary { border-color: #F5F5F3; color: #F5F5F3; }
+.band .button-secondary:hover { background: #F5F5F3; color: #1D1D1F; }
+.foot { padding: var(--sp-xl) 0; font: 500 12px/16px var(--font-num); color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="head">
+  <div class="wrap">
+    <a class="logo" href="#top"><i class="logo-mark" aria-hidden="true"></i><b>LAB241</b><span>DESIGN SYSTEM</span></a>
+    <nav class="toc" aria-label="목차">
+      <a href="#colors">색</a><a href="#type">글자</a><a href="#layout">여백·모서리</a><a href="#depth">깊이·모션</a><a href="#components">컴포넌트</a><a href="#voice">말투</a>
+    </nav>
+    <button class="btn btn-sm button-icon theme-btn" id="themeBtn" type="button" aria-label="다크 모드로 바꾸기" title="라이트/다크 전환">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================= 히어로 ================= -->
+<section class="hero">
+  <div class="bg-num" aria-hidden="true">241</div>
+  <div class="wrap">
+    <div class="idx">DESIGN.MD · v1 · 2026.12</div>
+    <h1 class="t-display-xl" style="margin-top:24px">Editorial Hardware<br>&amp; AI System</h1>
+    <p class="t-body-lg">넉넉한 여백과 스위스풍의 또렷한 글자 위에, 산업용 주황을 아껴 쓰는 따뜻한 미니멀 에디토리얼 디자인 시스템입니다. 강의 녹화 장비, 영상 관리 소프트웨어, AI 강의 번역을 만드는 랩241의 정밀함과 차분함을 함께 담습니다.</p>
+    <div class="hero-meta">
+      <span class="chip">기관 구매 담당자</span>
+      <span class="chip">상담 중인 고객</span>
+      <span class="chip-status chip on">라이트 모드 기본</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 01 색 ================= -->
+<section class="sec" id="colors">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="idx">01 — COLORS</div></div>
+      <div>
+        <h2 class="t-headline-lg">색</h2>
+        <p class="t-body-lg muted" style="margin-top:16px">따뜻한 오프화이트 바탕(#FAFAF8)과 짙은 차콜 글씨(#1D1D1F)가 기본입니다. 주황 #F39800은 유일한 강조색으로, 기본 버튼과 작은 방향 표시에만 씁니다.</p>
+      </div>
+    </div>
+
+    <div class="accent-hero">
+      <div class="accent-big">
+        <div class="t-mono-sm">ACCENT</div>
+        <div>
+          <div class="t-display-stat">#F39800</div>
+          <div class="t-label-lg" style="margin-top:8px">Industrial Orange · 주황 위 글씨는 #1D1D1F</div>
+        </div>
+      </div>
+      <div class="rules">
+        <div class="t-title-md">주황을 쓰는 곳</div>
+        <ul class="t-body-md">
+          <li>기본 버튼(button-primary) 바탕</li>
+          <li>섹션 번호 앞 작은 표시, 포커스 링, 마우스를 올린 창 테두리</li>
+          <li>글씨로 쓸 때는 accent-text (라이트 #9E6100, 다크 #F39800)</li>
+          <li>넓은 면, 배경, 본문 글씨에는 쓰지 않습니다</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sub">대비 확인 <code>WCAG AA</code></div>
+    <div class="contrast">
+      <div style="background:#F39800;color:#1D1D1F">#1D1D1F 위 주황 <code>7.5 : 1</code></div>
+      <div style="background:#FAFAF8;color:#9E6100;border:1px solid var(--outline)">accent-text 라이트 <code>4.8 : 1</code></div>
+      <div style="background:#161618;color:#F39800">accent-text 다크 <code>8.0 : 1</code></div>
+      <div style="background:#FAFAF8;color:#5F5E60;border:1px solid var(--outline)">muted 글씨 <code>6.2 : 1</code></div>
+    </div>
+
+    <div class="sub">현재 모드 토큰 <code>오른쪽 위 버튼으로 바꿔 보세요</code></div>
+    <div class="swatches" id="swatches"></div>
+
+    <div class="sub">라이트 / 다크 값 <code>design.md colors.light · colors.dark</code></div>
+    <div class="mode-cols" id="modeCols"></div>
+  </div>
+</section>
+
+<!-- ================= 02 글자 ================= -->
+<section class="sec alt" id="type">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="idx">02 — TYPOGRAPHY</div></div>
+      <div>
+        <h2 class="t-headline-lg">글자</h2>
+        <p class="t-body-lg muted" style="margin-top:16px">Noto Sans KR이 한글·영문 제목, 본문, UI 라벨을 모두 맡습니다. IBM Plex Sans Light(300)는 큰 숫자와 파일·인덱스 라벨에만 씁니다. 32px보다 큰 제목은 모바일 크기가 따로 있습니다. 창 폭을 760px 아래로 줄이면 모바일 크기로 바뀝니다.</p>
+      </div>
+    </div>
+
+    <div class="fonts">
+      <div class="font-card">
+        <div class="t-mono-sm muted">PRIMARY · 400 500 600 700</div>
+        <div class="big" style="font-weight:700;letter-spacing:-2px">가 Aa</div>
+        <div class="t-title-md">Noto Sans KR</div>
+        <p class="t-body-md muted" style="margin-top:6px">제목, 본문, 버튼, 메뉴, 라벨</p>
+      </div>
+      <div class="font-card">
+        <div class="t-mono-sm muted">NUMERALS · 300 LIGHT</div>
+        <div class="big num">0241</div>
+        <div class="t-title-md">IBM Plex Sans</div>
+        <p class="t-body-md muted" style="margin-top:6px">큰 지표 숫자, 파일·인덱스 라벨, tabular-nums</p>
+      </div>
+    </div>
+
+    <div id="typeScale"></div>
+  </div>
+</section>
+
+<!-- ================= 03 여백·모서리 ================= -->
+<section class="sec" id="layout">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="idx">03 — LAYOUT &amp; SHAPES</div></div>
+      <div>
+        <h2 class="t-headline-lg">여백과 모서리</h2>
+        <p class="t-body-lg muted" style="margin-top:16px">데스크톱은 1440px 화면 기준 1200px 가운데 컨테이너, 모바일은 390px 기준 좌우 20px입니다. 섹션 위아래 여백은 일반 기업 사이트의 1.5배(데스크톱 144~160px, 모바일 72~96px)로 숨 쉴 자리를 둡니다.</p>
+      </div>
+    </div>
+
+    <div class="sub">여백 <code>spacing</code></div>
+    <div class="space-list" id="spaceList"></div>
+
+    <div class="layout-grid">
+      <div class="stat"><div class="t-display-stat">1200</div><div class="t-label-md muted">데스크톱 컨테이너(px) · 기준 화면 1440</div></div>
+      <div class="stat"><div class="t-display-stat">20</div><div class="t-label-md muted">모바일 좌우 여백(px) · 기준 화면 390</div></div>
+      <div class="stat"><div class="t-display-stat">144–160</div><div class="t-label-md muted">데스크톱 섹션 위아래 여백(px)</div></div>
+    </div>
+
+    <div class="sub" style="margin-top:64px">모서리 <code>rounded</code></div>
+    <div class="radii" id="radii"></div>
+  </div>
+</section>
+
+<!-- ================= 04 깊이·모션 ================= -->
+<section class="sec alt" id="depth">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="idx">04 — ELEVATION &amp; MOTION</div></div>
+      <div>
+        <h2 class="t-headline-lg">깊이와 모션</h2>
+        <p class="t-body-lg muted" style="margin-top:16px">면은 그림자 대신 색의 단계(#FAFAF8 → #F1F0EC → #FFFFFF)와 1px 선으로 나눕니다. 그림자는 히어로에 떠 있는 맥 스타일 미리보기 창에만 씁니다. 모션은 기기에서 '동작 줄이기'를 켜면 모두 멈춥니다.</p>
+      </div>
+    </div>
+
+    <div class="depth">
+      <div style="background:var(--surface)"><span class="t-mono-sm muted">SURFACE</span><b class="t-title-md">기본 바탕</b></div>
+      <div style="background:var(--surface-alt);border-left:1px solid var(--outline)"><span class="t-mono-sm muted">SURFACE-ALT</span><b class="t-title-md">강조 솔루션 띠</b></div>
+      <div style="background:var(--surface-card);border-left:1px solid var(--outline)"><span class="t-mono-sm muted">SURFACE-CARD</span><b class="t-title-md">카드</b></div>
+    </div>
+
+    <div class="stage" aria-label="히어로 미리보기 창 예시">
+      <div class="bg-num" aria-hidden="true">2015</div>
+      <div class="win" tabindex="0"><div class="bar"><i></i><i></i><i></i></div><div class="scr">LABY-CMS</div><div class="cap"><b>강의 녹화와 영상 관리</b><div class="more">녹화부터 영상 관리까지 한 번에 운영합니다.</div></div></div>
+      <div class="win" tabindex="0"><div class="bar"><i></i><i></i><i></i></div><div class="scr">Laby Transfer</div><div class="cap"><b>AI 강의 번역</b><div class="more">강의를 실시간으로 번역해 자막으로 보여 줍니다.</div></div></div>
+      <div class="win" tabindex="0"><div class="bar"><i></i><i></i><i></i></div><div class="scr">SIMGO</div><div class="cap"><b>의료 시뮬레이션</b><div class="more">실습 영상을 녹화하고 디브리핑합니다.</div></div></div>
+    </div>
+    <p class="t-label-md muted" style="margin-top:12px">창은 회전 없이 4.5~6.5초 주기로 8~10px 위아래로 뜹니다. 마우스를 올리면 살짝 커지고 주황 테두리와 한 줄 설명이 나타납니다.</p>
+
+    <div class="motion-tokens">
+      <div class="mt"><div class="t-title-md">state-change</div><div class="track"><span class="dot a"></span></div><code class="t-mono-sm muted">180ms · ease-out · 상태 바뀜(hover, 선택)</code></div>
+      <div class="mt"><div class="t-title-md">surface-enter</div><div class="track"><span class="dot b"></span></div><code class="t-mono-sm muted">280ms · cubic-bezier(0.2, 0, 0, 1) · 면 등장</code></div>
+    </div>
+    <p class="t-label-md muted" style="margin-top:12px">카드에 마우스를 올리면 점이 움직입니다.</p>
+  </div>
+</section>
+
+<!-- ================= 05 컴포넌트 ================= -->
+<section class="sec" id="components">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="idx">05 — COMPONENTS</div></div>
+      <div>
+        <h2 class="t-headline-lg">컴포넌트</h2>
+        <p class="t-body-lg muted" style="margin-top:16px">design.md에 이름이 나온 버튼·카드·칩·글자 컴포넌트입니다. 원본 components/*.html 파일은 받지 못해서, design.md 규칙으로 다시 그렸습니다.</p>
+      </div>
+    </div>
+
+    <div class="sub">Button <code>button-primary · button-icon · button-with-icon</code></div>
+    <div class="row">
+      <button class="btn button-primary" type="button">도입 문의</button>
+      <button class="btn button-primary" type="button">솔루션 찾기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+      <button class="btn button-secondary" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>제품 소개서 받기</button>
+      <button class="btn button-icon" type="button" aria-label="재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg></button>
+      <a class="btn button-ghost" href="#components">전체 제품 보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <button class="btn button-primary" type="button" disabled>보내는 중</button>
+    </div>
+    <div class="row" style="margin-top:16px">
+      <button class="btn btn-sm button-primary" type="button">작은 버튼</button>
+      <button class="btn btn-sm button-secondary" type="button">작은 외곽선</button>
+      <button class="btn btn-sm button-icon" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+
+    <div class="sub">Card <code>card-elevated · card-action · card-interactive · card-interactive-2</code></div>
+    <div class="cards">
+      <div class="card card-elevated">
+        <span class="t-mono-sm">CARD-ELEVATED</span>
+        <div class="t-display-stat" style="margin-top:8px">250+</div>
+        <p class="t-body-md">랩241과 함께하는 기관 수입니다.</p>
+      </div>
+      <div class="card card-action">
+        <span class="t-mono-sm">CARD-ACTION</span>
+        <div class="t-title-lg">입찰·제안 서류</div>
+        <p class="t-body-md">사양표와 회사 개요를 한 번에 받습니다.</p>
+        <div class="row"><button class="btn btn-sm button-primary" type="button">내려받기</button><button class="btn btn-sm button-secondary" type="button">문의</button></div>
+      </div>
+      <a class="card card-interactive" href="#components">
+        <span class="t-mono-sm">SOLUTION 01</span>
+        <div class="t-title-lg">강의 녹화와 영상 관리</div>
+        <p class="t-body-md">LABY-COS, LABY-CMS로 강의실 녹화부터 영상 관리까지 운영합니다.</p>
+        <span class="go">자세히 보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      </a>
+      <a class="card card-interactive card-interactive-2" href="#components">
+        <div class="media"><span>CASE</span></div>
+        <div class="body">
+          <div class="row" style="gap:6px"><span class="chip-status chip">대학</span><span class="chip-status chip">2026</span></div>
+          <div class="t-title-md">○○대학교 강의실 녹화 구축</div>
+          <p class="t-body-md">강의실 24곳에 녹화 장비를 설치했습니다.</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="sub">Chip <code>chip-action · chip-input · chip-with-icon · 상태</code></div>
+    <div class="row" style="gap:8px">
+      <button class="chip chip-action" type="button" aria-pressed="true">전체</button>
+      <button class="chip chip-action" type="button" aria-pressed="false">대학</button>
+      <button class="chip chip-action" type="button" aria-pressed="false">병원</button>
+      <button class="chip chip-action" type="button" aria-pressed="false">학원</button>
+      <span class="chip chip-input">서울<button class="x" type="button" aria-label="서울 지우기">×</button></span>
+      <span class="chip chip-with-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>2026 납품</span>
+      <span class="chip chip-status on">판매 중</span>
+      <span class="chip chip-status">준비 중</span>
+    </div>
+
+    <div class="sub">Typography <code>typography-display · typography-body · typography-label</code></div>
+    <div class="card" style="padding:40px">
+      <span class="t-mono-sm">02 — PRODUCTS</span>
+      <div class="t-display-lg" style="margin-top:12px">강의실에서 실습실까지,<br>영상으로 남깁니다.</div>
+      <p class="t-body-lg" style="margin-top:16px;max-width:640px">랩241은 강의 녹화와 의료 시뮬레이션 디브리핑을 위한 장비·소프트웨어·플랫폼을 직접 개발하고, 설계부터 구축·유지보수까지 책임집니다.</p>
+      <div class="row" style="margin-top:16px"><span class="t-label-lg">label-lg 라벨</span><span class="t-label-md muted">label-md 보조 라벨</span><span class="t-label-sm muted">label-sm 작은 라벨</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 말투 ================= -->
+<section class="sec alt" id="voice">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="idx">06 — VOICE</div></div>
+      <div>
+        <h2 class="t-headline-lg">말투와 표기</h2>
+        <p class="t-body-lg muted" style="margin-top:16px">모든 문구는 차분한 '~합니다' 체로 씁니다. 느낌표와 이모지는 쓰지 않습니다. 제품 이름은 정해진 표기 그대로 씁니다.</p>
+      </div>
+    </div>
+    <div class="voice">
+      <div class="v do"><div class="lbl">이렇게 씁니다</div><p class="t-body-lg">강의 영상을 자동으로 녹화하고, 학습관리시스템에 바로 올립니다.</p></div>
+      <div class="v dont"><div class="lbl muted">쓰지 않습니다</div><p class="t-body-lg">강의 녹화, 이제 완전 자동!! 지금 바로 경험해 보세요</p></div>
+    </div>
+    <div class="names">
+      <span class="chip">LABY-COS</span><span class="chip">Laby Transfer</span><span class="chip">이서당 3.0</span><span class="chip">LABY-CMS</span><span class="chip">LABY CDN</span><span class="chip">SIMGO</span><span class="chip">클라우드러닝</span><span class="chip">Transfer Duet</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 마무리 띠 ================= -->
+<section class="band">
+  <div class="wrap">
+    <div>
+      <div class="idx" style="color:#ACAAAD">CLOSING INQUIRY BAND</div>
+      <h2 class="t-headline-lg" style="margin-top:16px">도입을 검토하고 계신가요</h2>
+      <p class="t-body-lg">기관에 맞는 구성과 견적을 안내합니다. 마지막 문의 띠는 언제나 #1D1D1F 바탕입니다.</p>
+    </div>
+    <div class="row"><button class="btn button-primary" type="button">도입 문의</button><button class="btn button-secondary" type="button">자료 받기</button></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">LAB241 DESIGN SYSTEM · 원본 design/design.md (Google Stitch) · 2026.12.17</div></footer>
+
+<script>
+(function () {
+  var C = {
+    light: { primary:"#1D1D1F","on-primary":"#FAFAF8",surface:"#FAFAF8","on-surface":"#1D1D1F","surface-alt":"#F1F0EC","on-surface-alt":"#1D1D1F","surface-card":"#FFFFFF","on-surface-card":"#1D1D1F","surface-muted":"#E8E6E1","on-surface-muted":"#474649",muted:"#5F5E60",outline:"#D8D6D0","outline-strong":"#1D1D1F","accent-text":"#9E6100" },
+    dark:  { primary:"#FAFAF8","on-primary":"#1D1D1F",surface:"#161618","on-surface":"#F5F5F3","surface-alt":"#1D1D1F","on-surface-alt":"#F5F5F3","surface-card":"#222225","on-surface-card":"#F5F5F3","surface-muted":"#2C2C30","on-surface-muted":"#C8C6C8",muted:"#ACAAAD",outline:"#38383C","outline-strong":"#F5F5F3","accent-text":"#F39800" }
+  };
+  var USE = { primary:"기본 버튼 외 강한 면", surface:"페이지 바탕", "surface-alt":"강조 솔루션 띠", "surface-card":"카드", "surface-muted":"이미지 자리, 상태 칩", muted:"보조 글씨", outline:"1px 구분선", "outline-strong":"외곽선 버튼", "accent-text":"주황 글씨" };
+  var html = document.documentElement;
+
+  function renderSwatches() {
+    var mode = html.getAttribute("data-theme");
+    var out = "";
+    Object.keys(USE).forEach(function (k) {
+      var on = C[mode]["on-" + k] || (k === "muted" || k === "accent-text" ? C[mode]["surface"] : C[mode]["on-surface"]);
+      var bg = C[mode][k];
+      var fg = (k === "muted" || k === "accent-text") ? C[mode]["surface"] : on;
+      out += '<div class="sw"><div class="chipc" style="background:' + bg + ';color:' + fg + '">Aa 가</div><div class="meta"><b>' + k + '</b><code>' + bg + '</code><span class="t-label-sm muted">' + USE[k] + '</span></div></div>';
+    });
+    document.getElementById("swatches").innerHTML =
+      '<div class="sw"><div class="chipc" style="background:#F39800;color:#1D1D1F">Aa 가</div><div class="meta"><b>accent</b><code>#F39800</code><span class="t-label-sm muted">두 모드 공통</span></div></div>' + out;
+  }
+  function renderModes() {
+    var out = "";
+    ["light", "dark"].forEach(function (m) {
+      out += '<div><div class="mode-title"><span class="chip-status chip' + (m === "light" ? " on" : "") + '">' + (m === "light" ? "라이트 · 기본" : "다크") + '</span></div><div class="mode-table">';
+      Object.keys(C[m]).forEach(function (k) {
+        out += '<div class="mt-row"><i style="background:' + C[m][k] + '"></i><span>' + k + '</span><code>' + C[m][k] + '</code></div>';
+      });
+      out += '</div></div>';
+    });
+    document.getElementById("modeCols").innerHTML = out;
+  }
+
+  var T = [
+    ["display-xl","Noto Sans KR · 700","64 / 78 · -1.5","모바일 32 / 42","강의실에서 실습실까지"],
+    ["display-lg","Noto Sans KR · 700","48 / 60 · -1.0","모바일 30 / 38","영상으로 남깁니다"],
+    ["display-stat","IBM Plex Sans · 300","44 / 52 · -1.0","모바일 28 / 34","250+ 1,240 98.6%"],
+    ["headline-lg","Noto Sans KR · 700","36 / 46 · -0.7","모바일 26 / 34","두 개의 현장, 하나의 영상 기술"],
+    ["headline-md","Noto Sans KR · 600","28 / 38 · -0.4","","강의 녹화와 영상 관리"],
+    ["title-lg","Noto Sans KR · 600","22 / 32 · -0.3","","AI 강의 번역 Laby Transfer"],
+    ["title-md","Noto Sans KR · 600","18 / 26 · -0.2","","의료 시뮬레이션 디브리핑"],
+    ["body-lg","Noto Sans KR · 400","17 / 28 · -0.1","","랩241은 강의 녹화 장비와 소프트웨어를 직접 개발하고, 설계부터 구축·유지보수까지 책임집니다."],
+    ["body-md","Noto Sans KR · 400","15 / 24 · 0","","강의실 24곳에 녹화 장비를 설치하고 학습관리시스템과 연동했습니다."],
+    ["label-lg","Noto Sans KR · 600","14 / 20 · 0","","도입 문의"],
+    ["label-md","Noto Sans KR · 500","13 / 18 · 0","","전체 제품 보기"],
+    ["label-sm","Noto Sans KR · 500","12 / 16 · 0.1","","판매 중 · 준비 중"],
+    ["mono-sm","IBM Plex Sans · 500","12 / 16 · 0.2","","01 — SOLUTIONS · LABY-COS_v4.2.pdf"]
+  ];
+  document.getElementById("typeScale").innerHTML = T.map(function (t) {
+    return '<div class="type-row"><div class="spec"><b>' + t[0] + '</b><code>' + t[1] + '</code><code>' + t[2] + (t[3] ? ' · ' + t[3] : '') + '</code></div><div class="sample t-' + t[0] + '">' + t[4] + '</div></div>';
+  }).join("");
+
+  var S = [["xs",4],["sm",8],["md",16],["lg",24],["xl",32],["2xl",48],["3xl",64],["section-mobile",80],["section-desktop",144]];
+  document.getElementById("spaceList").innerHTML = S.map(function (s) {
+    return '<div class="space-item"><b>' + s[0] + '</b><code>' + s[1] + 'px</code><div class="bar" style="width:' + s[1] + 'px"></div></div>';
+  }).join("");
+
+  var R = [["sm",6,"작은 요소"],["DEFAULT",10,"버튼"],["md",12,"카드"],["lg",16,"미디어 · 미리보기 창"],["xl",20,"큰 패널"],["full",9999,"태그 · 상태 칩만"]];
+  document.getElementById("radii").innerHTML = R.map(function (r) {
+    return '<div class="radius-box" style="border-radius:' + (r[1] > 100 ? '9999px' : r[1] + 'px') + (r[1] > 100 ? ';aspect-ratio:auto;padding:14px 22px' : '') + '"><b>' + r[0] + '</b><code>' + r[1] + 'px</code><small>' + r[2] + '</small></div>';
+  }).join("");
+
+  var btn = document.getElementById("themeBtn");
+  function setTheme(m) {
+    html.setAttribute("data-theme", m);
+    btn.setAttribute("aria-label", m === "dark" ? "라이트 모드로 바꾸기" : "다크 모드로 바꾸기");
+    try { localStorage.setItem("lab241-ds-theme", m); } catch (e) {}
+    renderSwatches();
+  }
+  btn.addEventListener("click", function () { setTheme(html.getAttribute("data-theme") === "dark" ? "light" : "dark"); });
+  var saved; try { saved = localStorage.getItem("lab241-ds-theme"); } catch (e) {}
+  setTheme(saved === "dark" ? "dark" : "light");
+  renderModes();
+
+  document.querySelectorAll(".chip-action").forEach(function (c) {
+    c.addEventListener("click", function () {
+      document.querySelectorAll(".chip-action").forEach(function (o) { o.setAttribute("aria-pressed", "false"); });
+      c.setAttribute("aria-pressed", "true");
+    });
+  });
+  document.querySelectorAll(".chip-input .x").forEach(function (x) {
+    x.addEventListener("click", function () { x.parentNode.remove(); });
+  });
+})();
+</script>
+</body>
+</html>
