@@ -147,7 +147,9 @@ img{display:block;max-width:100%}
 
 
 /* ---------- 덮는 전환 (Maze식, 부드러운 둥근 조각) ---------- */
-.cover{position:relative;height:190vh;margin-top:-10vh}
+.pinwrap{position:relative}
+.hero{position:sticky;z-index:1;will-change:opacity,transform,filter;transform-origin:50% 70%}
+.cover{position:relative;z-index:2;height:190vh}
 .stage{position:sticky;top:0;height:100vh;display:grid;place-items:center;background:var(--surface);opacity:0}
 .big{width:min(640px,78vw,74vh);aspect-ratio:1;border-radius:27.6%;box-shadow:none!important;will-change:transform,filter,border-radius;background:radial-gradient(120% 120% at 25% 15%,#FFB43D,#F39800 55%,#E88A00);display:grid;place-items:center;text-align:center;color:#1D1D1F;position:relative;overflow:hidden;box-shadow:0 40px 120px -40px rgba(243,152,0,.55)}
 .big::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.35) 1px,transparent 1.5px);background-size:22px 22px;opacity:.5;-webkit-mask-image:radial-gradient(circle at 50% 50%,transparent 35%,#000 80%);mask-image:radial-gradient(circle at 50% 50%,transparent 35%,#000 80%)}
@@ -320,7 +322,7 @@ img{display:block;max-width:100%}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv,.ld .hero *,.ld .card,.ld .hd{opacity:1!important;transform:none!important}
-  .cover{height:auto;margin:0;padding:var(--sp-section) 0}.stage{position:static;height:auto;opacity:1!important}.tiles{display:none}.big{transform:none!important;opacity:1!important;filter:none!important}.dot{transform:translate(-50%,-50%) scale(1)!important}.hole{opacity:1!important}
+  .hero{position:static}.cover{height:auto;margin:0;padding:var(--sp-section) 0}.stage{position:static;height:auto;opacity:1!important}.tiles{display:none}.big{transform:none!important;opacity:1!important;filter:none!important}.dot{transform:translate(-50%,-50%) scale(1)!important}.hole{opacity:1!important}
 }
 </style>
 </head>
@@ -362,7 +364,8 @@ img{display:block;max-width:100%}
 
 <div class="tiles" id="tiles" aria-hidden="true"></div>
 <main id="top">
-  <section class="hero">
+  <div class="pinwrap">
+  <section class="hero" id="hero">
     <div class="eyebrow">강의 녹화 · 의료 실습 · AI 번역 · 학원 · 기업 방송</div>
     <h1 class="t-hero"><span class="ln"><span>녹화부터 번역까지,</span></span><span class="ln"><span>교육 영상의 처음과 끝</span></span></h1>
     <p class="sub t-blg">녹화 장비부터 영상 관리, AI 번역까지 랩241이 직접 만들고 설치합니다.</p>
@@ -379,6 +382,7 @@ img{display:block;max-width:100%}
       </div></div>
     </div>
   </section>
+  </div>
   <section class="stats"><div class="row" id="stats"></div></section>
 
   <section class="sol" id="solutions">
@@ -634,8 +638,15 @@ const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), ease=t=>t<.5?4*t*t*t:1-Math.pow
 let pCur=0,pTgt=0,loop=0,spin=0,lastT=0;
 const F=1100;
 function target(){const H=innerHeight,top=cover.getBoundingClientRect().top+scrollY;return cl((scrollY-(top-H*.95))/(cover.offsetHeight-H*.05))}
+const heroEl=$('#hero');
+function pinHero(){heroEl.style.top=Math.min(0,innerHeight-heroEl.offsetHeight)+'px'}
 function render(p){
   const W=innerWidth,H=innerHeight,cx=W/2,cy=H/2;
+  // 첫 화면은 제자리에 멈춘 채 스르륵 사라짐 (Maze처럼)
+  const ho=es(cl(p/.26));
+  heroEl.style.opacity=(1-ho).toFixed(3);
+  heroEl.style.transform=`scale(${(1-.04*ho).toFixed(4)})`;
+  heroEl.style.filter=ho>0.01?`blur(${(ho*8).toFixed(1)}px)`:'none';
   tilesEl.style.visibility=(p>0.001&&p<.86)?'visible':'hidden';
   const tilt=-.32; // 구를 살짝 기울여 입체감
   for(const t of T){
@@ -677,7 +688,7 @@ function tickC(now){loop=0;const dt=lastT?Math.min(.05,(now-lastT)/1000):0;lastT
   const spinning=pCur>.28&&pCur<.86; spin+=dt*(.5+(pTgt-pCur)*6);
   render(pCur);
   if(pCur!==pTgt||spinning)loop=requestAnimationFrame(tickC);else lastT=0}
-if(!reduce){buildTiles();pCur=pTgt=target();render(pCur);addEventListener('scroll',coverFrame,{passive:true});addEventListener('resize',()=>{buildTiles();pCur=pTgt=target();render(pCur)});}
+if(!reduce){pinHero();buildTiles();pCur=pTgt=target();render(pCur);addEventListener('scroll',coverFrame,{passive:true});addEventListener('resize',()=>{pinHero();buildTiles();pCur=pTgt=target();render(pCur)});}
 
 /* ---------- 시작 ---------- */
 requestAnimationFrame(()=>{document.body.classList.remove('ld');setTimeout(()=>{document.body.classList.add('booted');fitRings();auto()},1500)});
