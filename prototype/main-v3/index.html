@@ -140,7 +140,7 @@ img{display:block;max-width:100%}
 .card .tag b{font:400 12px/1 var(--font-num);color:#9E6100}
 .card .ring{position:absolute;inset:0;z-index:4;pointer-events:none}
 .card .ring rect{fill:none;stroke:var(--accent);stroke-width:4;stroke-dasharray:1;stroke-dashoffset:1}
-.card.play .ring rect{animation:ring 5s linear forwards}
+.card.play .ring rect{animation:ring 3s linear forwards}
 @keyframes ring{to{stroke-dashoffset:0}}
 .card .rec{position:absolute;right:10px;bottom:10px;z-index:3;font:500 12px/1 var(--font-num);color:#fff;background:rgba(0,0,0,.45);padding:5px 8px;border-radius:var(--r-sm);opacity:0;transition:opacity .3s;display:flex;gap:6px;align-items:center}
 .card .rec::before{content:"";width:6px;height:6px;border-radius:50%;background:#ff4d3d;animation:blink 1s steps(2) infinite}
@@ -631,7 +631,7 @@ $('#cards').innerHTML=HERO.map(h=>[SOL[h.sol],h,h.sol]).map(([s,h,i])=>`
  <div class="card" data-i="${i}" style="--f:${h.f};--ar:${h.ar};--mt:${h.mt}" tabindex="0" role="button" aria-label="${s.name} 영상 미리보기">
   <div class="media">${h.vid?`<video src="${h.vid}" poster="${h.poster}" muted loop playsinline preload="auto"></video>`:media(h.img||s.img,'AI 영상 자리<br>'+h.ar.replace('/',':'))}</div>
   <div class="tag"><b>${s.no}</b>${s.name}</div>
-  <div class="rec">재생 중 <span class="tc">0:00</span> / 0:05</div>
+  <div class="rec">재생 중 <span class="tc">0:00</span> / 0:03</div>
   <svg class="ring" preserveAspectRatio="none"><rect pathLength="1" x="1" y="1" rx="11" ry="11"/></svg>
  </div>`).join('');
 
@@ -646,7 +646,7 @@ function drawLinks(){lk.innerHTML='';lkPaths=[];lkNodes=[];
   pts.forEach(q=>{const n=document.createElementNS(NS,'circle');n.setAttribute('class','nd');n.setAttribute('cx',q.x);n.setAttribute('cy',q.y);n.setAttribute('r',4);lk.appendChild(n);lkNodes.push(n)});
   lkPk=document.createElementNS(NS,'circle');lkPk.setAttribute('class','pk');lkPk.setAttribute('r',4.5);lk.appendChild(lkPk);
   if(cur>=0)lkNodes[cur].classList.add('on')}
-function travel(i){const p=lkPaths[i];if(!p||reduce)return;const L=p.getTotalLength(),t0=performance.now(),D=900;
+function travel(i){const p=lkPaths[i];if(!p||reduce)return;const L=p.getTotalLength(),t0=performance.now(),D=700;
   p.classList.add('on');lkPk.style.opacity=1;
   (function f(n){const k=Math.min((n-t0)/D,1),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,pt=p.getPointAtLength(L*e);
     lkPk.setAttribute('cx',pt.x);lkPk.setAttribute('cy',pt.y);if(k<1)requestAnimationFrame(f);else{lkPk.style.opacity=0;setTimeout(()=>p.classList.remove('on'),600)}})(t0)}
@@ -664,9 +664,9 @@ function play(i){
   cards.forEach(x=>{const v=x.querySelector('video');if(v&&x!==c)v.pause()});
   const v=c.querySelector('video'); if(v){v.currentTime=0;v.play().catch(()=>{})}
   const tc=c.querySelector('.tc'); let t=0; tc.textContent='0:00';
-  tick=setInterval(()=>{t++;tc.textContent='0:0'+Math.min(t,5)},1000);
+  tick=setInterval(()=>{t++;tc.textContent='0:0'+Math.min(t,3)},1000);
 }
-function auto(){clearTimeout(timer);if(hovering||reduce)return;timer=setTimeout(()=>{play((cur+1)%cards.length);auto()},cur<0?600:5000)}
+function auto(){clearTimeout(timer);if(hovering||reduce)return;timer=setTimeout(()=>{play((cur+1)%cards.length);auto()},cur<0?600:3000)}
 cards.forEach((c,i)=>{
   c.addEventListener('mouseenter',()=>{hovering=true;clearTimeout(timer);play(i)});
   c.addEventListener('focus',()=>{hovering=true;clearTimeout(timer);play(i)});
