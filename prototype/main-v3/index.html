@@ -60,13 +60,14 @@ img{display:block;max-width:100%}
 .muted{color:var(--muted)} .acc{color:var(--accent-text)}
 
 /* 버튼 · 칩 */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 24px;border-radius:var(--r);font:600 15px/1 var(--font-sans);border:1px solid transparent;transition:background var(--t-state),color var(--t-state),border-color var(--t-state),transform var(--t-state)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:56px;padding:0 32px;border-radius:var(--r);font:600 18px/26px var(--font-sans);letter-spacing:-.2px;border:1px solid transparent;transition:background var(--t-state),color var(--t-state),border-color var(--t-state),transform var(--t-state)}
 .btn:active{transform:scale(.97)}
 .btn-pri{background:var(--accent);color:var(--on-accent)}
 .btn-pri:hover{background:#E08A00}
 .btn-out{border-color:var(--outline-strong);color:var(--on-surface)}
 .btn-out:hover{background:var(--on-surface);color:var(--surface)}
-.btn-sm{height:36px;padding:0 16px;font-size:14px}
+/* Button 컴포넌트: MD 56·좌우 32·Title/MD 18, SM 36·좌우 16·Label/MD 13 */
+.btn-sm{height:36px;padding:0 16px;font:500 13px/18px var(--font-sans);letter-spacing:0}
 .chip{display:inline-flex;align-items:center;height:28px;padding:0 12px;border:1px solid var(--outline);border-radius:var(--r-full);font:500 12px/1 var(--font-sans);background:var(--surface-card)}
 .lnk{display:inline-flex;gap:6px;align-items:center;font:500 14px/20px var(--font-sans)}
 .lnk .ar{transition:transform var(--t-state)}
