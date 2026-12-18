@@ -158,7 +158,11 @@ img{display:block;max-width:100%}
 .big::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.35) 1px,transparent 1.5px);background-size:22px 22px;opacity:.5;-webkit-mask-image:radial-gradient(circle at 50% 50%,transparent 35%,#000 80%);mask-image:radial-gradient(circle at 50% 50%,transparent 35%,#000 80%)}
 .big-in{position:relative;padding:0 9%}
 /* 로고 원본 비율: 테두리 4.227/47.659=8.87%, 안쪽 모서리 8.925/39.204=22.8%, 점 중심 26.79%·26.97%, 지름 18% */
-.hole{position:absolute;inset:8.87%;border-radius:22.8%;background:var(--surface);opacity:0;z-index:1}
+.hole{display:none}
+.big{background:none!important;overflow:visible!important}
+.ring{position:absolute;inset:0;width:100%;height:100%;z-index:1;overflow:visible}
+.ring rect{fill:none;stroke:url(#ringG);stroke-width:8.87;stroke-dasharray:1 1;stroke-dashoffset:0}
+.dot{box-shadow:0 0 0 0 rgba(243,152,0,0)}
 .big-in{z-index:3;color:var(--on-surface)}
 .big .big-in p{color:var(--muted);opacity:1}
 .dot{position:absolute;left:26.79%;top:26.97%;width:18%;aspect-ratio:1;border-radius:50%;background:#F39800;transform:translate(-50%,-50%) scale(0);z-index:2}
@@ -325,7 +329,7 @@ img{display:block;max-width:100%}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv,.ld .hero *,.ld .card,.ld .hd{opacity:1!important;transform:none!important}
-  .hero{position:static}.cover{height:auto;margin:0;padding:var(--sp-section) 0}.stage{position:static;height:auto;opacity:1!important}.tiles{display:none}.after{margin-top:0;border-radius:0;box-shadow:none}.big{transform:none!important;opacity:1!important;filter:none!important}.dot{transform:translate(-50%,-50%) scale(1)!important}.hole{opacity:1!important}
+  .hero{position:static}.cover{height:auto;margin:0;padding:var(--sp-section) 0}.stage{position:static;height:auto;opacity:1!important}.tiles{display:none}.after{margin-top:0;border-radius:0;box-shadow:none}.big{transform:none!important;opacity:1!important;filter:none!important}.dot{transform:translate(-50%,-50%) scale(1)!important}.ring rect{stroke-dashoffset:0!important}.hole{opacity:1!important}
 }
 </style>
 </head>
@@ -378,7 +382,7 @@ img{display:block;max-width:100%}
 
   <section class="cover" id="cover">
     <div class="stage">
-      <div class="big" id="big"><span class="hole" id="hole"></span><span class="dot" id="dot"></span><div class="big-in">
+      <div class="big" id="big"><span class="hole" id="hole"></span><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="ringG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB43D"/><stop offset=".55" stop-color="#F39800"/><stop offset="1" stop-color="#E88A00"/></linearGradient></defs><rect id="ringR" x="4.435" y="4.435" width="91.13" height="91.13" rx="23.165" pathLength="1"/></svg><span class="dot" id="dot"></span><div class="big-in">
         <div class="t-llg eb">솔루션</div>
         <h2 class="t-dlg">하는 일마다,<br>쓰는 곳마다 맞춥니다.</h2>
         <p class="t-blg">대학 강의실부터 병원 시뮬레이션 센터, 대형 학원과 공공기관까지 각 현장의 흐름에 맞춘 다섯 가지 구성을 제공합니다.</p>
@@ -637,6 +641,11 @@ function buildTiles(){
     const blur=speck?2+r()*3:far?Math.min(9,(-z-120)/40):near?Math.min(6,(z-260)/30):0;
     out.push({speck,sq,w,h:hh,px,py,z,ph,th,at,gd:r()*.08,blur,op:speck?.35+r()*.3:far?.55+r()*.25:1,fill,dx:(r()-.5)*50,dy:(r()-.5)*50,R:S*.5});
   }
+  // 영상 벽: 조각 28개가 4열×7행 16:9 칸(전체가 거의 정사각형)으로 정렬
+  const cand=out.map((t,i)=>i).filter(i=>!out[i].speck).slice(0,28);
+  const order=cand.map((_,k)=>k).sort(()=>r()-.5);
+  out.forEach(t=>t.cell=-1);
+  cand.forEach((i,k)=>{const t=out[i];t.cell=order[k];t.off=r()*.07;t.lag=r()*.06;if(t.fill.startsWith('#F')&&t.fill>'#FFE')t.fill='#FFC56B'});
   T=out;
   tilesEl.innerHTML=T.map(t=>`<div class="tile ${t.sq?'sq':'wd'}" style="width:${t.w.toFixed(1)}px;height:${t.h.toFixed(1)}px;background:${t.fill};${t.blur?`filter:blur(${t.blur.toFixed(1)}px);`:''}"></div>`).join('');
   T.forEach((t,i)=>t.el=tilesEl.children[i]);
@@ -655,44 +664,56 @@ function render(p){
   heroEl.style.transform=`scale(${(1-.04*ho).toFixed(4)})`;
   heroEl.style.filter=ho>0.01?`blur(${(ho*8).toFixed(1)}px)`:'none';
   tilesEl.style.visibility=(p>0.001&&p<.86)?'visible':'hidden';
-  const tilt=-.32; // 구를 살짝 기울여 입체감
+  const S=Math.min(640,W*.78,H*.74);
   for(const t of T){
     const a=es(cl((p-t.at)/.12));
-    if(t.speck){const f=es(cl((p-.4)/.15));const k=F/(F-t.z);t.el.style.transform=`translate(${(cx+t.px*k-t.w/2).toFixed(1)}px,${(cy+t.py*k-t.h/2).toFixed(1)}px) scale(${(k*(.4+.6*a)).toFixed(3)})`;t.el.style.opacity=(a*t.op*(1-f)).toFixed(3);continue}
-    const g=ease(cl((p-.3-t.gd)/.3));
-    const f=es(cl((p-.6-t.gd*.4)/.1));
-    // 흩어진 자리 (3D)
-    const drift=1-g;
-    const sx=t.px+t.dx*a*drift, sy=t.py+t.dy*a*drift, sz=t.z;
-    // 구 위 자리 + 회전
-    const th=t.th+spin, R=t.R;
-    let qx=R*Math.sin(t.ph)*Math.cos(th), qy=R*Math.cos(t.ph), qz=R*Math.sin(t.ph)*Math.sin(th);
-    const y2=qy*Math.cos(tilt)-qz*Math.sin(tilt), z2=qy*Math.sin(tilt)+qz*Math.cos(tilt); qy=y2; qz=z2;
-    const x=sx+(qx-sx)*g, y=sy+(qy-sy)*g, z=sz+(qz-sz)*g;
-    const k=F/(F-z);
-    const back=g*cl((-qz/R+.2)/1.2); // 구 뒤쪽은 흐리게
-    const s=(0.3+0.7*a)*k*(1-.45*g);
-    t.el.style.transform=`translate(${(cx+x*k-t.w/2).toFixed(1)}px,${(cy+y*k-t.h/2).toFixed(1)}px) scale(${s.toFixed(3)})`;
-    t.el.style.opacity=(a*t.op*(1-f)*(1-.6*back)).toFixed(3);
+    if(t.speck){const f=es(cl((p-.3)/.15));const k=F/(F-t.z);t.el.style.transform=`translate(${(cx+t.px*k-t.w/2).toFixed(1)}px,${(cy+t.py*k-t.h/2).toFixed(1)}px) scale(${(k*(.4+.6*a)).toFixed(3)})`;t.el.style.opacity=(a*t.op*(1-f)).toFixed(3);continue}
+    const sx=t.px+t.dx*a, sy=t.py+t.dy*a;
+    if(t.cell<0){
+      // 벽에 안 들어가는 조각: 멀어지며(바깥·뒤로) 사라짐
+      const o=es(cl((p-.3-t.gd)/.16)), z=t.z-700*o, k=F/(F-z);
+      const x=sx*(1+.5*o), y=sy*(1+.5*o);
+      t.el.style.transform=`translate(${(cx+x*k-t.w/2).toFixed(1)}px,${(cy+y*k-t.h/2).toFixed(1)}px) scale(${((0.3+0.7*a)*k).toFixed(3)})`;
+      t.el.style.opacity=(a*t.op*(1-o)).toFixed(3);
+      t.el.style.filter=t.blur||o>.05?`blur(${(t.blur+o*6).toFixed(1)}px)`:'';
+      t.el.style.zIndex=Math.round(z+1000);
+      continue;
+    }
+    // 영상 벽 칸 자리
+    const g=ease(cl((p-.3-t.lag)/.2));          // 흩어짐 → 벽
+    const c=ease(cl((p-.52)/.1));               // 벽 → 로고 안쪽으로 접힘
+    const Wg=S*(1.15-(1.15-.8)*c), cw=Wg/4, ch=cw*9/16, gap=.14*(1-c)+.02;
+    const col=t.cell%4,row=Math.floor(t.cell/4);
+    const gx=(col-1.5)*cw, gy=(row-3)*ch;
+    const z=t.z*(1-g), x=sx+(gx-sx)*g, y=sy+(gy-sy)*g, k=F/(F-z);
+    const tw=cw*(1-gap), th=ch*(1-gap);
+    const scx=((1-g)*(0.3+0.7*a)*k + g*tw/t.w), scy=((1-g)*(0.3+0.7*a)*k + g*th/t.h);
+    const off=es(cl((p-.62-t.off)/.04)); // 화면이 하나씩 꺼짐
+    t.el.style.transform=`translate(${(cx+x*k-t.w/2).toFixed(1)}px,${(cy+y*k-t.h/2).toFixed(1)}px) scale(${scx.toFixed(3)},${scy.toFixed(3)})`;
+    t.el.style.opacity=(a*Math.max(t.op,g)*(1-off)).toFixed(3);
+    const bl=t.blur*(1-g); t.el.style.filter=bl>.2?`blur(${bl.toFixed(1)}px)`:'';
     t.el.style.zIndex=Math.round(z+1000);
   }
   stage.style.opacity=es(cl((p-.22)/.12));
-  const g1=es(cl((p-.48)/.12)), g2=es(cl((p-.58)/.12));
-  big.style.opacity=g1;
-  big.style.transform=`scale(${(.35+.65*Math.max(g1*.7,g2)).toFixed(3)})`;
-  big.style.borderRadius=(50-22.4*g2).toFixed(2)+'%';
-  big.style.filter=`blur(${((1-g2)*48).toFixed(1)}px)`;
-  $('#hole').style.opacity=es(cl((p-.64)/.07));
+  big.style.opacity=1;big.style.transform='none';big.style.filter='none';
+  // 로고 테두리: 첫 화면 카드 재생 표시처럼 왼쪽 위부터 시계방향으로 그려짐
+  const rd=ease(cl((p-.58)/.12));
+  const rr=$('#ringR'); if(rd>=.999){rr.style.strokeDasharray='none';rr.style.strokeDashoffset=0}else{rr.style.strokeDasharray='1 1';rr.style.strokeDashoffset=(1-rd).toFixed(4)}
+  $('#ringR').style.opacity=rd>0?1:0;
   const ti=es(cl((p-.68)/.07));
   big.querySelector('.big-in').style.opacity=ti;
   big.querySelector('.big-in').style.transform=`translateY(${((1-ti)*20).toFixed(1)}px)`;
-  const d=cl((p-.78)/.07), bo=d<1?eo(d)*(1+.18*Math.sin(d*Math.PI)):1;
-  $('#dot').style.transform=`translate(-50%,-50%) scale(${bo.toFixed(3)})`;
+  // 점: 녹화등처럼 켜지며 한 번 깜빡
+  const d=cl((p-.76)/.1), dot=$('#dot');
+  const on=eo(cl(d/.25)), blink=d>.4&&d<.62?.2:1, glow=d>.62?es(cl((d-.62)/.2))*(1-es(cl((d-.85)/.15))):0;
+  dot.style.transform=`translate(-50%,-50%) scale(${on.toFixed(3)})`;
+  dot.style.opacity=(on*blink).toFixed(2);
+  dot.style.boxShadow=`0 0 ${(28*glow).toFixed(0)}px ${(6*glow).toFixed(0)}px rgba(243,152,0,${(.55*glow).toFixed(2)})`;
 }
 function coverFrame(){pTgt=target();if(!loop)loop=requestAnimationFrame(tickC)}
 function tickC(now){loop=0;const dt=lastT?Math.min(.05,(now-lastT)/1000):0;lastT=now;
   pCur+=(pTgt-pCur)*.14;if(Math.abs(pTgt-pCur)<.0004)pCur=pTgt;
-  const spinning=pCur>.28&&pCur<.86; spin+=dt*(.5+(pTgt-pCur)*6);
+  const spinning=false; spin+=dt*(.5+(pTgt-pCur)*6);
   render(pCur);
   if(pCur!==pTgt||spinning)loop=requestAnimationFrame(tickC);else lastT=0}
 if(!reduce){pinHero();buildTiles();pCur=pTgt=target();render(pCur);addEventListener('scroll',coverFrame,{passive:true});addEventListener('resize',()=>{pinHero();buildTiles();pCur=pTgt=target();render(pCur)});}
