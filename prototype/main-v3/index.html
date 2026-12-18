@@ -324,7 +324,7 @@ img{display:block;max-width:100%}
 .ftx.lit p{opacity:1;transform:none}
 .ftx.col{grid-template-columns:1fr;gap:32px;margin-top:0;align-content:center;height:100%;padding-right:24px}
 .ftx.lit p:nth-child(2){transition-delay:.25s}.ftx.lit p:nth-child(3){transition-delay:.5s}
-.ftx.sync.lit p{opacity:.32;transition-delay:0s!important;transition-duration:.5s}.ftx.sync.lit p.on{opacity:1}
+.ftx.sync p b{display:inline-block;margin-bottom:6px;transition:color .4s}.ftx.sync p.on b{color:var(--accent)}
 /* 01: 추적 카메라 확대 (Screen Studio 참고) */
 .zm{margin-top:48px}
 .zm .scene{position:absolute;inset:0;background:radial-gradient(90% 80% at 50% 30%,#3a342c,#1a1815);transform-origin:0 0;will-change:transform}
@@ -629,7 +629,7 @@ $('#blocks').innerHTML=SOL.map((s,i)=>{
   const head=`<div class="blk-h rv"><span class="no">${s.no}</span><h3 class="t-hlg">${s.name}</h3><p class="t-blg">${s.one}</p><div class="chips">${s.chips.map(c=>`<span class="chip">${c}</span>`).join('')}</div></div>`;
   const tail=`<div class="tailrow"><div class="ref rv"><span class="k">대표 도입</span><span>${s.ref}</span></div><div class="more"><a class="lnk" href="#">솔루션 자세히 보기 <span class="ar">→</span></a></div></div>`;
   let body='';
-  const ftx=`<div class="ftx" data-ftx>${s.feats.map(f=>`<p><b>${f[0]}.</b> ${f[1]}</p>`).join('')}</div>`;
+  const ftx=`<div class="ftx" data-ftx>${s.feats.map(f=>s.layout==='zoom'?`<p><b>${f[0]}</b><br>${f[1]}</p>`:`<p><b>${f[0]}.</b> ${f[1]}</p>`).join('')}</div>`;
   if(s.layout==='wide') body=`<div class="rv" style="margin-top:48px">${vid(s)}</div>${ftx}`;
   if(s.layout==='pic') body=`<div class="split"><div class="pic rv" data-pic><img src="${s.img}" alt="${s.name} 현장">${s.labels.map(l=>`<span class="lbl" style="left:${l[1]};top:${l[2]}">${l[0]}</span>`).join('')}</div><div class="side">${s.feats.map(feat).join('')}</div></div>`;
   if(s.layout==='zoom') body=`<div class="vid zm rv" data-vid data-zoom data-m="0"><div class="scene"><div class="board"><i style="top:22%;width:46%"></i><i style="top:40%;width:62%"></i><i style="top:58%;width:34%"></i></div><div class="desk"></div><div class="prof"></div><div class="frame"></div></div><div class="quad"><div>강사</div><div>판서</div><div>PC 화면</div><div>강의실 전경</div></div><div class="up">강의 녹화 완료 · 자동 게시 중<div class="pb"><i></i></div><small>LMS · OCW에 올리는 중</small></div><div class="tabs"><button class="on" type="button">추적 카메라</button><button type="button">4화면 녹화</button><button type="button">자동 게시</button></div><div class="badge">시안용 움직임 · 실제 영상으로 바뀝니다</div><div class="bar"></div></div>${ftx}`;
