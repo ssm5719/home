@@ -614,7 +614,7 @@ const PAL={soft:['#FFF1D6','#FFE8BF','#FBF3E4'],pop:['#FFD84D','#FFE27A']};
 function rnd(s){return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
 function buildTiles(){
   const r=rnd(241),W=innerWidth,H=innerHeight,mob=W<800;
-  const N=mob?180:420,NS=mob?70:220,S=Math.min(640,W*.78,H*.74),out=[];
+  const N=mob?90:190,NS=mob?30:80,S=Math.min(640,W*.78,H*.74),out=[];
   const seeds=Array.from({length:7},()=>[(r()-.5)*W*.8,(r()-.5)*H*.8]);
   for(let i=0;i<N+NS;i++){
     const speck=i>=N, sq=r()<.6;
