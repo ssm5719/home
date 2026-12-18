@@ -162,7 +162,6 @@ img{display:block;max-width:100%}
 .big{background:none!important;overflow:visible!important}
 .ring{position:absolute;inset:0;width:100%;height:100%;z-index:1;overflow:visible}
 .ring rect{fill:none;stroke:url(#ringG);stroke-width:8.87;stroke-dasharray:1 1;stroke-dashoffset:0}
-.dot{box-shadow:0 0 0 0 rgba(243,152,0,0)}
 .big-in{z-index:3;color:var(--on-surface)}
 .big .big-in p{color:var(--muted);opacity:1}
 .dot{position:absolute;left:26.79%;top:26.97%;width:18%;aspect-ratio:1;border-radius:50%;background:#F39800;transform:translate(-50%,-50%) scale(0);z-index:2}
@@ -641,11 +640,6 @@ function buildTiles(){
     const blur=speck?2+r()*3:far?Math.min(9,(-z-120)/40):near?Math.min(6,(z-260)/30):0;
     out.push({speck,sq,w,h:hh,px,py,z,ph,th,at,gd:r()*.08,blur,op:speck?.35+r()*.3:far?.55+r()*.25:1,fill,dx:(r()-.5)*50,dy:(r()-.5)*50,R:S*.5});
   }
-  // 영상 벽: 조각 28개가 4열×7행 16:9 칸(전체가 거의 정사각형)으로 정렬
-  const cand=out.map((t,i)=>i).filter(i=>!out[i].speck).slice(0,28);
-  const order=cand.map((_,k)=>k).sort(()=>r()-.5);
-  out.forEach(t=>t.cell=-1);
-  cand.forEach((i,k)=>{const t=out[i];t.cell=order[k];t.off=r()*.07;t.lag=r()*.06;if(t.fill.startsWith('#F')&&t.fill>'#FFE')t.fill='#FFC56B'});
   T=out;
   tilesEl.innerHTML=T.map(t=>`<div class="tile ${t.sq?'sq':'wd'}" style="width:${t.w.toFixed(1)}px;height:${t.h.toFixed(1)}px;background:${t.fill};${t.blur?`filter:blur(${t.blur.toFixed(1)}px);`:''}"></div>`).join('');
   T.forEach((t,i)=>t.el=tilesEl.children[i]);
@@ -668,47 +662,29 @@ function render(p){
   for(const t of T){
     const a=es(cl((p-t.at)/.12));
     if(t.speck){const f=es(cl((p-.3)/.15));const k=F/(F-t.z);t.el.style.transform=`translate(${(cx+t.px*k-t.w/2).toFixed(1)}px,${(cy+t.py*k-t.h/2).toFixed(1)}px) scale(${(k*(.4+.6*a)).toFixed(3)})`;t.el.style.opacity=(a*t.op*(1-f)).toFixed(3);continue}
+    // 가운데로 모이면서 작아지고 사라짐 → 같은 자리에 로고가 생김
     const sx=t.px+t.dx*a, sy=t.py+t.dy*a;
-    if(t.cell<0){
-      // 벽에 안 들어가는 조각: 멀어지며(바깥·뒤로) 사라짐
-      const o=es(cl((p-.3-t.gd)/.16)), z=t.z-700*o, k=F/(F-z);
-      const x=sx*(1+.5*o), y=sy*(1+.5*o);
-      t.el.style.transform=`translate(${(cx+x*k-t.w/2).toFixed(1)}px,${(cy+y*k-t.h/2).toFixed(1)}px) scale(${((0.3+0.7*a)*k).toFixed(3)})`;
-      t.el.style.opacity=(a*t.op*(1-o)).toFixed(3);
-      t.el.style.filter=t.blur||o>.05?`blur(${(t.blur+o*6).toFixed(1)}px)`:'';
-      t.el.style.zIndex=Math.round(z+1000);
-      continue;
-    }
-    // 영상 벽 칸 자리
-    const g=ease(cl((p-.3-t.lag)/.2));          // 흩어짐 → 벽
-    const c=ease(cl((p-.52)/.1));               // 벽 → 로고 안쪽으로 접힘
-    const Wg=S*(1.15-(1.15-.8)*c), cw=Wg/4, ch=cw*9/16, gap=.14*(1-c)+.02;
-    const col=t.cell%4,row=Math.floor(t.cell/4);
-    const gx=(col-1.5)*cw, gy=(row-3)*ch;
-    const z=t.z*(1-g), x=sx+(gx-sx)*g, y=sy+(gy-sy)*g, k=F/(F-z);
-    const tw=cw*(1-gap), th=ch*(1-gap);
-    const scx=((1-g)*(0.3+0.7*a)*k + g*tw/t.w), scy=((1-g)*(0.3+0.7*a)*k + g*th/t.h);
-    const off=es(cl((p-.62-t.off)/.04)); // 화면이 하나씩 꺼짐
-    t.el.style.transform=`translate(${(cx+x*k-t.w/2).toFixed(1)}px,${(cy+y*k-t.h/2).toFixed(1)}px) scale(${scx.toFixed(3)},${scy.toFixed(3)})`;
-    t.el.style.opacity=(a*Math.max(t.op,g)*(1-off)).toFixed(3);
-    const bl=t.blur*(1-g); t.el.style.filter=bl>.2?`blur(${bl.toFixed(1)}px)`:'';
+    const g=ease(cl((p-.3-t.gd)/.26));
+    const tx=t.R*.42*Math.sin(t.ph)*Math.cos(t.th), ty=t.R*.42*Math.cos(t.ph);
+    const x=sx+(tx-sx)*g, y=sy+(ty-sy)*g, z=t.z*(1-g), k=F/(F-z);
+    const sc=(0.3+0.7*a)*k*(1-.75*g);
+    const f=es(cl((g-.7)/.3));
+    t.el.style.transform=`translate(${(cx+x*k-t.w/2).toFixed(1)}px,${(cy+y*k-t.h/2).toFixed(1)}px) scale(${sc.toFixed(3)})`;
+    t.el.style.opacity=(a*Math.max(t.op,g*.9)*(1-f)).toFixed(3);
+    const bl=t.blur*(1-g)+f*4; t.el.style.filter=bl>.2?`blur(${bl.toFixed(1)}px)`:'';
     t.el.style.zIndex=Math.round(z+1000);
   }
   stage.style.opacity=es(cl((p-.22)/.12));
-  big.style.opacity=1;big.style.transform='none';big.style.filter='none';
+  const bs=es(cl((p-.4)/.16));big.style.opacity=1;big.style.transform=`scale(${(.85+.15*bs).toFixed(3)})`;big.style.filter='none';
   // 로고 테두리: 첫 화면 카드 재생 표시처럼 왼쪽 위부터 시계방향으로 그려짐
-  const rd=ease(cl((p-.58)/.12));
+  const rd=ease(cl((p-.4)/.18));
   const rr=$('#ringR'); if(rd>=.999){rr.style.strokeDasharray='none';rr.style.strokeDashoffset=0}else{rr.style.strokeDasharray='1 1';rr.style.strokeDashoffset=(1-rd).toFixed(4)}
   $('#ringR').style.opacity=rd>0?1:0;
-  const ti=es(cl((p-.68)/.07));
+  const ti=es(cl((p-.62)/.07));
   big.querySelector('.big-in').style.opacity=ti;
   big.querySelector('.big-in').style.transform=`translateY(${((1-ti)*20).toFixed(1)}px)`;
-  // 점: 녹화등처럼 켜지며 한 번 깜빡
-  const d=cl((p-.76)/.1), dot=$('#dot');
-  const on=eo(cl(d/.25)), blink=d>.4&&d<.62?.2:1, glow=d>.62?es(cl((d-.62)/.2))*(1-es(cl((d-.85)/.15))):0;
-  dot.style.transform=`translate(-50%,-50%) scale(${on.toFixed(3)})`;
-  dot.style.opacity=(on*blink).toFixed(2);
-  dot.style.boxShadow=`0 0 ${(28*glow).toFixed(0)}px ${(6*glow).toFixed(0)}px rgba(243,152,0,${(.55*glow).toFixed(2)})`;
+  const d=cl((p-.72)/.07), bo=d<1?eo(d)*(1+.18*Math.sin(d*Math.PI)):1;
+  $('#dot').style.transform=`translate(-50%,-50%) scale(${bo.toFixed(3)})`;
 }
 function coverFrame(){pTgt=target();if(!loop)loop=requestAnimationFrame(tickC)}
 function tickC(now){loop=0;const dt=lastT?Math.min(.05,(now-lastT)/1000):0;lastT=now;
