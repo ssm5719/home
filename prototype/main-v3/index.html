@@ -337,7 +337,9 @@ img{display:block;max-width:100%}
 .zm .frame{position:absolute;z-index:2;border:2px solid var(--accent);border-radius:8px;pointer-events:none;transition:opacity .4s}
 .zm .frame::after{content:"추적 중";position:absolute;left:-2px;top:-26px;font:500 11px/1 var(--font-num);color:#1D1D1F;background:var(--accent);padding:5px 7px;border-radius:4px}
 .zm .quad{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;background:#111;opacity:0;transition:opacity .5s}
-.zm .quad div{border-radius:6px;background:radial-gradient(100% 100% at 30% 20%,#3d372f,#1d1b18);color:rgba(255,255,255,.7);font:500 13px/1 var(--font-sans);display:flex;align-items:flex-end;padding:14px}
+.zm .quad div{position:relative;overflow:hidden;border-radius:6px;background:#1d1b18}.zm .quad .qv{position:absolute;max-width:none;object-fit:cover}.zm .quad span{position:absolute;left:10px;bottom:10px;color:#fff;font:500 12px/1 var(--font-sans);background:rgba(0,0,0,.5);padding:5px 8px;border-radius:4px}
+.zm .sv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.zm .board,.zm .desk,.zm .prof{display:none}
+.zm[data-m="2"] .sv{filter:brightness(.55)}.zm .badge{transition:opacity .4s}.zm[data-m="1"] .badge{opacity:0}
 .zm .up{position:absolute;right:32px;bottom:32px;width:300px;padding:16px 18px;border-radius:12px;background:rgba(250,250,248,.95);color:#1D1D1F;opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s var(--ease);font:500 13px/18px var(--font-sans)}
 .zm .up .pb{height:4px;border-radius:2px;background:#E8E6E1;margin-top:10px;overflow:hidden}.zm .up .pb i{display:block;height:100%;width:0;background:var(--accent)}
 .zm .up small{display:block;color:#6E6B66;font-weight:400;margin-top:6px}
@@ -632,7 +634,7 @@ $('#blocks').innerHTML=SOL.map((s,i)=>{
   const ftx=`<div class="ftx" data-ftx>${s.feats.map(f=>`<p><b>${f[0]}</b><br>${f[1]}</p>`).join('')}</div>`;
   if(s.layout==='wide') body=`<div class="rv" style="margin-top:48px">${vid(s)}</div>${ftx}`;
   if(s.layout==='pic') body=`<div class="split"><div class="pic rv" data-pic><img src="${s.img}" alt="${s.name} 현장">${s.labels.map(l=>`<span class="lbl" style="left:${l[1]};top:${l[2]}">${l[0]}</span>`).join('')}</div><div class="side">${s.feats.map(feat).join('')}</div></div>`;
-  if(s.layout==='zoom') body=`<div class="vid zm rv" data-vid data-zoom data-m="0"><div class="scene"><div class="board"><i style="top:22%;width:46%"></i><i style="top:40%;width:62%"></i><i style="top:58%;width:34%"></i></div><div class="desk"></div><div class="prof"></div><div class="frame"></div></div><div class="quad"><div>강사</div><div>판서</div><div>PC 화면</div><div>강의실 전경</div></div><div class="up">강의 녹화 완료 · 자동 게시 중<div class="pb"><i></i></div><small>LMS · OCW에 올리는 중</small></div><div class="tabs"><button class="on" type="button">추적 카메라</button><button type="button">4화면 녹화</button><button type="button">자동 게시</button></div><div class="badge">시안용 움직임 · 실제 영상으로 바뀝니다</div><div class="bar"></div></div>${ftx}`;
+  if(s.layout==='zoom') body=`<div class="vid zm rv" data-vid data-zoom data-m="0"><div class="scene"><video class="sv" src="video/01-lecture-track.mp4" poster="video/01-lecture-track-poster.jpg" muted loop playsinline preload="auto"></video><div class="board"><i style="top:22%;width:46%"></i><i style="top:40%;width:62%"></i><i style="top:58%;width:34%"></i></div><div class="desk"></div><div class="prof"></div><div class="frame"></div></div><div class="quad"><div><video class="qv" src="video/01-lecture-track.mp4" muted loop playsinline preload="auto" style="width:459.99999999999994%;height:459.99999999999994%;left:-108.7%;top:-147.8%"></video><span>강사</span></div><div><video class="qv" src="video/01-lecture-track.mp4" muted loop playsinline preload="auto" style="width:220.00000000000003%;height:220.00000000000003%;left:-57.8%;top:-20.4%"></video><span>PPT 화면</span></div><div><video class="qv" src="video/01-lecture-track.mp4" muted loop playsinline preload="auto" style="width:260.0%;height:260.0%;left:-158.0%;top:-12.4%"></video><span>전자칠판</span></div><div><video class="qv" src="video/01-lecture-track.mp4" muted loop playsinline preload="auto" style="width:100%;height:100%;left:0.0%;top:0.0%"></video><span>강의실 전경</span></div></div><div class="up">강의 녹화 완료 · 자동 게시 중<div class="pb"><i></i></div><small>LMS · OCW에 올리는 중</small></div><div class="tabs"><button class="on" type="button">추적 카메라</button><button type="button">4화면 녹화</button><button type="button">자동 게시</button></div><div class="badge">시안용 움직임 · 실제 영상으로 바뀝니다</div><div class="bar"></div></div>${ftx}`;
   if(s.layout==='debrief'){const items=[['손 위생','00:21'],['환자 확인','00:48'],['기도 확보','02:14'],['활력징후 측정','03:05'],['설명과 동의','04:30']];
     body=`<div class="db rv" data-db><div class="db-top"><span class="rec"></span>SIMGO 디브리핑 · CPX 3번 실습실<span class="sp">4채널 · 05:12</span></div><div class="db-main"><div class="db-vid"><img src="${s.img}" alt="${s.name} 현장"><div class="db-mark"><b>02:14</b>기도 확보</div></div><div class="db-side"><h5>평가표 · 핵심 기본 술기</h5>${items.map(it=>`<div class="db-row" data-t="${it[1]}"><span class="cb"></span>${it[0]}<span class="t">${it[1]}</span></div>`).join('')}</div></div><div class="db-tl"><div class="wave"></div>${items.map((it,k)=>`<span class="mk" style="left:${[6,14,43,59,86][k]}%"></span>`).join('')}<div class="ph"></div></div><div class="cur"><svg viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#fff" stroke="#1D1D1F" stroke-width="1.5" stroke-linejoin="round"/></svg></div></div>${ftx}`;}
   if(s.layout==='flow'){const st=[['01','본사 스튜디오','행사와 교육을 녹화합니다'],['02','실시간 송출','전 직원에게 바로 내보냅니다'],['03','사업장 CDN 서버','가까운 서버가 나눠 보냅니다'],['04','사내 영상 포털','부서·권한별로 다시 봅니다']];
@@ -662,19 +664,22 @@ if(zm){const scene=zm.querySelector('.scene'),prof=zm.querySelector('.prof'),fra
   let m=0,mt=0,z=1,cx=.5,t0=performance.now();
   const fx=zm.nextElementSibling&&zm.nextElementSibling.matches('.ftx')?zm.nextElementSibling:null; if(fx)fx.classList.add('sync');
   const setM=k=>{m=k;mt=performance.now();zm.dataset.m=k;tabs.forEach((b,j)=>b.classList.toggle('on',j===k));if(fx)[...fx.children].forEach((q,j)=>q.classList.toggle('on',j===k));pb.style.transition='none';pb.style.width='0';if(k===2){pb.getBoundingClientRect();pb.style.transition='width 3.2s cubic-bezier(.3,.6,.4,1)';pb.style.width='100%'}};
-  tabs.forEach((b,j)=>b.onclick=()=>setM(j));setM(0);
+  const qvs=[...zm.querySelectorAll('.qv')];const setM0=setM;
+  const setMq=k=>{setM0(k);if(k===1){const t=zm.querySelector('.sv').currentTime;qvs.forEach(v=>{v.currentTime=t;v.play().catch(()=>{})})}else qvs.forEach(v=>v.pause())};
+  tabs.forEach((b,j)=>b.onclick=()=>setMq(j));setMq(0);
   zm.appendChild(frame); frame.style.zIndex=2;
   (function f(now){
     const live=zm.classList.contains('live');
     if(live&&!reduce){
-      if(now-mt>4600)setM((m+1)%3);
-      const t=(now-t0)/1000, x=.5+.24*Math.sin(t*.55)+.05*Math.sin(t*1.7);
+      if(now-mt>4600)setMq((m+1)%3);
+      const sv=zm.querySelector('.sv'); if(sv&&sv.paused)sv.play().catch(()=>{});
+      const vt=sv?sv.currentTime:0, x=.335+.04*Math.min(vt,5)/5;
       prof.style.left=(x*100)+'%';
       const W=zm.clientWidth,H=zm.clientHeight;
-      const tz=m===0?1.9:1; z+=(tz-z)*.06; cx+=(x-cx)*.08;
-      const tx=Math.min(0,Math.max(W-W*z,W/2-cx*W*z)), ty=Math.min(0,Math.max(H-H*z,H/2-.56*H*z));
+      const tz=m===0?2.2:1; z+=(tz-z)*.06; cx+=(x-cx)*.08;
+      const tx=Math.min(0,Math.max(W-W*z,W/2-cx*W*z)), ty=Math.min(0,Math.max(H-H*z,H/2-.44*H*z));
       scene.style.transform=`translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${z.toFixed(3)})`;
-      const fw=W*.17,fh=H*.5; frame.style.cssText=`left:${(x*W*z+tx-fw/2).toFixed(1)}px;top:${(.55*H*z+ty-fh/2).toFixed(1)}px;width:${fw}px;height:${fh}px;opacity:${m===0&&z>1.5?1:0}`;
+      const fw=W*.05*z,fh=H*.17*z; frame.style.cssText=`left:${(x*W*z+tx-fw/2).toFixed(1)}px;top:${(.41*H*z+ty-fh/2).toFixed(1)}px;width:${fw}px;height:${fh}px;opacity:${m===0&&z>1.5?1:0}`;
     }
     requestAnimationFrame(f)})(performance.now());
 }
