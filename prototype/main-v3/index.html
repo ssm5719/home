@@ -119,7 +119,15 @@ img{display:block;max-width:100%}
 .hero h1 .ln>span{display:inline-block}
 .hero .sub{margin:32px 0 0;color:var(--muted)}
 .hero .ctas{margin-top:40px;display:flex;gap:16px;justify-content:center}
-.cards{display:flex;gap:40px;padding:0 52px;margin-top:104px;height:470px;align-items:flex-start}
+.cards{display:flex;gap:40px;padding:0 52px;margin-top:104px;height:470px;align-items:flex-start;position:relative}
+.cards::before{content:"";position:absolute;left:0;right:0;top:-120px;bottom:-40px;background-image:radial-gradient(circle,rgba(29,29,31,.16) 1px,transparent 1.3px);background-size:24px 24px;-webkit-mask-image:radial-gradient(60% 60% at 50% 45%,#000 30%,transparent 85%);mask-image:radial-gradient(60% 60% at 50% 45%,#000 30%,transparent 85%);pointer-events:none;z-index:0}
+.cards .card{z-index:1}
+.links{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+.links path{fill:none;stroke:rgba(29,29,31,.22);stroke-width:1.2;transition:stroke .5s}
+.links path.on{stroke:var(--accent);stroke-width:1.6}
+.links .nd{fill:#FAFAF8;stroke:rgba(29,29,31,.35);stroke-width:1.2;transition:fill .4s,stroke .4s}
+.links .nd.on{fill:var(--accent);stroke:var(--accent)}
+.links .pk{fill:var(--accent);filter:drop-shadow(0 0 6px rgba(243,152,0,.9));opacity:0}
 .card{position:relative;flex:var(--f) 1 0;aspect-ratio:var(--ar);margin-top:var(--mt);border-radius:var(--r-md);overflow:hidden;cursor:pointer;isolation:isolate;transition:transform .5s var(--ease),filter .4s}
 .card .media{position:absolute;inset:0}
 .card .media img{width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform 6s linear}
@@ -428,7 +436,7 @@ img{display:block;max-width:100%}
 @media (max-width:1100px){
   .wrap{padding:0 24px}.hd-in{padding:0 24px;gap:24px}.nav{display:none}
   .t-hero{font-size:44px;letter-spacing:-1px}.t-dlg{font-size:30px;line-height:38px}.t-hlg{font-size:26px;line-height:34px}.t-stat{font-size:28px;line-height:34px}
-  .hero{padding-top:140px}.cards{padding:0 16px;gap:12px;height:auto;overflow-x:auto;margin-top:56px;padding-bottom:16px}
+  .hero{padding-top:140px}.links,.cards::before{display:none}.cards{padding:0 16px;gap:12px;height:auto;overflow-x:auto;margin-top:56px;padding-bottom:16px}
   .card{flex:0 0 auto;width:calc(var(--f) * 0.6px);margin-top:0}
   .stats .row{grid-template-columns:repeat(3,1fr);gap:24px;padding:32px 24px}
   .feats,.split,.split.rev{grid-template-columns:1fr}
@@ -628,13 +636,29 @@ $('#cards').innerHTML=HERO.map(h=>[SOL[h.sol],h,h.sol]).map(([s,h,i])=>`
  </div>`).join('');
 
 const cardsEl=$('#cards'), cards=$$('.card');
+/* 카드 잇는 곡선 + 흐르는 빛 점 */
+const NS='http://www.w3.org/2000/svg',lk=document.createElementNS(NS,'svg');lk.setAttribute('class','links');cardsEl.prepend(lk);
+let lkPaths=[],lkNodes=[],lkPk=null;
+function drawLinks(){lk.innerHTML='';lkPaths=[];lkNodes=[];
+  const pts=cards.map(c=>({x:c.offsetLeft+c.offsetWidth/2,y:c.offsetTop+c.offsetHeight}));
+  for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],dy=Math.max(a.y,b.y)+70;
+    const p=document.createElementNS(NS,'path');p.setAttribute('d',`M${a.x},${a.y} C${a.x},${dy} ${b.x},${dy} ${b.x},${b.y}`);lk.appendChild(p);lkPaths.push(p)}
+  pts.forEach(q=>{const n=document.createElementNS(NS,'circle');n.setAttribute('class','nd');n.setAttribute('cx',q.x);n.setAttribute('cy',q.y);n.setAttribute('r',4);lk.appendChild(n);lkNodes.push(n)});
+  lkPk=document.createElementNS(NS,'circle');lkPk.setAttribute('class','pk');lkPk.setAttribute('r',4.5);lk.appendChild(lkPk);
+  if(cur>=0)lkNodes[cur].classList.add('on')}
+function travel(i){const p=lkPaths[i];if(!p||reduce)return;const L=p.getTotalLength(),t0=performance.now(),D=900;
+  p.classList.add('on');lkPk.style.opacity=1;
+  (function f(n){const k=Math.min((n-t0)/D,1),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,pt=p.getPointAtLength(L*e);
+    lkPk.setAttribute('cx',pt.x);lkPk.setAttribute('cy',pt.y);if(k<1)requestAnimationFrame(f);else{lkPk.style.opacity=0;setTimeout(()=>p.classList.remove('on'),600)}})(t0)}
+new ResizeObserver(drawLinks).observe(cardsEl);
 function fitRings(){cards.forEach(c=>{const r=c.querySelector('rect'),w=c.clientWidth,h=c.clientHeight;c.querySelector('svg').setAttribute('viewBox',`0 0 ${w} ${h}`);r.setAttribute('width',w-2);r.setAttribute('height',h-2)})}
 const ro=new ResizeObserver(fitRings); ro.observe(cardsEl);
 
 let cur=-1,timer=null,tick=null,hovering=false;
 function play(i){
   cards.forEach(c=>{c.classList.remove('play');const r=c.querySelector('rect');r.style.animation='none';r.getBoundingClientRect();r.style.animation=''});
-  clearInterval(tick); cur=i;
+  const prev=cur; clearInterval(tick); cur=i;
+  lkNodes.forEach((n,j)=>n.classList.toggle('on',j===i)); if(prev>=0&&i===prev+1)travel(prev);
   if(i<0){cardsEl.classList.remove('active');cards.forEach(x=>x.querySelector('video')?.pause());return}
   const c=cards[i]; c.classList.add('play'); cardsEl.classList.add('active');
   cards.forEach(x=>{const v=x.querySelector('video');if(v&&x!==c)v.pause()});
