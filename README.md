@@ -12,3 +12,5 @@
 - `data.js` / `site.js` / `home.js` — 데이터, 공통 헤더·푸터·언어·테마, 메인 렌더링
 - 페이지: `index` 메인 · `about` 회사 · `solution` 솔루션 · `products` 제품 목록 · `product` 제품 상세 · `cases` 구축사례·소식 · `support` 고객지원 · `ia` 정보구조 제안
 - `design.md` — 디자인 명세
+- `design/design.md` — 구글 스티치가 만든 디자인 시스템 원본 (색·글자·여백·모서리·모션·말투)
+- `design-system/index.html` — 위 원본을 화면으로 보여 주는 디자인 시스템 페이지 (라이트/다크 전환)
