@@ -125,7 +125,7 @@ img{display:block;max-width:100%}
 .card .media img{width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform 6s linear}
 .card .media video{width:100%;height:100%;object-fit:cover;display:block}
 .card::after{content:"";position:absolute;inset:0;background:#000;opacity:0;transition:opacity .4s;pointer-events:none;z-index:2}
-.cards.active .card:not(.play)::after{opacity:.2}
+.cards.active .card:not(.play)::after{opacity:.45}
 .card.play{transform:translateY(-6px)}
 .card.play .media img{transform:scale(1.12)}
 .card .tag{position:absolute;left:10px;top:10px;z-index:3;display:flex;gap:6px;align-items:center;padding:6px 10px;border-radius:var(--r);background:color-mix(in srgb,#FAFAF8 80%,transparent);backdrop-filter:blur(10px);color:#1D1D1F;font:500 13px/18px var(--font-sans)}
@@ -538,8 +538,8 @@ const SOL=[
   feats:[['버튼 하나로 녹화','PC를 켜지 않아도 전용 장비의 버튼 하나로 녹화를 시작하고 끝냅니다.'],['최대 4화면 동시 녹화','강사, 판서, PC 화면을 Full HD로 한 번에 담고, 강사를 따라가는 카메라가 움직임을 놓치지 않습니다.'],['녹화부터 게시까지 자동','녹화가 끝나면 영상이 LMS·OCW로 바로 올라가고, 여러 강의실을 한 화면에서 관리합니다.']],
   ref:'연세대학교 · 성균관대학교 · 한양대학교'},
  {no:'02',name:'의료 실습과 디브리핑',one:'실습을 녹화하고, 영상을 보며 바로 평가합니다.',chips:['SIMGO','LABY-COS','LABY-CMS'],
-  card:{f:256,ar:'4/5',mt:'2.36%'},img:IMG.med,layout:'debrief',labels:[['4화면 동시 녹화','5%','6%'],['태블릿으로 바로 채점','61%','40%'],['장면을 짚어 디브리핑','8%','84%']],
-  feats:[['실습실 4화면 녹화','여러 각도의 카메라와 환자 모니터 화면을 함께 기록합니다.'],['태블릿으로 바로 채점','국시원 방식의 CPX·OSCE 평가표로 실습하는 동안 채점합니다. 핵심기본간호술 평가표가 들어 있습니다.'],['장면을 짚어 디브리핑','평가를 남긴 지점을 누르면 그 장면부터 다시 보며 바로 피드백합니다.']],
+  card:{f:256,ar:'4/5',mt:'2.36%'},img:IMG.med,layout:'debrief',labels:[['4채널 동시 녹화','5%','6%'],['평가 항목·주석 기록','61%','40%'],['녹화 영상 디브리핑','8%','84%']],
+  feats:[['실습실 4채널 녹화','최대 4대 카메라 영상을 Full HD로 동시에 녹화하고 실시간으로 지켜봅니다.'],['평가 항목을 직접 구성','평가 항목을 추가·수정하고 주석과 평가 그래프로 실습을 기록합니다. 핵심 기본 술기 평가 항목이 들어 있습니다.'],['녹화 영상으로 디브리핑','사전요약, 시나리오 실행, 디브리핑 3단계로 녹화 영상을 다시 보며 피드백합니다.']],
   ref:'전북대학교 의과대학 · 중앙대학교 간호학과 · 세명대학교 한의학과'},
  {no:'03',name:'AI 강의 번역',one:'말하는 그대로 자막이 되고, 4개 언어로 번역됩니다.',chips:['Laby Transfer','Transfer Duet','클라우드러닝'],
   card:{f:330,ar:'4/3',mt:'4.72%'},img:null,layout:'wide',vidNote:'강의 위 자막이 실시간으로 바뀌는 장면',
@@ -562,7 +562,7 @@ const PRD=[
  ['이서당 3.0','강의 녹화 장비','학원 강사가 혼자 다섯 단계로 녹화를 끝내는 녹화 키오스크입니다.'],
  ['LABY-CMS','녹화와 영상 관리 S/W','여러 강의실의 녹화 영상을 모아 LMS·OCW로 게시하고 한 화면에서 관리합니다.'],
  ['LABY CDN','방송과 배포','사업장 가까이에 둔 서버로 수만 명이 동시에 봐도 끊기지 않게 영상을 나눠 보냅니다.'],
- ['SIMGO','실습 S/W','의료 실습을 여러 화면으로 녹화하고 태블릿으로 채점해 디브리핑합니다.'],
+ ['SIMGO','실습 S/W','녹화·재생·평가를 카트 하나에 담은 이동식 의료 실습 시스템입니다.'],
  ['클라우드러닝','학원 에듀테크','수강, 진도, 과제, Q&A를 관리하는 학원 전용 강의 사이트입니다.'],
  ['Transfer Duet','AI 제품 · 출시 예정','두 사람의 대화를 서로의 언어로 바로 옮겨 주는 대면 통역 제품입니다.']
 ];
@@ -578,14 +578,14 @@ const SUP=[['고객센터와 A/S','02-6265-3380 · 평일 09–18시'],['원격�
 // 첫 화면 카드 자리(왼쪽부터). sol = 솔루션 번호(0부터), vid = 실제 영상
 const HERO=[
  {sol:0,f:427,ar:'16/9',mt:'8.85%'},
- {sol:1,f:256,ar:'4/5',mt:'2.36%',vid:'video/02-medical-3x4.mp4',poster:'video/02-medical-3x4-poster.jpg'},
+ {sol:1,f:256,ar:'4/5',mt:'2.36%',img:'img/02-medical-corridor.jpg'},
  {sol:2,f:330,ar:'4/3',mt:'4.72%',vid:'video/03-translate.mp4',poster:'video/03-translate-poster.jpg'},
  {sol:3,f:212,ar:'1/1',mt:'11.2%',vid:'video/04-academy-1x1.mp4',poster:'video/04-academy-1x1-poster.jpg'},
  {sol:4,f:427,ar:'16/9',mt:'6.49%'}
 ];
 $('#cards').innerHTML=HERO.map(h=>[SOL[h.sol],h,h.sol]).map(([s,h,i])=>`
  <div class="card" data-i="${i}" style="--f:${h.f};--ar:${h.ar};--mt:${h.mt}" tabindex="0" role="button" aria-label="${s.name} 영상 미리보기">
-  <div class="media">${h.vid?`<video src="${h.vid}" poster="${h.poster}" muted loop playsinline preload="auto"></video>`:media(s.img,'AI 영상 자리<br>'+h.ar.replace('/',':'))}</div>
+  <div class="media">${h.vid?`<video src="${h.vid}" poster="${h.poster}" muted loop playsinline preload="auto"></video>`:media(h.img||s.img,'AI 영상 자리<br>'+h.ar.replace('/',':'))}</div>
   <div class="tag"><b>${s.no}</b>${s.name}</div>
   <div class="rec">재생 중 <span class="tc">0:00</span> / 0:05</div>
   <svg class="ring" preserveAspectRatio="none"><rect pathLength="1" x="1" y="1" rx="11" ry="11"/></svg>
@@ -633,7 +633,7 @@ $('#blocks').innerHTML=SOL.map((s,i)=>{
   if(s.layout==='pic') body=`<div class="split"><div class="pic rv" data-pic><img src="${s.img}" alt="${s.name} 현장">${s.labels.map(l=>`<span class="lbl" style="left:${l[1]};top:${l[2]}">${l[0]}</span>`).join('')}</div><div class="side">${s.feats.map(feat).join('')}</div></div>`;
   if(s.layout==='zoom') body=`<div class="vid zm rv" data-vid data-zoom data-m="0"><div class="scene"><div class="board"><i style="top:22%;width:46%"></i><i style="top:40%;width:62%"></i><i style="top:58%;width:34%"></i></div><div class="desk"></div><div class="prof"></div><div class="frame"></div></div><div class="quad"><div>강사</div><div>판서</div><div>PC 화면</div><div>강의실 전경</div></div><div class="up">강의 녹화 완료 · 자동 게시 중<div class="pb"><i></i></div><small>LMS · OCW에 올리는 중</small></div><div class="tabs"><button class="on" type="button">추적 카메라</button><button type="button">4화면 녹화</button><button type="button">자동 게시</button></div><div class="badge">시안용 움직임 · 실제 영상으로 바뀝니다</div><div class="bar"></div></div>${ftx}`;
   if(s.layout==='debrief'){const items=[['손 위생','00:21'],['환자 확인','00:48'],['기도 확보','02:14'],['활력징후 측정','03:05'],['설명과 동의','04:30']];
-    body=`<div class="db rv" data-db><div class="db-top"><span class="rec"></span>SIMGO 디브리핑 · CPX 3번 실습실<span class="sp">4화면 · 05:12</span></div><div class="db-main"><div class="db-vid"><img src="${s.img}" alt="${s.name} 현장"><div class="db-mark"><b>02:14</b>기도 확보</div></div><div class="db-side"><h5>평가표 · 핵심기본간호술</h5>${items.map(it=>`<div class="db-row" data-t="${it[1]}"><span class="cb"></span>${it[0]}<span class="t">${it[1]}</span></div>`).join('')}</div></div><div class="db-tl"><div class="wave"></div>${items.map((it,k)=>`<span class="mk" style="left:${[6,14,43,59,86][k]}%"></span>`).join('')}<div class="ph"></div></div><div class="cur"><svg viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#fff" stroke="#1D1D1F" stroke-width="1.5" stroke-linejoin="round"/></svg></div></div>${ftx}`;}
+    body=`<div class="db rv" data-db><div class="db-top"><span class="rec"></span>SIMGO 디브리핑 · CPX 3번 실습실<span class="sp">4채널 · 05:12</span></div><div class="db-main"><div class="db-vid"><img src="${s.img}" alt="${s.name} 현장"><div class="db-mark"><b>02:14</b>기도 확보</div></div><div class="db-side"><h5>평가표 · 핵심 기본 술기</h5>${items.map(it=>`<div class="db-row" data-t="${it[1]}"><span class="cb"></span>${it[0]}<span class="t">${it[1]}</span></div>`).join('')}</div></div><div class="db-tl"><div class="wave"></div>${items.map((it,k)=>`<span class="mk" style="left:${[6,14,43,59,86][k]}%"></span>`).join('')}<div class="ph"></div></div><div class="cur"><svg viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#fff" stroke="#1D1D1F" stroke-width="1.5" stroke-linejoin="round"/></svg></div></div>${ftx}`;}
   if(s.layout==='flow'){const st=[['01','본사 스튜디오','행사와 교육을 녹화합니다'],['02','실시간 송출','전 직원에게 바로 내보냅니다'],['03','사업장 CDN 서버','가까운 서버가 나눠 보냅니다'],['04','사내 영상 포털','부서·권한별로 다시 봅니다']];
     body=`<div class="flow rv" data-flow>${st.map((x,k)=>(k?'<span class="ar"><i></i></span>':'')+`<div class="st"><span class="k">${x[0]}</span><h4>${x[1]}</h4><p>${x[2]}</p></div>`).join('')}</div><div class="pic flow-pic rv" data-pic><img src="${s.img}" alt="${s.name} 현장">${s.labels.map(l=>`<span class="lbl" style="left:${l[1]};top:${l[2]}">${l[0]}</span>`).join('')}</div>${ftx}`;}
   if(s.layout==='vid-right') body=`<div class="split rev"><div class="side">${ftx.replace('class="ftx"','class="ftx col"')}</div><div class="rv" style="--d:.15s">${vid(s,'style="height:100%"')}</div></div>`;
