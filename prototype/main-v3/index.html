@@ -149,7 +149,10 @@ img{display:block;max-width:100%}
 /* ---------- 덮는 전환 (Maze식, 부드러운 둥근 조각) ---------- */
 .pinwrap{position:relative}
 .hero{position:sticky;z-index:1;will-change:opacity,transform,filter;transform-origin:50% 70%}
-.cover{position:relative;z-index:2;height:190vh}
+.cover{position:relative;z-index:2;height:253vh}
+/* 로고·문구가 완성되는 순간 숫자 띠부터 아래 내용이 위로 올라와 덮음 (Maze처럼) */
+.after .stats{margin-top:0;border-top:0;padding-top:12px}
+.after{position:relative;z-index:3;margin-top:-100vh;background:var(--surface);border-radius:28px 28px 0 0;box-shadow:0 -24px 60px -30px rgba(29,29,31,.18)}
 .stage{position:sticky;top:0;height:100vh;display:grid;place-items:center;background:var(--surface);opacity:0}
 .big{width:min(640px,78vw,74vh);aspect-ratio:1;border-radius:27.6%;box-shadow:none!important;will-change:transform,filter,border-radius;background:radial-gradient(120% 120% at 25% 15%,#FFB43D,#F39800 55%,#E88A00);display:grid;place-items:center;text-align:center;color:#1D1D1F;position:relative;overflow:hidden;box-shadow:0 40px 120px -40px rgba(243,152,0,.55)}
 .big::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.35) 1px,transparent 1.5px);background-size:22px 22px;opacity:.5;-webkit-mask-image:radial-gradient(circle at 50% 50%,transparent 35%,#000 80%);mask-image:radial-gradient(circle at 50% 50%,transparent 35%,#000 80%)}
@@ -167,8 +170,8 @@ img{display:block;max-width:100%}
 .big p{margin:0 auto;max-width:440px;color:#1D1D1F;opacity:.78}
 .tiles{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden;visibility:hidden}
 .tile{position:absolute;left:0;top:0;will-change:transform,opacity;opacity:0}
-.tile.sq{border-radius:0}
-.tile.wd{border-radius:0}
+.tile.sq{border-radius:8%}
+.tile.wd{border-radius:6%/10%}
 .tile img{width:100%;height:100%;object-fit:cover}
 .tile .pl{position:absolute;left:50%;top:50%;width:26%;max-width:34px;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:rgba(250,250,248,.9)}
 .tile .pl::before{content:"";position:absolute;left:38%;top:28%;border-left:9px solid #1D1D1F;border-top:6px solid transparent;border-bottom:6px solid transparent}
@@ -322,7 +325,7 @@ img{display:block;max-width:100%}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv,.ld .hero *,.ld .card,.ld .hd{opacity:1!important;transform:none!important}
-  .hero{position:static}.cover{height:auto;margin:0;padding:var(--sp-section) 0}.stage{position:static;height:auto;opacity:1!important}.tiles{display:none}.big{transform:none!important;opacity:1!important;filter:none!important}.dot{transform:translate(-50%,-50%) scale(1)!important}.hole{opacity:1!important}
+  .hero{position:static}.cover{height:auto;margin:0;padding:var(--sp-section) 0}.stage{position:static;height:auto;opacity:1!important}.tiles{display:none}.after{margin-top:0;border-radius:0;box-shadow:none}.big{transform:none!important;opacity:1!important;filter:none!important}.dot{transform:translate(-50%,-50%) scale(1)!important}.hole{opacity:1!important}
 }
 </style>
 </head>
@@ -383,6 +386,7 @@ img{display:block;max-width:100%}
     </div>
   </section>
   </div>
+  <div class="after">
   <section class="stats"><div class="row" id="stats"></div></section>
 
   <section class="sol" id="solutions">
@@ -414,6 +418,7 @@ img{display:block;max-width:100%}
     <h2 class="t-dlg rv"><span class="ln">강의실 수와 쓰는 장비를 알려 주시면</span><span class="ln">맞는 구성을 제안합니다.</span></h2>
     <div class="ctas rv" style="--d:.15s"><a class="btn btn-pri" href="#contact">제품 문의하기</a><a class="btn btn-out" href="#contact">카탈로그 PDF 받기</a></div>
   </section>
+  </div>
 </main>
 
 <footer class="ft">
@@ -639,7 +644,7 @@ function buildTiles(){
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2, eo=t=>1-Math.pow(1-t,3), es=t=>t*t*(3-2*t);
 let pCur=0,pTgt=0,loop=0,spin=0,lastT=0;
 const F=1100;
-function target(){const H=innerHeight,top=cover.getBoundingClientRect().top+scrollY;return cl((scrollY-(top-H*.95))/(cover.offsetHeight-H*.05))}
+function target(){const H=innerHeight,top=cover.getBoundingClientRect().top+scrollY;return cl((scrollY-(top-H*.95))/(H*1.85))}
 const heroEl=$('#hero');
 function pinHero(){heroEl.style.top=Math.min(0,innerHeight-heroEl.offsetHeight)+'px'}
 function render(p){
