@@ -123,6 +123,7 @@ img{display:block;max-width:100%}
 .card{position:relative;flex:var(--f) 1 0;aspect-ratio:var(--ar);margin-top:var(--mt);border-radius:var(--r-md);overflow:hidden;cursor:pointer;isolation:isolate;transition:transform .5s var(--ease),filter .4s}
 .card .media{position:absolute;inset:0}
 .card .media img{width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform 6s linear}
+.card .media video{width:100%;height:100%;object-fit:cover;display:block}
 .card::after{content:"";position:absolute;inset:0;background:#000;opacity:0;transition:opacity .4s;pointer-events:none;z-index:2}
 .cards.active .card:not(.play)::after{opacity:.2}
 .card.play{transform:translateY(-6px)}
@@ -498,10 +499,18 @@ const SUP=[['고객센터와 A/S','02-6265-3380 · 평일 09–18시'],['원격�
 
 
 /* ---------- 첫 화면 카드 ---------- */
-$('#cards').innerHTML=SOL.map((s,i)=>`
- <div class="card" data-i="${i}" style="--f:${s.card.f};--ar:${s.card.ar};--mt:${s.card.mt}" tabindex="0" role="button" aria-label="${s.name} 영상 미리보기">
-  <div class="media">${media(s.img,'AI 영상 자리<br>'+s.card.ar.replace('/',':'))}</div>
-  <div class="tag"><b>${s.no}</b>${s.name}</div>
+// 첫 화면 카드 자리(왼쪽부터). sol = 솔루션 번호(0부터), vid = 실제 영상
+const HERO=[
+ {sol:1,f:270,ar:'3/4',mt:'2.36%',vid:'video/02-medical-3x4.mp4',poster:'video/02-medical-3x4-poster.jpg'},
+ {sol:0,f:427,ar:'16/9',mt:'8.85%'},
+ {sol:2,f:214,ar:'9/16',mt:'4.72%'},
+ {sol:3,f:212,ar:'1/1',mt:'11.2%'},
+ {sol:4,f:427,ar:'16/9',mt:'6.49%'}
+];
+$('#cards').innerHTML=HERO.map(h=>[SOL[h.sol],h,h.sol]).map(([s,h,i])=>`
+ <div class="card" data-i="${i}" style="--f:${h.f};--ar:${h.ar};--mt:${h.mt}" tabindex="0" role="button" aria-label="${s.name} 영상 미리보기">
+  <div class="media">${h.vid?`<video src="${h.vid}" poster="${h.poster}" muted loop playsinline preload="auto"></video>`:media(s.img,'AI 영상 자리<br>'+h.ar.replace('/',':'))}</div>
+  <div class="tag">${s.name}</div>
   <div class="rec">재생 중 <span class="tc">0:00</span> / 0:05</div>
   <svg class="ring" preserveAspectRatio="none"><rect pathLength="1" x="1" y="1" rx="11" ry="11"/></svg>
  </div>`).join('');
@@ -514,8 +523,10 @@ let cur=-1,timer=null,tick=null,hovering=false;
 function play(i){
   cards.forEach(c=>{c.classList.remove('play');const r=c.querySelector('rect');r.style.animation='none';r.getBoundingClientRect();r.style.animation=''});
   clearInterval(tick); cur=i;
-  if(i<0){cardsEl.classList.remove('active');return}
+  if(i<0){cardsEl.classList.remove('active');cards.forEach(x=>x.querySelector('video')?.pause());return}
   const c=cards[i]; c.classList.add('play'); cardsEl.classList.add('active');
+  cards.forEach(x=>{const v=x.querySelector('video');if(v&&x!==c)v.pause()});
+  const v=c.querySelector('video'); if(v){v.currentTime=0;v.play().catch(()=>{})}
   const tc=c.querySelector('.tc'); let t=0; tc.textContent='0:00';
   tick=setInterval(()=>{t++;tc.textContent='0:0'+Math.min(t,5)},1000);
 }
@@ -525,7 +536,7 @@ cards.forEach((c,i)=>{
   c.addEventListener('focus',()=>{hovering=true;clearTimeout(timer);play(i)});
   c.addEventListener('mouseleave',()=>{hovering=false;auto()});
   c.addEventListener('blur',()=>{hovering=false;auto()});
-  c.addEventListener('click',()=>document.getElementById('sol-'+i).scrollIntoView({behavior:'smooth'}));
+  c.addEventListener('click',()=>document.getElementById('sol-'+c.dataset.i).scrollIntoView({behavior:'smooth'}));
 });
 
 
