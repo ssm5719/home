@@ -114,6 +114,13 @@ img{display:block;max-width:100%}
 /* ---------- 첫 화면 ---------- */
 .hero{padding-top:225px;max-width:1800px;margin:0 auto;text-align:center}
 .hero .eyebrow{font:600 14px/20px var(--font-sans);color:var(--accent-text)}
+.hero>*:not(.ff){position:relative;z-index:1}
+.ff{position:absolute;left:50%;top:0;width:100vw;height:100%;transform:translateX(-50%);z-index:0;pointer-events:none;overflow:hidden}
+.ff .ln{fill:none;stroke:rgba(29,29,31,.16);stroke-width:1}
+.ff .ln.main{stroke:rgba(29,29,31,.24)}
+.ff .fl{fill:var(--accent)}
+.ff .fl.hot{fill:#FFB23E}
+.links,.cards::before{display:none}
 .hero h1{margin:24px 0 0}
 .hero h1 .ln{display:block;overflow:hidden;padding-bottom:6px}
 .hero h1 .ln>span{display:inline-block}
@@ -492,6 +499,7 @@ img{display:block;max-width:100%}
 <main id="top">
   <div class="pinwrap">
   <section class="hero" id="hero">
+    <svg class="ff" id="ff" aria-hidden="true"></svg>
     <div class="eyebrow">강의 녹화 · 의료 실습 · AI 번역 · 학원 · 기업 방송</div>
     <h1 class="t-hero"><span class="ln"><span>녹화부터 번역까지,</span></span><span class="ln"><span>교육 영상의 처음과 끝</span></span></h1>
     <p class="sub t-blg">녹화 장비부터 영상 관리, AI 번역까지 랩241이 직접 만들고 설치합니다.</p>
@@ -651,6 +659,50 @@ function travel(i){const p=lkPaths[i];if(!p||reduce)return;const L=p.getTotalLen
   (function f(n){const k=Math.min((n-t0)/D,1),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,pt=p.getPointAtLength(L*e);
     lkPk.setAttribute('cx',pt.x);lkPk.setAttribute('cy',pt.y);if(k<1)requestAnimationFrame(f);else{lkPk.style.opacity=0;setTimeout(()=>p.classList.remove('on'),600)}})(t0)}
 new ResizeObserver(drawLinks).observe(cardsEl);
+/* 첫 화면 배경: 크게 휘도는 얇은 곡선 + 반딧불이 불빛 */
+const ff=$('#ff');
+if(ff&&innerWidth>900){
+  const heroEl=$('#hero');let W=0,H=0,lines=[],flies=[],main=null,mainLens=[],hot=null,maskG=null;
+  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const smooth=pts=>{let d=`M${pts[0][0]},${pts[0][1]}`;for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
+    d+=` C${p1[0]+(p2[0]-p0[0])/6},${p1[1]+(p2[1]-p0[1])/6} ${p2[0]-(p3[0]-p1[0])/6},${p2[1]-(p3[1]-p1[1])/6} ${p2[0]},${p2[1]}`}return d};
+  function build(){seed=7;W=ff.clientWidth;H=ff.clientHeight;ff.setAttribute('viewBox',`0 0 ${W} ${H}`);ff.innerHTML='';lines=[];
+    const off=(innerWidth-heroEl.clientWidth)/2, hr=heroEl.getBoundingClientRect();
+    const h1=heroEl.querySelector('h1').getBoundingClientRect();const tx=W/2,ty=h1.top-hr.top+h1.height/2;
+    ff.innerHTML=`<defs><radialGradient id="ffg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#000"/><stop offset=".55" stop-color="#333"/><stop offset="1" stop-color="#fff"/></radialGradient><mask id="ffm"><rect width="${W}" height="${H}" fill="#fff"/><ellipse cx="${tx}" cy="${ty}" rx="${h1.width*.62}" ry="${h1.height*.9}" fill="url(#ffg)"/></mask><filter id="ffb" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="3"/></filter></defs><g id="ffl" mask="url(#ffm)"></g><g id="fff"></g>`;
+    const gl=ff.querySelector('#ffl');
+    const add=(pts,cls)=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',smooth(pts));p.setAttribute('class','ln '+cls);gl.appendChild(p);const L=p.getTotalLength();lines.push({p,L});return lines[lines.length-1]};
+    // 1) 카드 아래를 잇는 주 곡선 (화면 밖 → 카드 바닥 가운데들 → 화면 밖)
+    const cp=cards.map(c=>{const r=c.getBoundingClientRect();return[r.left-hr.left+off+r.width/2,r.bottom-hr.top+18]});
+    main=add([[-120,cp[0][1]-140],...cp.map((q,i)=>[q[0],q[1]+(i%2?26:0)]),[W+120,cp[4][1]-200]],'main');
+    mainLens=cp.map(q=>{let best=0,bd=1e9;for(let l=0;l<=main.L;l+=6){const pt=main.p.getPointAtLength(l),d=Math.hypot(pt.x-q[0],pt.y-q[1]-13);if(d<bd){bd=d;best=l}}return best});
+    // 2) 제목 뒤를 크게 휘도는 곡선들
+    const cy=H*.45;
+    for(let k=0;k<5;k++){const y0=H*(.08+rnd()*.8),y1=H*(.08+rnd()*.8),n=4;const pts=[[-160,y0]];
+      for(let j=1;j<n;j++)pts.push([W*j/n+(rnd()-.5)*W*.18,cy+(rnd()-.5)*H*.95]);pts.push([W+160,y1]);add(pts,'')}
+    // 반딧불이
+    const gf=ff.querySelector('#fff');flies=[];
+    for(let k=0;k<9;k++){const ln=lines[k%lines.length],g=document.createElementNS(NS,'g');gf.appendChild(g);
+      const tail=[];for(let t=0;t<5;t++){const c=document.createElementNS(NS,'circle');c.setAttribute('class','fl');c.setAttribute('r',2.4-t*.35);c.style.opacity=(.5-t*.1);g.appendChild(c);tail.push(c)}
+      const glow=document.createElementNS(NS,'circle');glow.setAttribute('class','fl');glow.setAttribute('r',7);glow.setAttribute('filter','url(#ffb)');g.insertBefore(glow,g.firstChild);
+      flies.push({ln,g,tail,glow,u:rnd(),sp:(1/(8+rnd()*7))*(rnd()<.5?1:-1),ph:rnd()*6.28,fq:.8+rnd()*1.6,hist:[]})}
+    hot=document.createElementNS(NS,'g');hot.innerHTML='<circle class="fl hot" r="9" filter="url(#ffb)"/><circle class="fl hot" r="3.6"/>';hot.style.opacity=0;gf.appendChild(hot);
+  }
+  build();new ResizeObserver(()=>build()).observe(heroEl);setTimeout(build,2200);
+  let last=performance.now();
+  (function loop(now){const dt=Math.min((now-last)/1000,.05);last=now;
+    if(!reduce&&scrollY<innerHeight*1.4){
+      for(const f of flies){f.u=(f.u+f.sp*dt+1)%1;const pt=f.ln.p.getPointAtLength(f.u*f.ln.L);f.hist.unshift([pt.x,pt.y]);f.hist.length=Math.min(f.hist.length,25);
+        const b=Math.pow(.5+.5*Math.sin(now/1000*f.fq*3.1+f.ph),2);f.g.style.opacity=(.15+.85*b).toFixed(3);
+        f.glow.setAttribute('cx',pt.x);f.glow.setAttribute('cy',pt.y);f.glow.style.opacity=(.25+.5*b).toFixed(3);
+        f.tail.forEach((c,i)=>{const h=f.hist[Math.min(i*5,f.hist.length-1)];c.setAttribute('cx',h[0]);c.setAttribute('cy',h[1])})}
+    }
+    requestAnimationFrame(loop)})(last);
+  window.ffTravel=(a,b)=>{if(reduce||!main||!mainLens.length)return;const l0=mainLens[a],l1=mainLens[b],t0=performance.now(),D=800;hot.style.opacity=1;
+    (function f(n){const k=Math.min((n-t0)/D,1),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,pt=main.p.getPointAtLength(l0+(l1-l0)*e);
+      hot.setAttribute('transform',`translate(${pt.x},${pt.y})`);if(k<1)requestAnimationFrame(f);else setTimeout(()=>hot.style.opacity=0,250)})(t0)};
+}
+
 function fitRings(){cards.forEach(c=>{const r=c.querySelector('rect'),w=c.clientWidth,h=c.clientHeight;c.querySelector('svg').setAttribute('viewBox',`0 0 ${w} ${h}`);r.setAttribute('width',w-2);r.setAttribute('height',h-2)})}
 const ro=new ResizeObserver(fitRings); ro.observe(cardsEl);
 
@@ -658,7 +710,7 @@ let cur=-1,timer=null,tick=null,hovering=false;
 function play(i){
   cards.forEach(c=>{c.classList.remove('play');const r=c.querySelector('rect');r.style.animation='none';r.getBoundingClientRect();r.style.animation=''});
   const prev=cur; clearInterval(tick); cur=i;
-  lkNodes.forEach((n,j)=>n.classList.toggle('on',j===i)); if(prev>=0&&i===prev+1)travel(prev);
+  lkNodes.forEach((n,j)=>n.classList.toggle('on',j===i)); if(prev>=0&&i===prev+1){travel(prev);window.ffTravel&&ffTravel(prev,i)}
   if(i<0){cardsEl.classList.remove('active');cards.forEach(x=>x.querySelector('video')?.pause());return}
   const c=cards[i]; c.classList.add('play'); cardsEl.classList.add('active');
   cards.forEach(x=>{const v=x.querySelector('video');if(v&&x!==c)v.pause()});
