@@ -324,6 +324,7 @@ img{display:block;max-width:100%}
 .ftx.lit p{opacity:1;transform:none}
 .ftx.col{grid-template-columns:1fr;gap:32px;margin-top:0;align-content:center;height:100%;padding-right:24px}
 .ftx.lit p:nth-child(2){transition-delay:.25s}.ftx.lit p:nth-child(3){transition-delay:.5s}
+.ftx.sync.lit p{opacity:.32;transition-delay:0s!important;transition-duration:.5s}.ftx.sync.lit p.on{opacity:1}
 /* 01: 추적 카메라 확대 (Screen Studio 참고) */
 .zm{margin-top:48px}
 .zm .scene{position:absolute;inset:0;background:radial-gradient(90% 80% at 50% 30%,#3a342c,#1a1815);transform-origin:0 0;will-change:transform}
@@ -535,7 +536,7 @@ const media=(img,t)=>img?`<img src="${img}" alt="">`:ph(t);
 const SOL=[
  {no:'01',name:'강의 녹화와 영상 관리',one:'버튼 한 번으로 강의실 수업이 온라인 강의가 됩니다.',chips:['LABY-COS','LABY-CMS','이서당 3.0','LABY CDN'],
   card:{f:427,ar:'16/9',mt:'8.85%'},img:null,layout:'zoom',vidNote:'추적 카메라가 교수를 따라가는 장면',cap:null,
-  feats:[['버튼 하나로 녹화','PC를 켜지 않아도 전용 장비의 버튼 하나로 녹화를 시작하고 끝냅니다.'],['최대 4화면 동시 녹화','강사, 판서, PC 화면을 Full HD로 한 번에 담고, 강사를 따라가는 카메라가 움직임을 놓치지 않습니다.'],['녹화부터 게시까지 자동','녹화가 끝나면 영상이 LMS·OCW로 바로 올라가고, 여러 강의실을 한 화면에서 관리합니다.']],
+  feats:[['강사를 따라가는 카메라','광학 20배 줌 카메라가 강사의 얼굴과 움직임을 따라갑니다. 촬영 인력이 없어도 됩니다.'],['최대 4화면 동시 녹화','강사, 판서, PPT, 전자칠판 화면을 Full HD로 따로 또는 합쳐서 녹화합니다.'],['녹화부터 게시까지 자동','녹화가 끝나면 영상이 LMS·OCW로 바로 올라가고, 여러 강의실을 한 화면에서 관리합니다.']],
   ref:'연세대학교 · 성균관대학교 · 한양대학교'},
  {no:'02',name:'의료 실습과 디브리핑',one:'실습을 녹화하고, 영상을 보며 바로 평가합니다.',chips:['SIMGO','LABY-COS','LABY-CMS'],
   card:{f:256,ar:'4/5',mt:'2.36%'},img:IMG.med,layout:'debrief',labels:[['4채널 동시 녹화','5%','6%'],['평가 항목·주석 기록','61%','40%'],['녹화 영상 디브리핑','8%','84%']],
@@ -659,8 +660,9 @@ const onScreen=el=>{const r=el.getBoundingClientRect();return r.top<innerHeight*
 const zm=$('[data-zoom]');
 if(zm){const scene=zm.querySelector('.scene'),prof=zm.querySelector('.prof'),frame=zm.querySelector('.frame'),tabs=[...zm.querySelectorAll('.tabs button')],pb=zm.querySelector('.up .pb i');
   let m=0,mt=0,z=1,cx=.5,t0=performance.now();
-  const setM=k=>{m=k;mt=performance.now();zm.dataset.m=k;tabs.forEach((b,j)=>b.classList.toggle('on',j===k));pb.style.transition='none';pb.style.width='0';if(k===2){pb.getBoundingClientRect();pb.style.transition='width 3.2s cubic-bezier(.3,.6,.4,1)';pb.style.width='100%'}};
-  tabs.forEach((b,j)=>b.onclick=()=>setM(j));
+  const fx=zm.nextElementSibling&&zm.nextElementSibling.matches('.ftx')?zm.nextElementSibling:null; if(fx)fx.classList.add('sync');
+  const setM=k=>{m=k;mt=performance.now();zm.dataset.m=k;tabs.forEach((b,j)=>b.classList.toggle('on',j===k));if(fx)[...fx.children].forEach((q,j)=>q.classList.toggle('on',j===k));pb.style.transition='none';pb.style.width='0';if(k===2){pb.getBoundingClientRect();pb.style.transition='width 3.2s cubic-bezier(.3,.6,.4,1)';pb.style.width='100%'}};
+  tabs.forEach((b,j)=>b.onclick=()=>setM(j));setM(0);
   zm.appendChild(frame); frame.style.zIndex=2;
   (function f(now){
     const live=zm.classList.contains('live');
