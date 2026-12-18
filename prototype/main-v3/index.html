@@ -149,10 +149,14 @@ img{display:block;max-width:100%}
 /* ---------- 덮는 전환 (Maze식, 부드러운 둥근 조각) ---------- */
 .cover{position:relative;height:300vh;margin-top:-10vh}
 .stage{position:sticky;top:0;height:100vh;display:grid;place-items:center;background:var(--surface);opacity:0}
-.big{width:min(640px,78vw,74vh);aspect-ratio:1;border-radius:27.6%;will-change:transform,filter,border-radius;background:radial-gradient(120% 120% at 25% 15%,#FFB43D,#F39800 55%,#E88A00);display:grid;place-items:center;text-align:center;color:#1D1D1F;position:relative;overflow:hidden;box-shadow:0 40px 120px -40px rgba(243,152,0,.55)}
+.big{width:min(640px,78vw,74vh);aspect-ratio:1;border-radius:27.6%;box-shadow:none!important;will-change:transform,filter,border-radius;background:radial-gradient(120% 120% at 25% 15%,#FFB43D,#F39800 55%,#E88A00);display:grid;place-items:center;text-align:center;color:#1D1D1F;position:relative;overflow:hidden;box-shadow:0 40px 120px -40px rgba(243,152,0,.55)}
 .big::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.35) 1px,transparent 1.5px);background-size:22px 22px;opacity:.5;-webkit-mask-image:radial-gradient(circle at 50% 50%,transparent 35%,#000 80%);mask-image:radial-gradient(circle at 50% 50%,transparent 35%,#000 80%)}
 .big-in{position:relative;padding:0 9%}
-.dot{position:absolute;left:26.8%;top:27%;width:18%;aspect-ratio:1;border-radius:50%;background:#1D1D1F;transform:translate(-50%,-50%) scale(0);z-index:2}
+/* 로고 원본 비율: 테두리 4.227/47.659=8.87%, 안쪽 모서리 8.925/39.204=22.8%, 점 중심 26.79%·26.97%, 지름 18% */
+.hole{position:absolute;inset:8.87%;border-radius:22.8%;background:var(--surface);opacity:0;z-index:1}
+.big-in{z-index:3;color:var(--on-surface)}
+.big .big-in p{color:var(--muted);opacity:1}
+.dot{position:absolute;left:26.79%;top:26.97%;width:18%;aspect-ratio:1;border-radius:50%;background:#F39800;transform:translate(-50%,-50%) scale(0);z-index:2}
 .big::before{display:none}
 .big .eb{display:none}
 .big-in{padding-top:6%}
@@ -316,7 +320,7 @@ img{display:block;max-width:100%}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv,.ld .hero *,.ld .card,.ld .hd{opacity:1!important;transform:none!important}
-  .cover{height:auto;margin:0;padding:var(--sp-section) 0}.stage{position:static;height:auto;opacity:1!important}.tiles{display:none}.big{transform:none!important;opacity:1!important;filter:none!important}.dot{transform:translate(-50%,-50%) scale(1)!important}
+  .cover{height:auto;margin:0;padding:var(--sp-section) 0}.stage{position:static;height:auto;opacity:1!important}.tiles{display:none}.big{transform:none!important;opacity:1!important;filter:none!important}.dot{transform:translate(-50%,-50%) scale(1)!important}.hole{opacity:1!important}
 }
 </style>
 </head>
@@ -368,7 +372,7 @@ img{display:block;max-width:100%}
 
   <section class="cover" id="cover">
     <div class="stage">
-      <div class="big" id="big"><span class="dot" id="dot"></span><div class="big-in">
+      <div class="big" id="big"><span class="hole" id="hole"></span><span class="dot" id="dot"></span><div class="big-in">
         <div class="t-llg eb">솔루션</div>
         <h2 class="t-dlg">하는 일마다,<br>쓰는 곳마다 맞춥니다.</h2>
         <p class="t-blg">대학 강의실부터 병원 시뮬레이션 센터, 대형 학원과 공공기관까지 각 현장의 흐름에 맞춘 다섯 가지 구성을 제공합니다.</p>
@@ -631,7 +635,7 @@ function render(p){
   for(const t of T){
     const a=es(cl((p-t.at)/.14));
     const g=ease(cl((p-.36-t.gd)/.34));
-    const f=es(cl((p-.62-t.gd*.5)/.14));
+    const f=es(cl((p-.58-t.gd*.4)/.1));
     const drift=1-g;
     const x=t.px+t.dx*a*drift+(t.tx-t.px)*g, y=t.py+t.dy*a*drift+(t.ty-t.py)*g;
     const s=(0.3+0.7*a)*(1+(t.ts-1)*g);
@@ -645,7 +649,8 @@ function render(p){
   big.style.transform=`scale(${(.35+.65*Math.max(g1*.7,g2)).toFixed(3)})`;
   big.style.borderRadius=(50-22.4*g2).toFixed(2)+'%';
   big.style.filter=`blur(${((1-g2)*48).toFixed(1)}px)`;
-  const ti=es(cl((p-.74)/.08));
+  $('#hole').style.opacity=es(cl((p-.7)/.08));
+  const ti=es(cl((p-.75)/.08));
   big.querySelector('.big-in').style.opacity=ti;
   big.querySelector('.big-in').style.transform=`translateY(${((1-ti)*20).toFixed(1)}px)`;
   // 글씨 직후 스크롤에 왼쪽 위 검은 점 → 로고 완성
