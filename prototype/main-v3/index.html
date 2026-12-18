@@ -314,6 +314,79 @@ img{display:block;max-width:100%}
 .booted .card{transition-delay:0s}
 
 /* ---------- 좁은 화면 (임시) ---------- */
+
+/* ---- 솔루션 설명: 굵은 첫마디 + 회색 문장, 스크롤로 밝아짐 (Screen Studio·Linear 참고) ---- */
+.ftx{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:40px}
+.ftx p{margin:0;font:400 19px/30px var(--font-sans);letter-spacing:-.2px;color:var(--muted);opacity:.28;transform:translateY(8px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.ftx p b{font-weight:600;color:var(--on-surface)}
+.ftx.lit p{opacity:1;transform:none}
+.ftx.lit p:nth-child(2){transition-delay:.25s}.ftx.lit p:nth-child(3){transition-delay:.5s}
+/* 01: 추적 카메라 확대 (Screen Studio 참고) */
+.zm{margin-top:48px}
+.zm .scene{position:absolute;inset:0;background:radial-gradient(90% 80% at 50% 30%,#3a342c,#1a1815);transform-origin:0 0;will-change:transform}
+.zm .board{position:absolute;left:18%;top:14%;width:64%;height:38%;border-radius:6px;background:linear-gradient(#2d4a3e,#223a31);box-shadow:inset 0 0 0 6px #4a3f33}
+.zm .board i{position:absolute;left:8%;height:3px;border-radius:2px;background:rgba(255,255,255,.55)}
+.zm .desk{position:absolute;left:30%;top:72%;width:40%;height:10%;border-radius:6px;background:#4a3f33}
+.zm .prof{position:absolute;top:44%;width:5.2%;aspect-ratio:1/2.4;transform:translateX(-50%)}
+.zm .prof::before{content:"";position:absolute;left:22%;top:0;width:56%;aspect-ratio:1;border-radius:50%;background:#E9D9C2}
+.zm .prof::after{content:"";position:absolute;left:0;top:26%;width:100%;height:74%;border-radius:40% 40% 10% 10%;background:#2F5D8A}
+.zm .frame{position:absolute;z-index:2;border:2px solid var(--accent);border-radius:8px;pointer-events:none;transition:opacity .4s}
+.zm .frame::after{content:"추적 중";position:absolute;left:-2px;top:-26px;font:500 11px/1 var(--font-num);color:#1D1D1F;background:var(--accent);padding:5px 7px;border-radius:4px}
+.zm .quad{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;background:#111;opacity:0;transition:opacity .5s}
+.zm .quad div{border-radius:6px;background:radial-gradient(100% 100% at 30% 20%,#3d372f,#1d1b18);color:rgba(255,255,255,.7);font:500 13px/1 var(--font-sans);display:flex;align-items:flex-end;padding:14px}
+.zm .up{position:absolute;right:32px;bottom:32px;width:300px;padding:16px 18px;border-radius:12px;background:rgba(250,250,248,.95);color:#1D1D1F;opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s var(--ease);font:500 13px/18px var(--font-sans)}
+.zm .up .pb{height:4px;border-radius:2px;background:#E8E6E1;margin-top:10px;overflow:hidden}.zm .up .pb i{display:block;height:100%;width:0;background:var(--accent)}
+.zm .up small{display:block;color:#6E6B66;font-weight:400;margin-top:6px}
+.zm[data-m="1"] .quad{opacity:1}
+.zm[data-m="2"] .up{opacity:1;transform:none}
+.zm[data-m="1"] .frame,.zm[data-m="2"] .frame{opacity:0}
+.zm .tabs{position:absolute;left:50%;top:20px;transform:translateX(-50%);z-index:4;display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(20,20,20,.55);backdrop-filter:blur(12px)}
+.zm .tabs button{color:rgba(255,255,255,.7);font:500 13px/18px var(--font-sans);padding:7px 14px;border-radius:999px;transition:background .3s,color .3s}
+.zm .tabs button.on{background:rgba(250,250,248,.95);color:#1D1D1F}
+.zm .badge{top:auto;bottom:20px}
+/* 02: 디브리핑 화면 + 커서 (Frame.io 참고) */
+.db{position:relative;margin-top:48px;border-radius:var(--r-lg);background:#16161A;color:#EDEBE6;padding:0 0 16px;overflow:hidden;box-shadow:0 30px 80px -40px rgba(0,0,0,.45)}
+.db-top{display:flex;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid rgba(255,255,255,.08);font:500 13px/18px var(--font-sans);color:rgba(255,255,255,.75)}
+.db-top .rec{width:8px;height:8px;border-radius:50%;background:#ff4d3d}
+.db-top .sp{margin-left:auto;font:400 12px/1 var(--font-num);color:rgba(255,255,255,.5)}
+.db-main{display:grid;grid-template-columns:1fr 300px;gap:16px;padding:16px 20px 0}
+.db-vid{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:16/9;background:#000}
+.db-vid img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),filter .4s}
+.db-vid.jump img{filter:brightness(1.25)}
+.db-mark{position:absolute;left:16px;bottom:16px;padding:8px 12px;border-radius:8px;background:rgba(250,250,248,.95);color:#1D1D1F;font:500 13px/18px var(--font-sans);opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s var(--ease)}
+.db-mark b{font:500 12px/1 var(--font-num);color:#9E6100;margin-right:6px}
+.db-mark.on{opacity:1;transform:none}
+.db-side{border-radius:10px;background:rgba(255,255,255,.04);padding:16px}
+.db-side h5{margin:0 0 12px;font:600 13px/18px var(--font-sans);color:rgba(255,255,255,.6)}
+.db-row{display:flex;align-items:center;gap:10px;padding:10px 8px;border-radius:8px;font:400 14px/20px var(--font-sans);transition:background .3s}
+.db-row .cb{width:18px;height:18px;border-radius:5px;border:1.5px solid rgba(255,255,255,.35);flex:none;display:grid;place-items:center;transition:background .25s,border-color .25s}
+.db-row.ok .cb{background:var(--accent);border-color:var(--accent)}
+.db-row.ok .cb::after{content:"";width:8px;height:4px;border-left:2px solid #1D1D1F;border-bottom:2px solid #1D1D1F;transform:rotate(-45deg) translate(1px,-1px)}
+.db-row.hi{background:rgba(243,152,0,.14)}
+.db-row .t{margin-left:auto;font:400 12px/1 var(--font-num);color:rgba(255,255,255,.4)}
+.db-tl{margin:14px 20px 0;height:34px;border-radius:8px;background:rgba(255,255,255,.05);position:relative}
+.db-tl .wave{position:absolute;inset:8px 10px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 2px,transparent 2px 6px);border-radius:3px;mask:linear-gradient(90deg,#000 0,#000 100%)}
+.db-tl .mk{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(243,152,0,.25);transform:scale(0);transition:transform .35s var(--ease)}
+.db-tl .mk.on{transform:scale(1)}
+.db-tl .ph{position:absolute;top:-4px;bottom:-4px;width:2px;background:#fff;left:10%;transition:left .6s var(--ease)}
+.cur{position:absolute;left:0;top:0;z-index:5;width:22px;height:22px;pointer-events:none;transition:transform .9s cubic-bezier(.45,.05,.2,1);filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
+.cur svg{width:100%;height:100%;transition:transform .15s}
+.cur.dn svg{transform:scale(.8)}
+/* 05: 흐름도 (Linear 참고) */
+.flow{display:grid;grid-template-columns:1fr 56px 1fr 56px 1fr 56px 1fr;align-items:stretch;margin-top:48px}
+.flow .st{border:1px solid var(--outline);border-radius:var(--r-md);background:var(--surface-card);padding:20px;transition:border-color .4s,box-shadow .4s}
+.flow .st.on{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 14%,transparent)}
+.flow .st .k{font:400 12px/16px var(--font-num);color:var(--accent-text)}
+.flow .st h4{margin:8px 0 4px;font:600 18px/26px var(--font-sans)}
+.flow .st p{margin:0;color:var(--muted);font:400 14px/21px var(--font-sans)}
+.flow .ar{position:relative;align-self:center;height:2px;background:var(--outline);margin:0 8px}
+.flow .ar::after{content:"";position:absolute;right:-1px;top:-4px;border-left:7px solid var(--outline);border-top:5px solid transparent;border-bottom:5px solid transparent}
+.flow .ar i{position:absolute;top:-3px;left:0;width:8px;height:8px;border-radius:50%;background:var(--accent);opacity:0}
+.flow.go .ar i{animation:pk 1.6s linear infinite}
+.flow.go .ar:nth-of-type(2) i{animation-delay:.4s}.flow.go .ar:nth-of-type(3) i{animation-delay:.8s}
+@keyframes pk{0%{left:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:calc(100% - 8px);opacity:0}}
+.flow-pic{margin-top:24px;aspect-ratio:21/8}
+@media (max-width:1100px){.ftx{grid-template-columns:1fr;gap:20px}.db-main{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.flow .ar{height:28px;width:2px;justify-self:center;margin:0}.flow .ar::after{display:none}.zm .tabs{top:12px}.zm .tabs button{padding:6px 10px;font-size:12px}}
 @media (max-width:1100px){
   .wrap{padding:0 24px}.hd-in{padding:0 24px;gap:24px}.nav{display:none}
   .t-hero{font-size:44px;letter-spacing:-1px}.t-dlg{font-size:30px;line-height:38px}.t-hlg{font-size:26px;line-height:34px}.t-stat{font-size:28px;line-height:34px}
@@ -458,11 +531,11 @@ const media=(img,t)=>img?`<img src="${img}" alt="">`:ph(t);
 
 const SOL=[
  {no:'01',name:'강의 녹화와 영상 관리',one:'버튼 한 번으로 강의실 수업이 온라인 강의가 됩니다.',chips:['LABY-COS','LABY-CMS','이서당 3.0','LABY CDN'],
-  card:{f:427,ar:'16/9',mt:'8.85%'},img:null,layout:'wide',vidNote:'추적 카메라가 교수를 따라가는 장면',cap:null,
+  card:{f:427,ar:'16/9',mt:'8.85%'},img:null,layout:'zoom',vidNote:'추적 카메라가 교수를 따라가는 장면',cap:null,
   feats:[['버튼 하나로 녹화','PC를 켜지 않아도 전용 장비의 버튼 하나로 녹화를 시작하고 끝냅니다.'],['최대 4화면 동시 녹화','강사, 판서, PC 화면을 Full HD로 한 번에 담고, 강사를 따라가는 카메라가 움직임을 놓치지 않습니다.'],['녹화부터 게시까지 자동','녹화가 끝나면 영상이 LMS·OCW로 바로 올라가고, 여러 강의실을 한 화면에서 관리합니다.']],
   ref:'연세대학교 · 성균관대학교 · 한양대학교'},
  {no:'02',name:'의료 실습과 디브리핑',one:'실습을 녹화하고, 영상을 보며 바로 평가합니다.',chips:['SIMGO','LABY-COS','LABY-CMS'],
-  card:{f:256,ar:'4/5',mt:'2.36%'},img:IMG.med,layout:'pic',labels:[['4화면 동시 녹화','5%','6%'],['태블릿으로 바로 채점','61%','40%'],['장면을 짚어 디브리핑','8%','84%']],
+  card:{f:256,ar:'4/5',mt:'2.36%'},img:IMG.med,layout:'debrief',labels:[['4화면 동시 녹화','5%','6%'],['태블릿으로 바로 채점','61%','40%'],['장면을 짚어 디브리핑','8%','84%']],
   feats:[['실습실 4화면 녹화','여러 각도의 카메라와 환자 모니터 화면을 함께 기록합니다.'],['태블릿으로 바로 채점','국시원 방식의 CPX·OSCE 평가표로 실습하는 동안 채점합니다. 핵심기본간호술 평가표가 들어 있습니다.'],['장면을 짚어 디브리핑','평가를 남긴 지점을 누르면 그 장면부터 다시 보며 바로 피드백합니다.']],
   ref:'전북대학교 의과대학 · 중앙대학교 간호학과 · 세명대학교 한의학과'},
  {no:'03',name:'AI 강의 번역',one:'말하는 그대로 자막이 되고, 4개 언어로 번역됩니다.',chips:['Laby Transfer','Transfer Duet','클라우드러닝'],
@@ -475,7 +548,7 @@ const SOL=[
   feats:[['다섯 단계로 끝나는 녹화','QR 로그인부터 자동 업로드까지, 강사 혼자 키오스크에서 녹화합니다.'],['실수를 막는 알림','3초 카운트다운, 2분 무음 경고, 종료 5분 전 알림으로 녹화를 다시 할 일이 줄어듭니다.'],['학원 강의 사이트와 AI 상담','수강, 진도, 과제, Q&A를 한 사이트에서 관리하고, 문의에는 AI가 먼저 답합니다.']],
   ref:'메가스터디 러셀 · 대치상상학원 · 정율사관학원'},
  {no:'05',name:'기업과 공공 영상',one:'수만 명이 동시에 봐도 끊기지 않는 사내 방송을 만듭니다.',chips:['LABY-COS','LABY-CMS','LABY CDN'],
-  card:{f:427,ar:'16/9',mt:'6.49%'},img:IMG.corp,layout:'pic',labels:[['본사 스튜디오에서 송출','4%','6%'],['사업장마다 끊김 없이','60%','46%'],['사내 영상 포털에 자동 저장','6%','85%']],
+  card:{f:427,ar:'16/9',mt:'6.49%'},img:IMG.corp,layout:'flow',labels:[['본사 스튜디오에서 송출','4%','6%'],['사업장마다 끊김 없이','60%','46%'],['사내 영상 포털에 자동 저장','6%','85%']],
   feats:[['끊기지 않는 사내 방송','행사와 교육을 전 직원에게 실시간으로 내보냅니다.'],['사업장별 영상 전송망','사업장 가까이에 둔 서버가 영상을 나눠 보내 본사 망에 부담이 없고, 한 대가 멈춰도 방송은 이어집니다.'],['사내 영상 포털','회사 로그인과 조직도에 연결해 부서와 권한에 맞게 영상을 보여 줍니다.']],
   ref:'경기도청 · 삼성물산'}
 ];
@@ -554,6 +627,12 @@ $('#blocks').innerHTML=SOL.map((s,i)=>{
   let body='';
   if(s.layout==='wide') body=`<div class="rv" style="margin-top:48px">${vid(s)}</div><div class="feats">${s.feats.map(feat).join('')}</div>`;
   if(s.layout==='pic') body=`<div class="split"><div class="pic rv" data-pic><img src="${s.img}" alt="${s.name} 현장">${s.labels.map(l=>`<span class="lbl" style="left:${l[1]};top:${l[2]}">${l[0]}</span>`).join('')}</div><div class="side">${s.feats.map(feat).join('')}</div></div>`;
+  const ftx=`<div class="ftx" data-ftx>${s.feats.map(f=>`<p><b>${f[0]}.</b> ${f[1]}</p>`).join('')}</div>`;
+  if(s.layout==='zoom') body=`<div class="vid zm rv" data-vid data-zoom data-m="0"><div class="scene"><div class="board"><i style="top:22%;width:46%"></i><i style="top:40%;width:62%"></i><i style="top:58%;width:34%"></i></div><div class="desk"></div><div class="prof"></div><div class="frame"></div></div><div class="quad"><div>강사</div><div>판서</div><div>PC 화면</div><div>강의실 전경</div></div><div class="up">강의 녹화 완료 · 자동 게시 중<div class="pb"><i></i></div><small>LMS · OCW에 올리는 중</small></div><div class="tabs"><button class="on" type="button">추적 카메라</button><button type="button">4화면 녹화</button><button type="button">자동 게시</button></div><div class="badge">시안용 움직임 · 실제 영상으로 바뀝니다</div><div class="bar"></div></div>${ftx}`;
+  if(s.layout==='debrief'){const items=[['손 위생','00:21'],['환자 확인','00:48'],['기도 확보','02:14'],['활력징후 측정','03:05'],['설명과 동의','04:30']];
+    body=`<div class="db rv" data-db><div class="db-top"><span class="rec"></span>SIMGO 디브리핑 · CPX 3번 실습실<span class="sp">4화면 · 05:12</span></div><div class="db-main"><div class="db-vid"><img src="${s.img}" alt="${s.name} 현장"><div class="db-mark"><b>02:14</b>기도 확보</div></div><div class="db-side"><h5>평가표 · 핵심기본간호술</h5>${items.map(it=>`<div class="db-row" data-t="${it[1]}"><span class="cb"></span>${it[0]}<span class="t">${it[1]}</span></div>`).join('')}</div></div><div class="db-tl"><div class="wave"></div>${items.map((it,k)=>`<span class="mk" style="left:${[6,14,43,59,86][k]}%"></span>`).join('')}<div class="ph"></div></div><div class="cur"><svg viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#fff" stroke="#1D1D1F" stroke-width="1.5" stroke-linejoin="round"/></svg></div></div>${ftx}`;}
+  if(s.layout==='flow'){const st=[['01','본사 스튜디오','행사와 교육을 녹화합니다'],['02','실시간 송출','전 직원에게 바로 내보냅니다'],['03','사업장 CDN 서버','가까운 서버가 나눠 보냅니다'],['04','사내 영상 포털','부서·권한별로 다시 봅니다']];
+    body=`<div class="flow rv" data-flow>${st.map((x,k)=>(k?'<span class="ar"><i></i></span>':'')+`<div class="st"><span class="k">${x[0]}</span><h4>${x[1]}</h4><p>${x[2]}</p></div>`).join('')}</div><div class="pic flow-pic rv" data-pic><img src="${s.img}" alt="${s.name} 현장">${s.labels.map(l=>`<span class="lbl" style="left:${l[1]};top:${l[2]}">${l[0]}</span>`).join('')}</div>${ftx}`;}
   if(s.layout==='vid-right') body=`<div class="split rev"><div class="side">${s.feats.map(feat).join('')}</div><div class="rv" style="--d:.15s">${vid(s,'style="height:100%"')}</div></div>`;
   return `<article class="blk" id="sol-${i}">${head}${body}${tail}</article>`}).join('');
 
@@ -567,6 +646,54 @@ const vio=new IntersectionObserver(es=>{
 vids.forEach(v=>vio.observe(v));
 /* 번역 자막 바꾸기 */
 const capEl=$('.cap'); if(capEl){const lines=SOL[2].cap;let k=0;capEl.textContent=lines[0];setInterval(()=>{if(!capEl.closest('.vid').classList.contains('live'))return;k=(k+1)%lines.length;capEl.style.opacity=0;setTimeout(()=>{capEl.textContent=lines[k];capEl.style.opacity=''},250)},1800)}
+
+/* 설명 글 스크롤로 밝아짐 */
+const fio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('lit');fio.unobserve(e.target)}}),{rootMargin:'0px 0px -22% 0px'});
+$$('[data-ftx]').forEach(el=>fio.observe(el));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const onScreen=el=>{const r=el.getBoundingClientRect();return r.top<innerHeight*.85&&r.bottom>innerHeight*.15};
+/* 01 추적 카메라: 사람을 따라 확대, 탭으로 장면 전환 */
+const zm=$('[data-zoom]');
+if(zm){const scene=zm.querySelector('.scene'),prof=zm.querySelector('.prof'),frame=zm.querySelector('.frame'),tabs=[...zm.querySelectorAll('.tabs button')],pb=zm.querySelector('.up .pb i');
+  let m=0,mt=0,z=1,cx=.5,t0=performance.now();
+  const setM=k=>{m=k;mt=performance.now();zm.dataset.m=k;tabs.forEach((b,j)=>b.classList.toggle('on',j===k));pb.style.transition='none';pb.style.width='0';if(k===2){pb.getBoundingClientRect();pb.style.transition='width 3.2s cubic-bezier(.3,.6,.4,1)';pb.style.width='100%'}};
+  tabs.forEach((b,j)=>b.onclick=()=>setM(j));
+  zm.appendChild(frame); frame.style.zIndex=2;
+  (function f(now){
+    const live=zm.classList.contains('live');
+    if(live&&!reduce){
+      if(now-mt>4600)setM((m+1)%3);
+      const t=(now-t0)/1000, x=.5+.24*Math.sin(t*.55)+.05*Math.sin(t*1.7);
+      prof.style.left=(x*100)+'%';
+      const W=zm.clientWidth,H=zm.clientHeight;
+      const tz=m===0?1.9:1; z+=(tz-z)*.06; cx+=(x-cx)*.08;
+      const tx=Math.min(0,Math.max(W-W*z,W/2-cx*W*z)), ty=Math.min(0,Math.max(H-H*z,H/2-.56*H*z));
+      scene.style.transform=`translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${z.toFixed(3)})`;
+      const fw=W*.17,fh=H*.5; frame.style.cssText=`left:${(x*W*z+tx-fw/2).toFixed(1)}px;top:${(.55*H*z+ty-fh/2).toFixed(1)}px;width:${fw}px;height:${fh}px;opacity:${m===0&&z>1.5?1:0}`;
+    }
+    requestAnimationFrame(f)})(performance.now());
+}
+/* 02 디브리핑: 커서가 평가표를 체크하고, 타임라인 지점을 눌러 그 장면으로 */
+const db=$('[data-db]');
+if(db&&!reduce){const cur=db.querySelector('.cur'),rows=[...db.querySelectorAll('.db-row')],mks=[...db.querySelectorAll('.mk')],ph=db.querySelector('.db-tl .ph'),mark=db.querySelector('.db-mark'),vidEl=db.querySelector('.db-vid');
+  const to=el=>{const a=db.getBoundingClientRect(),b=el.getBoundingClientRect();cur.style.transform=`translate(${(b.left-a.left+b.width*.5-4).toFixed(0)}px,${(b.top-a.top+b.height*.5-3).toFixed(0)}px)`};
+  const click=async()=>{cur.classList.add('dn');await sleep(160);cur.classList.remove('dn')};
+  (async function loop(){
+    while(true){
+      if(!onScreen(db)){await sleep(500);continue}
+      rows.forEach(r=>r.classList.remove('ok','hi'));mks.forEach(k=>k.classList.remove('on'));mark.classList.remove('on');ph.style.left='4%';vidEl.querySelector('img').style.transform='';
+      to(db.querySelector('.db-top'));await sleep(900);
+      for(const k of [0,1,2]){to(rows[k].querySelector('.cb'));await sleep(1000);await click();rows[k].classList.add('ok');mks[k].classList.add('on');await sleep(500)}
+      to(mks[2]);await sleep(1000);await click();
+      rows[2].classList.add('hi');ph.style.left=mks[2].style.left;vidEl.classList.add('jump');setTimeout(()=>vidEl.classList.remove('jump'),300);
+      vidEl.querySelector('img').style.transform='scale(1.12) translate(-4%,2%)';mark.classList.add('on');
+      await sleep(3200);
+    }
+  })();
+}
+/* 05 흐름도: 화면에 들어오면 단계가 차례로 켜지고 점이 흐름 */
+const fl=$('[data-flow]');
+if(fl){const sts=[...fl.querySelectorAll('.st')];const flo=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;flo.disconnect();fl.classList.add('go');if(!reduce){let k=0;setInterval(()=>{sts.forEach((x,j)=>x.classList.toggle('on',j===k));k=(k+1)%sts.length},1200)}else sts.forEach(x=>x.classList.add('on'))}),{threshold:.5});flo.observe(fl)}
 
 /* ---------- 제품 ---------- */
 $('#plist').innerHTML=PRD.map((p,i)=>`<li class="${i?'':'on'}" data-i="${i}"><span class="th">${p[3]?`<img src="${p[3]}" alt="">`:ph('')}</span><button type="button">${p[0]}</button></li>`).join('');
