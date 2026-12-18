@@ -322,6 +322,7 @@ img{display:block;max-width:100%}
 .ftx p{margin:0;font:400 19px/30px var(--font-sans);letter-spacing:-.2px;color:var(--muted);opacity:.28;transform:translateY(8px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .ftx p b{font-weight:600;color:var(--on-surface)}
 .ftx.lit p{opacity:1;transform:none}
+.ftx.col{grid-template-columns:1fr;gap:32px;margin-top:0;align-content:center;height:100%;padding-right:24px}
 .ftx.lit p:nth-child(2){transition-delay:.25s}.ftx.lit p:nth-child(3){transition-delay:.5s}
 /* 01: 추적 카메라 확대 (Screen Studio 참고) */
 .zm{margin-top:48px}
@@ -627,15 +628,15 @@ $('#blocks').innerHTML=SOL.map((s,i)=>{
   const head=`<div class="blk-h rv"><span class="no">${s.no}</span><h3 class="t-hlg">${s.name}</h3><p class="t-blg">${s.one}</p><div class="chips">${s.chips.map(c=>`<span class="chip">${c}</span>`).join('')}</div></div>`;
   const tail=`<div class="tailrow"><div class="ref rv"><span class="k">대표 도입</span><span>${s.ref}</span></div><div class="more"><a class="lnk" href="#">솔루션 자세히 보기 <span class="ar">→</span></a></div></div>`;
   let body='';
-  if(s.layout==='wide') body=`<div class="rv" style="margin-top:48px">${vid(s)}</div><div class="feats">${s.feats.map(feat).join('')}</div>`;
-  if(s.layout==='pic') body=`<div class="split"><div class="pic rv" data-pic><img src="${s.img}" alt="${s.name} 현장">${s.labels.map(l=>`<span class="lbl" style="left:${l[1]};top:${l[2]}">${l[0]}</span>`).join('')}</div><div class="side">${s.feats.map(feat).join('')}</div></div>`;
   const ftx=`<div class="ftx" data-ftx>${s.feats.map(f=>`<p><b>${f[0]}.</b> ${f[1]}</p>`).join('')}</div>`;
+  if(s.layout==='wide') body=`<div class="rv" style="margin-top:48px">${vid(s)}</div>${ftx}`;
+  if(s.layout==='pic') body=`<div class="split"><div class="pic rv" data-pic><img src="${s.img}" alt="${s.name} 현장">${s.labels.map(l=>`<span class="lbl" style="left:${l[1]};top:${l[2]}">${l[0]}</span>`).join('')}</div><div class="side">${s.feats.map(feat).join('')}</div></div>`;
   if(s.layout==='zoom') body=`<div class="vid zm rv" data-vid data-zoom data-m="0"><div class="scene"><div class="board"><i style="top:22%;width:46%"></i><i style="top:40%;width:62%"></i><i style="top:58%;width:34%"></i></div><div class="desk"></div><div class="prof"></div><div class="frame"></div></div><div class="quad"><div>강사</div><div>판서</div><div>PC 화면</div><div>강의실 전경</div></div><div class="up">강의 녹화 완료 · 자동 게시 중<div class="pb"><i></i></div><small>LMS · OCW에 올리는 중</small></div><div class="tabs"><button class="on" type="button">추적 카메라</button><button type="button">4화면 녹화</button><button type="button">자동 게시</button></div><div class="badge">시안용 움직임 · 실제 영상으로 바뀝니다</div><div class="bar"></div></div>${ftx}`;
   if(s.layout==='debrief'){const items=[['손 위생','00:21'],['환자 확인','00:48'],['기도 확보','02:14'],['활력징후 측정','03:05'],['설명과 동의','04:30']];
     body=`<div class="db rv" data-db><div class="db-top"><span class="rec"></span>SIMGO 디브리핑 · CPX 3번 실습실<span class="sp">4화면 · 05:12</span></div><div class="db-main"><div class="db-vid"><img src="${s.img}" alt="${s.name} 현장"><div class="db-mark"><b>02:14</b>기도 확보</div></div><div class="db-side"><h5>평가표 · 핵심기본간호술</h5>${items.map(it=>`<div class="db-row" data-t="${it[1]}"><span class="cb"></span>${it[0]}<span class="t">${it[1]}</span></div>`).join('')}</div></div><div class="db-tl"><div class="wave"></div>${items.map((it,k)=>`<span class="mk" style="left:${[6,14,43,59,86][k]}%"></span>`).join('')}<div class="ph"></div></div><div class="cur"><svg viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#fff" stroke="#1D1D1F" stroke-width="1.5" stroke-linejoin="round"/></svg></div></div>${ftx}`;}
   if(s.layout==='flow'){const st=[['01','본사 스튜디오','행사와 교육을 녹화합니다'],['02','실시간 송출','전 직원에게 바로 내보냅니다'],['03','사업장 CDN 서버','가까운 서버가 나눠 보냅니다'],['04','사내 영상 포털','부서·권한별로 다시 봅니다']];
     body=`<div class="flow rv" data-flow>${st.map((x,k)=>(k?'<span class="ar"><i></i></span>':'')+`<div class="st"><span class="k">${x[0]}</span><h4>${x[1]}</h4><p>${x[2]}</p></div>`).join('')}</div><div class="pic flow-pic rv" data-pic><img src="${s.img}" alt="${s.name} 현장">${s.labels.map(l=>`<span class="lbl" style="left:${l[1]};top:${l[2]}">${l[0]}</span>`).join('')}</div>${ftx}`;}
-  if(s.layout==='vid-right') body=`<div class="split rev"><div class="side">${s.feats.map(feat).join('')}</div><div class="rv" style="--d:.15s">${vid(s,'style="height:100%"')}</div></div>`;
+  if(s.layout==='vid-right') body=`<div class="split rev"><div class="side">${ftx.replace('class="ftx"','class="ftx col"')}</div><div class="rv" style="--d:.15s">${vid(s,'style="height:100%"')}</div></div>`;
   return `<article class="blk" id="sol-${i}">${head}${body}${tail}</article>`}).join('');
 
 /* 화면에 들어온 영상 1개만 재생 */
