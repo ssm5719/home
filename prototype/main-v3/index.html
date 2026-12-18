@@ -165,6 +165,10 @@ img{display:block;max-width:100%}
 .big .eb{color:#1D1D1F;opacity:.7}
 .big h2{margin:16px 0 20px}
 .big p{margin:0 auto;max-width:440px;color:#1D1D1F;opacity:.78}
+.palsw{position:fixed;left:16px;bottom:16px;z-index:60;display:flex;gap:4px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--surface) 90%,transparent);border:1px solid var(--outline);backdrop-filter:blur(10px);font:500 12px/1 var(--font-sans)}
+.palsw span{padding:8px 6px 8px 10px;color:var(--muted)}
+.palsw button{padding:8px 12px;border-radius:999px}
+.palsw button.on{background:var(--on-surface);color:var(--surface)}
 .tiles{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden;visibility:hidden}
 .tile{position:absolute;left:0;top:0;will-change:transform,opacity;opacity:0}
 .tile.sq{border-radius:24%}
@@ -363,6 +367,7 @@ img{display:block;max-width:100%}
 <div class="scrim" id="scrim"></div>
 
 <div class="tiles" id="tiles" aria-hidden="true"></div>
+<div class="palsw" id="palsw" aria-label="조각 색 비교 (시안용)"><span>조각 색</span><button data-p="a" class="on">A 노랑</button><button data-p="b">B 연두</button><button data-p="c">C 레몬</button><button data-p="old">이전</button></div>
 <main id="top">
   <div class="pinwrap">
   <section class="hero" id="hero">
@@ -609,6 +614,14 @@ const tilesEl=$('#tiles'),cover=$('#cover'),stage=$('.stage'),big=$('#big');
 const FILL=['#F39800','#F6A623','#FFC56B','#1D1D1F','#2C2C30','#E8E6E1','#D8D6D0','#F1F0EC'];
 const PICS=[IMG.med,IMG.corp];
 let T=[];
+// 조각 색 묶음: 주황 계열 66% + soft 22% + pop 12% (?pal=a|b|c|old 로 비교)
+const PALS={
+  a:{soft:['#FFF1D6','#FFE8BF','#FBF3E4'],pop:['#FFD84D','#FFE27A']},      // 아이보리 + 노랑
+  b:{soft:['#FFF4DC','#FFFFFF','#FBEFD9'],pop:['#C6E86A','#B5DF5A']},      // 크림·흰색 + 연두
+  c:{soft:['#FFE9C2','#FFF6E3','#FFDDA0'],pop:['#FFF27A','#FFE14D']},      // 살구·크림 + 레몬
+  old:{soft:['#E8E6E1','#D8D6D0','#F1F0EC'],pop:['#2C2C30']}
+};
+let PAL=PALS[new URLSearchParams(location.search).get('pal')]||PALS.a;
 function rnd(s){return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
 function buildTiles(){
   const r=rnd(241),W=innerWidth,H=innerHeight,mob=W<800;
@@ -626,7 +639,7 @@ function buildTiles(){
     // 구 위 자리 (모이면 지구처럼 돈다)
     const ph=Math.acos(1-2*r()), th=r()*Math.PI*2;
     const at=Math.min(.3,(d/(Math.max(W,H)*.42))*.24+r()*.06);
-    const c=r(), fill=c<.66?['#F39800','#F6A623','#FFB43D','#FFC56B'][Math.floor(r()*4)]:c<.88?['#E8E6E1','#D8D6D0','#F1F0EC'][Math.floor(r()*3)]:'#2C2C30';
+    const c=r(), fill=c<.66?['#F39800','#F6A623','#FFB43D','#FFC56B'][Math.floor(r()*4)]:c<.88?PAL.soft[Math.floor(r()*PAL.soft.length)]:PAL.pop[Math.floor(r()*PAL.pop.length)];
     const blur=speck?2+r()*3:far?Math.min(9,(-z-120)/40):near?Math.min(6,(z-260)/30):0;
     out.push({speck,sq,w,h:hh,px,py,z,ph,th,at,gd:r()*.08,blur,op:speck?.35+r()*.3:far?.55+r()*.25:1,fill,dx:(r()-.5)*50,dy:(r()-.5)*50,R:S*.5});
   }
@@ -688,6 +701,8 @@ function tickC(now){loop=0;const dt=lastT?Math.min(.05,(now-lastT)/1000):0;lastT
   const spinning=pCur>.28&&pCur<.86; spin+=dt*(.5+(pTgt-pCur)*6);
   render(pCur);
   if(pCur!==pTgt||spinning)loop=requestAnimationFrame(tickC);else lastT=0}
+document.querySelectorAll('#palsw button').forEach(b=>b.onclick=()=>{PAL=PALS[b.dataset.p];document.querySelectorAll('#palsw button').forEach(x=>x.classList.toggle('on',x===b));if(!reduce){buildTiles();render(pCur)}});
+{const q=new URLSearchParams(location.search).get('pal');if(q&&PALS[q])document.querySelectorAll('#palsw button').forEach(x=>x.classList.toggle('on',x.dataset.p===q))}
 if(!reduce){pinHero();buildTiles();pCur=pTgt=target();render(pCur);addEventListener('scroll',coverFrame,{passive:true});addEventListener('resize',()=>{pinHero();buildTiles();pCur=pTgt=target();render(pCur)});}
 
 /* ---------- 시작 ---------- */
