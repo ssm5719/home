@@ -257,6 +257,8 @@ img{display:block;max-width:100%}
 .plist .th{position:relative;width:0;height:60px;border-radius:var(--r);overflow:hidden;flex:none;transition:width .4s var(--ease);margin-right:-16px}
 .plist li.on .th{width:60px;margin-right:0}
 .plist li.on button{opacity:1;transform:scale(1)}
+.plist .go{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--on-surface);color:#fff;opacity:0;transform:translateX(-12px) scale(.8);pointer-events:none;transition:opacity .3s var(--ease),transform .4s var(--ease),background .2s}
+.plist li.on .go{opacity:1;transform:none;pointer-events:auto}.plist .go:hover{background:var(--accent);color:#1D1D1F}
 .plist .th img,.plist .th .ph{width:100%;height:100%;object-fit:cover}
 .pview{position:sticky;top:120px}
 .pview .media{position:relative;aspect-ratio:760/476;border-radius:var(--r-lg);overflow:hidden;background:var(--surface-muted)}
@@ -793,7 +795,7 @@ const fl=$('[data-flow]');
 if(fl){const sts=[...fl.querySelectorAll('.st')];const flo=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;flo.disconnect();fl.classList.add('go');if(!reduce){let k=0;setInterval(()=>{sts.forEach((x,j)=>x.classList.toggle('on',j===k));k=(k+1)%sts.length},1200)}else sts.forEach(x=>x.classList.add('on'))}),{threshold:.5});flo.observe(fl)}
 
 /* ---------- 제품 ---------- */
-$('#plist').innerHTML=PRD.map((p,i)=>`<li class="${i?'':'on'}" data-i="${i}"><span class="th">${p[5]||p[3]?`<img src="${p[5]||p[3]}" alt="">`:ph('')}</span><button type="button">${p[0]}</button></li>`).join('');
+$('#plist').innerHTML=PRD.map((p,i)=>`<li class="${i?'':'on'}" data-i="${i}"><span class="th">${p[5]||p[3]?`<img src="${p[5]||p[3]}" alt="">`:ph('')}</span><button type="button">${p[0]}</button><a class="go" href="#" aria-label="${p[0]} 자세히 보기" tabindex="-1"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>`).join('');
 const pm=$('#pmedia'),pmeta=$('#pmeta');
 const markImg=el=>{if(el&&el.classList.contains('pimg'))setTimeout(()=>el.classList.add('done'),1700)};
 const pmediaHTML=p=>p[4]?`<div class="pv"><video src="${p[4]}" poster="${p[3]}" autoplay muted playsinline></video></div>`:p[3]?`<div class="pv pimg"><img src="${p[3]}" alt="${p[0]}"></div>`:`<div class="ph"></div>`;
@@ -809,7 +811,8 @@ function showP(i){if(i===pcur)return;pcur=i;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{nw.classList.remove('out');olds.forEach(o=>{o.classList.add('out');const v=o.querySelector&&o.querySelector('video');if(v)v.pause();setTimeout(()=>o.remove(),600)})}));
   pmeta.classList.add('out'); setTimeout(()=>{pmeta.innerHTML=metaHTML(PRD[i]);pmeta.classList.remove('out')},200);
 }
-$$('#plist li').forEach((li,i)=>{li.addEventListener('mouseenter',()=>showP(i));li.querySelector('button').addEventListener('focus',()=>showP(i));li.querySelector('button').addEventListener('click',()=>showP(i))});
+/* 지나가는 이름에 바로 바뀌지 않게 잠깐 머물렀을 때만 바꿈 */
+let pHov;$$('#plist li').forEach((li,i)=>{li.addEventListener('mouseenter',()=>{clearTimeout(pHov);pHov=setTimeout(()=>showP(i),140)});li.addEventListener('mouseleave',()=>clearTimeout(pHov));li.querySelector('.go').addEventListener('mouseenter',()=>clearTimeout(pHov));li.querySelector('button').addEventListener('focus',()=>showP(i));li.querySelector('button').addEventListener('click',()=>showP(i))});
 
 /* ---------- 로고 띠 ---------- */
 const half=Math.ceil(CLI.length/2), row=(a,o)=>{const h=a.map((n,k)=>`<span><img src="img/logos/${String(o+k+1).padStart(2,'0')}.png" alt="${n}"></span>`).join('');return h+h};
