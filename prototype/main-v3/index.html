@@ -262,6 +262,11 @@ img{display:block;max-width:100%}
 .pview .media{position:relative;aspect-ratio:760/476;border-radius:var(--r-lg);overflow:hidden;background:var(--surface-muted)}
 .pview .media>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s var(--ease),transform .8s var(--ease)}
 .pview .media .out{opacity:0;transform:scale(1.04)}
+.pview .pv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pview .pend{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,0);transition:background 1.2s var(--ease)}
+.pview .pend b{color:#fff;font:700 44px/1.2 var(--font-sans);letter-spacing:-1px;opacity:0;transform:translateY(14px);filter:blur(8px);transition:opacity 1s var(--ease) .35s,transform 1s var(--ease) .35s,filter 1s var(--ease) .35s}
+.pview .pv.done .pend{background:rgba(0,0,0,.5)}
+.pview .pv.done .pend b{opacity:1;transform:none;filter:none}
 .pview .meta{margin-top:24px;transition:opacity .3s}
 .pview .meta.out{opacity:0}
 .pview .cat{font:600 13px/18px var(--font-sans);color:var(--accent-text)}
@@ -788,14 +793,15 @@ if(fl){const sts=[...fl.querySelectorAll('.st')];const flo=new IntersectionObser
 /* ---------- 제품 ---------- */
 $('#plist').innerHTML=PRD.map((p,i)=>`<li class="${i?'':'on'}" data-i="${i}"><span class="th">${p[3]?`<img src="${p[3]}" alt="">`:ph('')}</span><button type="button">${p[0]}</button></li>`).join('');
 const pm=$('#pmedia'),pmeta=$('#pmeta');
-const pmediaHTML=p=>p[4]?`<video src="${p[4]}" poster="${p[3]}" autoplay muted playsinline></video>`:p[3]?`<img src="${p[3]}" alt="${p[0]}">`:`<div class="ph"></div>`;
+const pmediaHTML=p=>p[4]?`<div class="pv"><video src="${p[4]}" poster="${p[3]}" autoplay muted playsinline></video><div class="pend"><b>${p[0]}</b></div></div>`:p[3]?`<img src="${p[3]}" alt="${p[0]}">`:`<div class="ph"></div>`;
 const metaHTML=p=>`<div class="cat">${p[1]}</div><p class="t-blg">${p[2]}</p><a class="lnk" href="#">${p[0]} 자세히 보기 <span class="ar">→</span></a>`;
+pm.addEventListener('ended',e=>{const w=e.target.closest('.pv');if(w)w.classList.add('done')},true);
 pm.innerHTML=pmediaHTML(PRD[0]); pmeta.innerHTML=metaHTML(PRD[0]);
 let pcur=0;
 function showP(i){if(i===pcur)return;pcur=i;
   $$('#plist li').forEach((li,j)=>li.classList.toggle('on',j===i));
-  const old=pm.firstElementChild; const tmp=document.createElement('div'); tmp.innerHTML=pmediaHTML(PRD[i]); const nw=tmp.firstElementChild; nw.classList.add('out'); pm.appendChild(nw);
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{nw.classList.remove('out');old&&old.classList.add('out');setTimeout(()=>old&&old.remove(),600)}));
+  const olds=[...pm.children]; const tmp=document.createElement('div'); tmp.innerHTML=pmediaHTML(PRD[i]); const nw=tmp.firstElementChild; nw.classList.add('out'); pm.appendChild(nw);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{nw.classList.remove('out');olds.forEach(o=>{o.classList.add('out');const v=o.querySelector&&o.querySelector('video');if(v)v.pause();setTimeout(()=>o.remove(),600)})}));
   pmeta.classList.add('out'); setTimeout(()=>{pmeta.innerHTML=metaHTML(PRD[i]);pmeta.classList.remove('out')},200);
 }
 $$('#plist li').forEach((li,i)=>{li.addEventListener('mouseenter',()=>showP(i));li.querySelector('button').addEventListener('focus',()=>showP(i));li.querySelector('button').addEventListener('click',()=>showP(i))});
