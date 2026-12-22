@@ -795,7 +795,8 @@ $('#plist').innerHTML=PRD.map((p,i)=>`<li class="${i?'':'on'}" data-i="${i}"><sp
 const pm=$('#pmedia'),pmeta=$('#pmeta');
 const pmediaHTML=p=>p[4]?`<div class="pv"><video src="${p[4]}" poster="${p[3]}" autoplay muted playsinline></video><div class="pend"><b>${p[0]}</b></div></div>`:p[3]?`<img src="${p[3]}" alt="${p[0]}">`:`<div class="ph"></div>`;
 const metaHTML=p=>`<div class="cat">${p[1]}</div><p class="t-blg">${p[2]}</p><a class="lnk" href="#">${p[0]} 자세히 보기 <span class="ar">→</span></a>`;
-pm.addEventListener('ended',e=>{const w=e.target.closest('.pv');if(w)w.classList.add('done')},true);
+/* 영상 끝나기 1.3초 전부터 막·제품명이 올라오고, 영상은 끝까지 재생된 뒤 멈춤 */
+pm.addEventListener('timeupdate',e=>{const v=e.target,w=v.closest&&v.closest('.pv');if(w&&v.duration&&v.currentTime>=v.duration-1.3)w.classList.add('done')},true);
 pm.innerHTML=pmediaHTML(PRD[0]); pmeta.innerHTML=metaHTML(PRD[0]);
 let pcur=0;
 function showP(i){if(i===pcur)return;pcur=i;
