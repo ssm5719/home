@@ -609,13 +609,13 @@ const SOL=[
 
 const PRD=[
  ['LABY-COS','강의 녹화 장비','교안과 카메라 영상을 동기화해 자동 녹화하는 일체형 강의 녹화기입니다.',IMG.cos],
- ['Laby Transfer','AI 제품','강의 음성을 실시간 자막으로 바꾸고 최대 4개 언어로 동시에 번역합니다.','img/transfer-light.jpg'],
+ ['Laby Transfer','AI 제품','강의 음성을 실시간 자막으로 바꾸고 최대 4개 언어로 동시에 번역합니다.','img/transfer-light.jpg',0,'img/thumb-transfer.png'],
  ['이서당 3.0','강의 녹화 장비','학원 강사가 혼자 다섯 단계로 녹화를 끝내는 녹화 키오스크입니다.','img/eseodang-light.jpg'],
  ['LABY-CMS','녹화와 영상 관리 S/W','여러 강의실의 녹화 영상을 모아 LMS·OCW로 게시하고 한 화면에서 관리합니다.','img/laby-cms.jpg'],
  ['LABY CDN','방송과 배포','사업장 가까이에 둔 서버로 수만 명이 동시에 봐도 끊기지 않게 영상을 나눠 보냅니다.'],
  ['DE-BRIEFING','실습 S/W','사전요약, 시나리오 실행, 디브리핑 3단계로 실습을 녹화하고 영상을 보며 피드백하는 시스템입니다.','img/debriefing-light.jpg'],
- ['클라우드러닝','학원 에듀테크','수강, 진도, 과제, Q&A를 관리하는 학원 전용 강의 사이트입니다.','img/cloudlearning-light.jpg'],
- ['Transfer Duet','AI 제품 · 출시 예정','두 사람의 대화를 서로의 언어로 바로 옮겨 주는 대면 통역 제품입니다.','img/duet-light.jpg']
+ ['클라우드러닝','학원 에듀테크','수강, 진도, 과제, Q&A를 관리하는 학원 전용 강의 사이트입니다.','img/cloudlearning-light.jpg',0,'img/thumb-cloudlearning.png'],
+ ['Transfer Duet','AI 제품 · 출시 예정','두 사람의 대화를 서로의 언어로 바로 옮겨 주는 대면 통역 제품입니다.','img/duet-light.jpg',0,'img/thumb-transfer.png']
 ];
 
 const STATS=[['250','+','도입 고객사'],['150','+','협력 대학'],['117','','공개 구축사례'],['99','','대규모 강의실'],['2015','','설립 연도'],['1','','소프트웨어 1등급','GS ']];
@@ -792,7 +792,7 @@ const fl=$('[data-flow]');
 if(fl){const sts=[...fl.querySelectorAll('.st')];const flo=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;flo.disconnect();fl.classList.add('go');if(!reduce){let k=0;setInterval(()=>{sts.forEach((x,j)=>x.classList.toggle('on',j===k));k=(k+1)%sts.length},1200)}else sts.forEach(x=>x.classList.add('on'))}),{threshold:.5});flo.observe(fl)}
 
 /* ---------- 제품 ---------- */
-$('#plist').innerHTML=PRD.map((p,i)=>`<li class="${i?'':'on'}" data-i="${i}"><span class="th">${p[3]?`<img src="${p[3]}" alt="">`:ph('')}</span><button type="button">${p[0]}</button></li>`).join('');
+$('#plist').innerHTML=PRD.map((p,i)=>`<li class="${i?'':'on'}" data-i="${i}"><span class="th">${p[5]||p[3]?`<img src="${p[5]||p[3]}" alt="">`:ph('')}</span><button type="button">${p[0]}</button></li>`).join('');
 const pm=$('#pmedia'),pmeta=$('#pmeta');
 const markImg=el=>{if(el&&el.classList.contains('pimg'))setTimeout(()=>el.classList.add('done'),1700)};
 const pmediaHTML=p=>p[4]?`<div class="pv"><video src="${p[4]}" poster="${p[3]}" autoplay muted playsinline></video></div>`:p[3]?`<div class="pv pimg"><img src="${p[3]}" alt="${p[0]}"></div>`:`<div class="ph"></div>`;
