@@ -788,7 +788,7 @@ if(fl){const sts=[...fl.querySelectorAll('.st')];const flo=new IntersectionObser
 /* ---------- 제품 ---------- */
 $('#plist').innerHTML=PRD.map((p,i)=>`<li class="${i?'':'on'}" data-i="${i}"><span class="th">${p[3]?`<img src="${p[3]}" alt="">`:ph('')}</span><button type="button">${p[0]}</button></li>`).join('');
 const pm=$('#pmedia'),pmeta=$('#pmeta');
-const pmediaHTML=p=>p[4]?`<video src="${p[4]}" poster="${p[3]}" autoplay muted loop playsinline></video>`:p[3]?`<img src="${p[3]}" alt="${p[0]}">`:`<div class="ph"></div>`;
+const pmediaHTML=p=>p[4]?`<video src="${p[4]}" poster="${p[3]}" autoplay muted playsinline></video>`:p[3]?`<img src="${p[3]}" alt="${p[0]}">`:`<div class="ph"></div>`;
 const metaHTML=p=>`<div class="cat">${p[1]}</div><p class="t-blg">${p[2]}</p><a class="lnk" href="#">${p[0]} 자세히 보기 <span class="ar">→</span></a>`;
 pm.innerHTML=pmediaHTML(PRD[0]); pmeta.innerHTML=metaHTML(PRD[0]);
 let pcur=0;
