@@ -287,6 +287,23 @@ img{display:block;max-width:100%}
 @keyframes dbDot{from{transform:scale(0)}to{transform:none}}
 @keyframes dbPop{from{opacity:0;transform:translateY(1.4cqw) scale(.85)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.pview .pv .fx.dbf,.pview .pv .fx.dbd,.pview .pv .fx.dbb{animation:none}}
+/* LABY-COS: 가운데 녹화 시작을 누르면 네 실습실이 동시에 켜지고 녹화 점이 들어옴 (3초 안에 끝남) */
+.pview .pv .fx.lcv{border-radius:1.05cqw;background:rgba(236,236,233,.74);opacity:0;animation:lcVeil .55s ease 1.15s backwards}
+.pview .pv .fx.lcr{overflow:visible;display:flex;align-items:center;justify-content:center;gap:.6cqw;border-radius:9cqw;background:rgba(20,22,26,.74);color:#fff;font:500 1.6cqw/1 var(--font-sans);white-space:nowrap}
+.pview .fx.lcr i{width:.95cqw;height:.95cqw;border-radius:50%;background:#FF4438;animation:lcRec .45s cubic-bezier(.3,1.5,.5,1) 1.2s backwards}
+.pview .pv .fx.lcw{overflow:visible;border-radius:9cqw;border:.4cqw solid #2563EB;opacity:0;animation:lcWave .9s ease-out 1.05s}
+.pview .pv .fx.lcb{overflow:visible;display:grid;place-items:center;border-radius:9cqw;background:#2563EB;color:#fff;font:600 2.7cqw/1 var(--font-sans);letter-spacing:-.02em;white-space:nowrap;box-shadow:0 0 0 .75cqw #fff,0 1cqw 3cqw .5cqw rgba(15,35,90,.3);animation:lcPress .4s ease .8s}
+.pview .fx.lcb span{grid-area:1/1;display:flex;align-items:center;gap:1cqw}
+.pview .fx.lcb span::before{content:"";width:1.5cqw;height:1.5cqw;border-radius:50%;background:#fff}
+.pview .fx.lcb .a{opacity:0;animation:lcOut .25s ease 1.15s backwards}
+.pview .fx.lcb .b{animation:lcIn .35s ease 1.3s backwards}
+@keyframes lcVeil{from{opacity:1}}
+@keyframes lcRec{from{transform:scale(.6);background:#9A9CA0}}
+@keyframes lcWave{from{opacity:.7;transform:none}to{opacity:0;transform:scale(1.35,2.1)}}
+@keyframes lcPress{50%{transform:scale(.92)}}
+@keyframes lcOut{from{opacity:1}}
+@keyframes lcIn{from{opacity:0;transform:translateY(.6cqw)}}
+@media (prefers-reduced-motion:reduce){.pview .pv .fx[class*=" lc"],.pview .fx[class*=" lc"] *,.pview .fx[class*=" lc"] *::before{animation:none!important}}
 .pview .fx.tm{display:grid;place-items:center;background:#0E0F11;color:#fff;font:700 3.75cqw/1 var(--font-sans);font-variant-numeric:tabular-nums;letter-spacing:.05cqw}@keyframes pkb{from{transform:scale(1)}to{transform:scale(1.05)}}
 .pview .pend{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,0);transition:background 1.2s var(--ease)}
 .pview .pend b{color:#fff;font:700 44px/1.2 var(--font-sans);letter-spacing:-1px;opacity:0;transform:translateY(14px);filter:blur(8px);transition:opacity 1s var(--ease) .35s,transform 1s var(--ease) .35s,filter 1s var(--ease) .35s}
@@ -667,7 +684,7 @@ const SOL=[
 ];
 
 const PRD=[
- ['LABY-COS','강의 녹화 장비','교안과 카메라 영상을 동기화해 자동 녹화하는 일체형 강의 녹화기입니다.',IMG.cos],
+ ['LABY-COS','실습 S/W','여러 실습실을 한 번에 녹화하고, 채점과 결과 공개까지 이어 주는 임상술기 프로그램입니다.','img/laby-cos-rooms.jpg',0,'img/thumb-laby-cos.jpg'],
  ['Laby Transfer','AI 제품','강의 음성을 실시간 자막으로 바꾸고 최대 4개 언어로 동시에 번역합니다.','img/transfer-light.jpg',0,'img/thumb-transfer.png'],
  ['이서당 3.0','강의 녹화 장비','학원 강사가 혼자 다섯 단계로 녹화를 끝내는 녹화 키오스크입니다.','img/eseodang-light.jpg',0,'img/thumb-eseodang.png'],
  ['LABY-CMS','녹화와 영상 관리 S/W','여러 강의실의 녹화 영상을 모아 LMS·OCW로 게시하고 한 화면에서 관리합니다.','img/laby-cms.jpg'],
@@ -680,7 +697,7 @@ const PRD=[
 const STATS=[['250','+','도입 고객사'],['150','+','협력 대학'],['117','','공개 구축사례'],['99','','대규모 강의실'],['2015','','설립 연도'],['1','','소프트웨어 1등급','GS ']];
 const CLI=['서울대학교','연세대학교','고려대학교','KAIST','성균관대학교','한양대학교','포항공과대학교','중앙대학교','경희대학교','이화여자대학교','부산대학교','경북대학교','건국대학교','동국대학교','차의과대학교','삼성물산','삼성서울병원','삼성화재연수원','기아자동차','KB국민은행','NH농협','한국중부발전','코스콤','국가공무원인재개발원','서울특별시','경기도청','경기도교육청','고용노동부','보건복지부','대한민국해군'];
 const FT=[['회사소개',['회사 개요','연혁','인증과 특허','고객사','오시는 길']],['솔루션',SOL.map(s=>s.name)],['제품소개',['녹화 장비','녹화와 영상 관리 S/W','실습 S/W','AI 제품','방송과 배포','카메라와 주변기기','카탈로그 내려받기']],['구축사례',['사례 목록','대학','의료','학원','기업과 공공']],['고객지원',['고객센터와 A/S','원격지원','제품 문의','자료실']]];
-const PCAT=[['녹화 장비','LABY-COS · 이서당 3.0'],['녹화와 영상 관리 S/W','LABY-CMS'],['실습 S/W','SIMGO · 디브리핑'],['AI 제품','Laby Transfer · Transfer Duet'],['방송과 배포','LABY CDN'],['카메라와 주변기기','추적 카메라 · 리모컨']];
+const PCAT=[['녹화 장비','이서당 3.0'],['녹화와 영상 관리 S/W','LABY-CMS'],['실습 S/W','LABY-COS · SIMGO · 디브리핑'],['AI 제품','Laby Transfer · Transfer Duet'],['방송과 배포','LABY CDN'],['카메라와 주변기기','추적 카메라 · 리모컨']];
 const SUP=[['고객센터와 A/S','02-6265-3380 · 평일 09–18시'],['원격지원','상담원이 화면을 보며 도와드립니다'],['제품 문의','구성과 견적을 제안합니다'],['자료실','설명서 · 드라이버 · 카탈로그']];
 
 
@@ -871,6 +888,7 @@ const markImg=el=>{if(el&&el.classList.contains('pimg'))setTimeout(()=>el.classL
 const fxBox=(x,y,w,h)=>`left:${x/15.2}%;top:${y/9.52}%;width:${w/15.2}%;height:${h/9.52}%`;
 const fxCopy=(src,cls,x,y,w,h,bg,d)=>`<div class="fx ${cls}" style="${fxBox(x,y,w,h)};background:${bg}"><img src="${src}" alt="" style="left:${-x/w*100}%;top:${-y/h*100}%;width:${152000/w}%;height:${95200/h}%${d?`;animation-delay:${d}s`:''}"></div>`;
 const PFX={
+  'LABY-COS':s=>[[216,147],[768,147],[216,484],[768,484]].map(([x,y],i)=>`<div class="fx lcv" style="${fxBox(x,y,536,321)}"></div><div class="fx lcr" style="${fxBox(x+(i%2?378:18),y+(i>1?261:18),140,42)}"><i></i>실습실 ${i+1}</div>`).join('')+`<div class="fx lcw" style="${fxBox(525,428,470,96)}"></div><div class="fx lcb" style="${fxBox(525,428,470,96)}"><span class="a">녹화 시작</span><span class="b">모든 방 동시 녹화</span></div>`,
   '디브리핑':s=>`<div class="fx dbf" style="${fxBox(290,770,320,8)}"></div><div class="fx dbd" style="${fxBox(596,760,28,28)}"></div><div class="fx dbb" style="${fxBox(325,640,570,96)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M7 12.4l3.4 3.4L17 9" fill="none" stroke="#0A7D5E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>청진 위치, 정확했어요</div>`,
   'Laby Transfer':s=>`<div class="fx up" style="${fxBox(440,172,822,516)}"><img src="img/transfer-sub.jpg" alt="" style="left:0;top:0;width:100%;height:115.504%"></div>`,
   'Transfer Duet':s=>fxCopy(s,'pop',298,634,312,66,'#1C1D21',.3)+fxCopy(s,'pop',1005,132,315,46,'#1C1D21',1.2),
