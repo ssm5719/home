@@ -534,7 +534,7 @@ img{display:block;max-width:100%}
   .hero{position:static}.cover{height:auto;margin:0;padding:var(--sp-section) 0}.stage{position:static;height:auto;opacity:1!important}.tiles{display:none}.after{margin-top:0;border-radius:0;box-shadow:none}.big{transform:none!important;opacity:1!important;filter:none!important}.dot{transform:translate(-50%,-50%) scale(1)!important}.ring rect{stroke-dashoffset:0!important}.hole{opacity:1!important}
 }
 
-/* ---------- 비교안: 첫 화면 큰 영상 하나 ---------- */
+/* ---------- 첫 화면 큰 영상 하나 ---------- */
 .hd .btn{white-space:nowrap;flex:none}
 .hero{padding:104px 24px 24px;max-width:none;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
 .hero h1{margin:0;font:700 clamp(40px,4.2vw,72px)/1.2 var(--font-sans);letter-spacing:-.03em}
@@ -544,18 +544,18 @@ img{display:block;max-width:100%}
 .reel .scr{position:relative;flex:1;border-radius:20px;overflow:hidden;background:#211D19;isolation:isolate}
 .reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block;border-radius:inherit}
 .reel .scr::after{border-radius:inherit;content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,rgba(20,16,12,.86) 0,rgba(20,16,12,.55) 26%,transparent 58%)}
-.words{position:absolute;z-index:2;left:clamp(20px,2.6vw,48px);bottom:88px;text-align:left;color:#fff;display:grid}
-.words .w{grid-area:1/1;align-self:end;opacity:0;transform:translateY(24px);transition:opacity .25s,transform .25s}
-.words .w.on{opacity:1;transform:none;transition:opacity .4s .12s,transform .6s .12s var(--ease)}
-.words strong{display:block;font:700 clamp(48px,min(6.6vw,12vh),120px)/1.1 var(--font-sans);letter-spacing:-.04em}
-.words span{display:block;margin-top:10px;font:500 clamp(15px,1.25vw,21px)/1.5 var(--font-sans);color:rgba(255,255,255,.88)}
-.steps{position:absolute;z-index:3;left:clamp(20px,2.6vw,48px);bottom:22px;display:flex;gap:12px;align-items:flex-end}
-.steps button{color:rgba(255,255,255,.78);font:500 14px/20px var(--font-sans);text-align:left;width:clamp(64px,7vw,120px);padding:10px 0 4px;background:none;border:0;cursor:pointer}
-.steps button.on{color:#fff}.steps i{display:block;height:3px;border-radius:9px;background:rgba(255,255,255,.32);margin-bottom:6px;overflow:hidden}
-.steps b{display:block;height:100%;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:0 0}
-.steps .pz{width:36px;height:36px;padding:0;margin-left:4px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center}
+.reel .words{position:absolute;z-index:2;left:clamp(20px,2.6vw,48px);bottom:88px;text-align:left;color:#fff;display:grid}
+.reel .words .w{grid-area:1/1;align-self:end;opacity:0;transform:translateY(24px);transition:opacity .25s,transform .25s}
+.reel .words .w.on{opacity:1;transform:none;transition:opacity .4s .12s,transform .6s .12s var(--ease)}
+.reel .words strong{display:block;font:700 clamp(48px,min(6.6vw,12vh),120px)/1.1 var(--font-sans);letter-spacing:-.04em}
+.reel .words span{display:block;margin-top:10px;font:500 clamp(15px,1.25vw,21px)/1.5 var(--font-sans);color:rgba(255,255,255,.88)}
+.reel .steps{position:absolute;z-index:3;left:clamp(20px,2.6vw,48px);bottom:22px;display:flex;gap:12px;align-items:flex-end}
+.reel .steps button{color:rgba(255,255,255,.78);font:500 14px/20px var(--font-sans);text-align:left;width:clamp(64px,7vw,120px);padding:10px 0 4px;background:none;border:0;cursor:pointer}
+.reel .steps button.on{color:#fff}.reel .steps i{display:block;height:3px;border-radius:9px;background:rgba(255,255,255,.32);margin-bottom:6px;overflow:hidden}
+.reel .steps b{display:block;height:100%;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:0 0}
+.reel .steps .pz{width:36px;height:36px;padding:0;margin-left:4px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center}
 .pz::before{content:"";width:10px;height:12px;border:solid #fff;border-width:0 3px}.pz.off::before{width:0;height:0;border:solid transparent;border-width:6px 0 6px 10px;border-left-color:#fff;margin-left:2px}
-.steps button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.reel .steps button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .hero .reel .ctas{position:absolute;z-index:3;right:clamp(20px,2.6vw,48px);bottom:28px;margin:0;gap:12px}
 .reel .ctas .btn-out{background:#FAFAF8;color:#1D1D1F;border-color:transparent}
 .ld .reel{opacity:0;transform:translateY(32px)}.reel{transition:opacity .7s .1s var(--ease),transform .9s .1s var(--ease)}
@@ -563,9 +563,22 @@ img{display:block;max-width:100%}
   .hero{padding:92px 16px 20px}.hero h1{font-size:clamp(32px,8.6vw,52px)}.hero h1 .ln{display:block}.hero .sub{margin:8px 0 18px;word-break:keep-all}
   .reel{flex-direction:column;gap:12px}.reel .scr{min-height:380px;border-radius:16px}
   .hero .reel .ctas{position:static;display:grid;grid-template-columns:1fr 1fr;gap:8px}.reel .ctas .btn{padding:0 12px;height:48px;font-size:16px}.reel .ctas .btn-out{background:none;color:inherit;border-color:var(--outline)}
-  .words strong{font-size:clamp(48px,min(14vw,9vh),88px)}.words span{word-break:keep-all}.steps{right:20px;gap:8px}.steps button:not(.pz){flex:1;width:auto;font-size:13px}
+  .reel .words strong{font-size:clamp(48px,min(14vw,9vh),88px)}.reel .words span{word-break:keep-all}.reel .steps{right:20px;gap:8px}.reel .steps button:not(.pz){flex:1;width:auto;font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){.ld .reel{opacity:1;transform:none}}
+
+/* 섹션 폭(sa 12-23): 솔루션 1200→1520, 영상 높이는 1200일 때만큼으로 묶음 / 제품소개는 폭 그대로, 오른쪽 이미지 760→960 */
+@media (min-width:1101px){
+  .sol .wrap{max-width:1640px;padding:0 clamp(24px,4vw,60px)}.sol .inner{max-width:1520px}
+  .sol .zm,.sol .tr{aspect-ratio:auto;height:min(675px,51.75vw)}
+  .sol .db-vid{aspect-ratio:auto;height:min(500px,35vw)}
+  .tr .st0{left:max(0px,calc(50% - 600px));right:max(0px,calc(50% - 600px))}
+  .tr .st1{padding-left:max(7%,calc(50% - 516px));padding-right:max(7%,calc(50% - 516px))}
+  .split.edu .vid{aspect-ratio:885/470}
+  .zm .tv{object-position:50% 15%}
+  .flow-pic{aspect-ratio:auto;height:460px}
+}
+@media (min-width:1600px){.prod-in{grid-template-columns:1fr min(960px,50vw)}}
 </style>
 </head>
 <body class="ld">
