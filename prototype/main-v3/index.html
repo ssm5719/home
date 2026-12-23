@@ -386,7 +386,20 @@ img{display:block;max-width:100%}
 .tr{position:relative;margin-top:48px;aspect-ratio:16/9;border-radius:var(--r-lg);overflow:hidden;background:#0E1213}
 .tr .st{position:absolute;inset:0;opacity:0;transition:opacity .6s var(--ease);pointer-events:none}
 .tr[data-m="0"] .st0,.tr[data-m="1"] .st1,.tr[data-m="2"] .st2{opacity:1;pointer-events:auto}
-.tr .st0 video{width:100%;height:100%;object-fit:contain;transform:translateX(9.6%);-webkit-mask-image:linear-gradient(90deg,transparent 13.6%,#000 21%,#000 79%,transparent 86.4%);mask-image:linear-gradient(90deg,transparent 13.6%,#000 21%,#000 79%,transparent 86.4%)}
+/* 1번 탭: Transfer·Duet·모바일 세 제품을 나란히(sa 12-23). 폭은 칸 기준(cqw) */
+.tr .st0{display:grid;grid-template-columns:43fr 35fr 22fr;background:radial-gradient(70% 75% at 50% 0%,#0B1D33,#0C1113 75%)}
+.tr .st0 figure{position:relative;margin:0;container-type:inline-size;min-width:0}
+.tr .st0 video{position:absolute;height:auto;max-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--ml),#000 var(--mr),transparent 98%),linear-gradient(transparent,#000 var(--mt),#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--ml),#000 var(--mr),transparent 98%),linear-gradient(transparent,#000 var(--mt),#000 84%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+.tr .tf video{--ml:1%;--mr:76%;--mt:14%;width:126cqw;left:6cqw;top:calc(57% - 48.5cqw)}
+.tr .dt video{--ml:9%;--mr:92%;--mt:8%;width:114cqw;left:-13cqw;top:calc(60% - 35.6cqw)}
+.tr .mt video{-webkit-mask-image:none;mask-image:none;width:92cqw;left:2cqw;top:calc(58% - 80cqw)}
+.tr .dt,.tr .mt{mix-blend-mode:lighten}
+.tr .st0 figcaption{position:absolute;left:0;right:0;top:36px;display:grid;gap:4px;justify-items:center;color:#fff;text-align:center}
+.tr figcaption b{display:flex;align-items:center;gap:8px;font:600 20px/28px var(--font-sans);white-space:nowrap}
+.tr figcaption span{font:400 15px/22px var(--font-sans);color:rgba(255,255,255,.72);word-break:keep-all}
+.tr figcaption i{font:500 12px/1 var(--font-sans);padding:5px 8px;border-radius:999px;background:rgba(255,255,255,.16)}
+@media (max-width:1250px){.tr figcaption b{flex-direction:column;gap:4px}}
+@media (max-width:1100px){.tr .st0 figcaption{top:18px}.tr figcaption b{font-size:16px;line-height:22px}.tr figcaption span{font-size:13px;line-height:18px}}
 .tr .st1{display:flex;flex-direction:column;justify-content:center;padding:5% 7%;background:radial-gradient(80% 70% at 50% 0%,#16283a,#0E1213)}
 .tr .src{align-self:center;margin-bottom:28px;padding:10px 20px;border-radius:999px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.85);font:500 17px/1.4 var(--font-sans)}
 .tr .src b{color:var(--accent);font-weight:600;margin-right:8px}
@@ -572,13 +585,20 @@ img{display:block;max-width:100%}
   .sol .wrap{max-width:1640px;padding:0 clamp(24px,4vw,60px)}.sol .inner{max-width:1520px}
   .sol .zm,.sol .tr{aspect-ratio:auto;height:min(675px,51.75vw)}
   .sol .db-vid{aspect-ratio:auto;height:min(500px,35vw)}
-  .tr .st0{left:max(0px,calc(50% - 600px));right:max(0px,calc(50% - 600px))}
   .tr .st1{padding-left:max(7%,calc(50% - 516px));padding-right:max(7%,calc(50% - 516px))}
   .split.edu .vid{aspect-ratio:885/470}
   .zm .tv{object-position:50% 15%}
   .flow-pic{aspect-ratio:auto;height:460px}
 }
 @media (min-width:1600px){.prod-in{grid-template-columns:1fr min(960px,50vw)}}
+@media (max-width:700px){
+  .tr[data-tr]{aspect-ratio:auto;height:560px}
+  .tr .st0{background:#0C1216;grid-template-columns:58fr 42fr;grid-template-rows:47fr 53fr}.tr .tf{grid-column:1/-1}
+  .tr .st0 figcaption{top:14px;gap:2px}.tr figcaption b{font-size:14px;gap:5px}.tr figcaption i{font-size:11px;padding:4px 6px}.tr figcaption span{font-size:12px}
+  .tr .tf video{width:104cqw;left:15cqw;top:calc(59% - 40cqw)}.tr .dt video{top:calc(60% - 35.6cqw)}.tr .mt video{width:88cqw;left:4cqw;top:72px}
+  .tr .st1{padding:20px}.tr .src{margin-bottom:16px;font-size:14px}.tr .mons{grid-template-columns:1fr;gap:10px}.tr .mon{aspect-ratio:auto;height:100px;border-width:4px}.tr .mon .hd{padding:7px 12px 4px}.tr .mon .tx{padding:4px 12px 8px;gap:2px;font-size:14px}.tr .mon .tx span.old{display:none}
+  .tr .rc{width:calc(100% - 32px)}.tr .rc .rh{padding:16px;font-size:15px}.tr .rc .rh small{display:none}.tr .steps{padding:14px 16px 6px;gap:4px}.tr .steps span{font-size:12px;padding:10px 0;white-space:nowrap}.tr .rows{padding:10px 16px 16px}.tr .row{flex-direction:column;align-items:flex-start;padding:14px}.tr .row .fl{justify-content:flex-start}
+}
 </style>
 </head>
 <body class="ld">
@@ -784,7 +804,7 @@ $('#blocks').innerHTML=SOL.map((s,i)=>{
   const tail=`<div class="tailrow"><div class="ref rv"><span class="k">대표 도입</span><span>${s.ref}</span></div><div class="more"><a class="lnk" href="#">솔루션 자세히 보기 <span class="ar">→</span></a></div></div>`;
   let body='';
   const ftx=`<div class="ftx" data-ftx>${s.feats.map(f=>`<p><b>${f[0]}</b><br>${f[1]}</p>`).join('')}</div>`;
-  if(s.layout==='tr') body=`<div class="tr rv" data-tr data-m="0"><div class="st st0"><video src="video/03-translate.mp4" poster="video/03-translate-poster.jpg" muted loop playsinline preload="auto"></video></div><div class="st st1"><div class="src"><b>원문</b><span>오늘은 반도체 소자의 기본 구조부터 살펴보겠습니다.</span></div><div class="mons"><div class="mon"><div class="hd"><span>모니터 1</span><i>English</i></div><div class="tx"><span class="a">Today we&#39;ll start with the basic structure of semiconductor devices.</span><span class="b">The point where P-type and N-type semiconductors meet is called a PN junction.</span></div></div><div class="mon"><div class="hd"><span>모니터 2</span><i>中文</i></div><div class="tx"><span class="a">今天我们先来看看半导体器件的基本结构。</span><span class="b">P型和N型半导体相接的地方叫做PN结。</span></div></div><div class="mon"><div class="hd"><span>모니터 3</span><i>Tiếng Việt</i></div><div class="tx"><span class="a">Hôm nay chúng ta sẽ bắt đầu với cấu trúc cơ bản của linh kiện bán dẫn.</span><span class="b">Nơi bán dẫn loại P và loại N gặp nhau gọi là tiếp giáp PN.</span></div></div><div class="mon"><div class="hd"><span>모니터 4</span><i>日本語</i></div><div class="tx"><span class="a">今日は半導体素子の基本構造から見ていきます。</span><span class="b">P型とN型の半導体が接する部分をPN接合と呼びます。</span></div></div></div></div><div class="st st2"><div class="rc"><div class="rh">음성 녹화가 종료되었습니다.<small>5초 후 처음 화면으로</small></div><div class="steps"><span>종료</span><span>대기</span><span>변환</span><span>생성</span><span>업로드</span></div><div class="rows"><div class="row r3"><div class="nm">반도체공학 3주차<small>진행 중</small></div><div class="fl"><em class="mp">MP3</em><em>자막 KO</em><em>EN</em><em>ZH</em><em>VI</em></div></div><div class="row"><div class="nm">반도체공학 2주차<small>완료 · 2026.09.29</small></div><div class="fl"><em class="mp in">MP3</em><em class="in">자막 KO</em><em class="in">EN</em><em class="in">ZH</em><em class="in">VI</em></div></div></div></div></div></div>${ftx.replace('class="ftx"','class="ftx pick"')}`;
+  if(s.layout==='tr') body=`<div class="tr rv" data-tr data-m="0"><div class="st st0"><figure class="tf"><video src="video/03-translate.mp4" poster="video/03-translate-poster.jpg" muted loop playsinline preload="auto"></video><figcaption><b>Laby Transfer</b><span>강의실 모니터에 4개 언어 자막</span></figcaption></figure><figure class="dt"><video src="video/duet-16x10.mp4" poster="video/duet-16x10.jpg" muted playsinline preload="auto"></video><figcaption><b>Transfer Duet<i>출시 예정</i></b><span>마주 앉은 두 사람의 대화 통역</span></figcaption></figure><figure class="mt"><video src="video/transfer-mobile.mp4" poster="video/transfer-mobile.jpg" muted playsinline preload="auto"></video><figcaption><b>Transfer 모바일<i>출시 예정</i></b><span>휴대폰 하나로 대면 통역</span></figcaption></figure></div><div class="st st1"><div class="src"><b>원문</b><span>오늘은 반도체 소자의 기본 구조부터 살펴보겠습니다.</span></div><div class="mons"><div class="mon"><div class="hd"><span>모니터 1</span><i>English</i></div><div class="tx"><span class="a">Today we&#39;ll start with the basic structure of semiconductor devices.</span><span class="b">The point where P-type and N-type semiconductors meet is called a PN junction.</span></div></div><div class="mon"><div class="hd"><span>모니터 2</span><i>中文</i></div><div class="tx"><span class="a">今天我们先来看看半导体器件的基本结构。</span><span class="b">P型和N型半导体相接的地方叫做PN结。</span></div></div><div class="mon"><div class="hd"><span>모니터 3</span><i>Tiếng Việt</i></div><div class="tx"><span class="a">Hôm nay chúng ta sẽ bắt đầu với cấu trúc cơ bản của linh kiện bán dẫn.</span><span class="b">Nơi bán dẫn loại P và loại N gặp nhau gọi là tiếp giáp PN.</span></div></div><div class="mon"><div class="hd"><span>모니터 4</span><i>日本語</i></div><div class="tx"><span class="a">今日は半導体素子の基本構造から見ていきます。</span><span class="b">P型とN型の半導体が接する部分をPN接合と呼びます。</span></div></div></div></div><div class="st st2"><div class="rc"><div class="rh">음성 녹화가 종료되었습니다.<small>5초 후 처음 화면으로</small></div><div class="steps"><span>종료</span><span>대기</span><span>변환</span><span>생성</span><span>업로드</span></div><div class="rows"><div class="row r3"><div class="nm">반도체공학 3주차<small>진행 중</small></div><div class="fl"><em class="mp">MP3</em><em>자막 KO</em><em>EN</em><em>ZH</em><em>VI</em></div></div><div class="row"><div class="nm">반도체공학 2주차<small>완료 · 2026.09.29</small></div><div class="fl"><em class="mp in">MP3</em><em class="in">자막 KO</em><em class="in">EN</em><em class="in">ZH</em><em class="in">VI</em></div></div></div></div></div></div>${ftx.replace('class="ftx"','class="ftx pick"')}`;
   if(s.layout==='wide') body=`<div class="rv" style="margin-top:48px">${vid(s)}</div>${ftx}`;
   if(s.layout==='pic') body=`<div class="split"><div class="pic rv" data-pic><img src="${s.img}" alt="${s.name} 현장">${s.labels.map(l=>`<span class="lbl" style="left:${l[1]};top:${l[2]}">${l[0]}</span>`).join('')}</div><div class="side">${s.feats.map(feat).join('')}</div></div>`;
   if(s.layout==='zoom') body=`<div class="vid zm rv" data-vid data-zoom data-m="0"><div class="scene"><video class="sv" src="video/01-lecture-track.mp4" poster="video/01-lecture-track-poster.jpg" muted loop playsinline preload="auto"></video><div class="board"><i style="top:22%;width:46%"></i><i style="top:40%;width:62%"></i><i style="top:58%;width:34%"></i></div><div class="desk"></div><div class="prof"></div><div class="frame"></div></div><video class="tv" src="video/01-track-3d.mp4" poster="video/01-track-3d-poster.jpg" muted playsinline preload="auto"></video><div class="quad"><div><video class="qv" src="video/01-lecture-track.mp4" muted loop playsinline preload="auto" style="width:459.99999999999994%;height:459.99999999999994%;left:-108.7%;top:-147.8%"></video><span>강사</span></div><div><video class="qv" src="video/01-lecture-track.mp4" muted loop playsinline preload="auto" style="width:220.00000000000003%;height:220.00000000000003%;left:-57.8%;top:-20.4%"></video><span>PPT 화면</span></div><div><video class="qv" src="video/01-lecture-track.mp4" muted loop playsinline preload="auto" style="width:260.0%;height:260.0%;left:-158.0%;top:-12.4%"></video><span>전자칠판</span></div><div><video class="qv" src="video/01-lecture-track.mp4" muted loop playsinline preload="auto" style="width:100%;height:100%;left:0.0%;top:0.0%"></video><span>강의실 전경</span></div></div><div class="up">강의 녹화 완료 · 자동 게시 중<div class="pb"><i></i></div><small>LMS · OCW에 올리는 중</small></div><div class="tabs"><button class="on" type="button">추적 카메라</button><button type="button">4화면 녹화</button><button type="button">자동 게시</button></div><div class="badge">시안용 움직임 · 실제 영상으로 바뀝니다</div><div class="bar"></div></div>${ftx}`;
@@ -841,7 +861,7 @@ if(zm){const scene=zm.querySelector('.scene'),prof=zm.querySelector('.prof'),fra
 }
 /* 03 번역: 글 3개가 탭, 자동 순환 + 클릭 */
 const trEl=$('[data-tr]');
-if(trEl){const fx=trEl.nextElementSibling,ps=[...fx.children],v=trEl.querySelector('video'),mons=[...trEl.querySelectorAll('.mon')],steps=[...trEl.querySelectorAll('.steps span')],r3=trEl.querySelector('.r3'),ems=[...r3.querySelectorAll('em')];
+if(trEl){const fx=trEl.nextElementSibling,ps=[...fx.children],vs=[...trEl.querySelectorAll('.st0 video')],mons=[...trEl.querySelectorAll('.mon')],steps=[...trEl.querySelectorAll('.steps span')],r3=trEl.querySelector('.r3'),ems=[...r3.querySelectorAll('em')];
   fx.classList.add('sync');let k=0,tm=null,run=0;
   const st1=async id=>{mons.forEach(m=>m.querySelectorAll('span').forEach(x=>x.className=x.className.replace(/ ?(in|old)/g,'')));
     await sleep(400);if(id!==run)return;mons.forEach((m,i)=>setTimeout(()=>m.querySelector('.a').classList.add('in'),i*120));
@@ -851,7 +871,7 @@ if(trEl){const fx=trEl.nextElementSibling,ps=[...fx.children],v=trEl.querySelect
     for(const e of ems){await sleep(220);if(id!==run)return;e.classList.add('in')}
     steps.forEach(x=>x.className='dn');r3.querySelector('small').textContent='완료 · 방금';};
   const set=n=>{k=n;run++;trEl.dataset.m=n;ps.forEach((q,j)=>q.classList.toggle('on',j===n));
-    if(n===0){v.currentTime=0;v.play().catch(()=>{})}else v.pause();
+    vs.forEach(v=>{if(n===0){v.currentTime=0;v.play().catch(()=>{})}else v.pause()});
     if(n===1)st1(run);if(n===2)st2(run);
     clearTimeout(tm);tm=setTimeout(function nx(){if(reduce)return;if(!onScreen(trEl)){tm=setTimeout(nx,800);return}set((k+1)%3)},6000)};
   ps.forEach((q,j)=>q.addEventListener('click',()=>set(j)));
