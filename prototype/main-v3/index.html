@@ -533,6 +533,39 @@ img{display:block;max-width:100%}
   .rv,.ld .hero *,.ld .card,.ld .hd{opacity:1!important;transform:none!important}
   .hero{position:static}.cover{height:auto;margin:0;padding:var(--sp-section) 0}.stage{position:static;height:auto;opacity:1!important}.tiles{display:none}.after{margin-top:0;border-radius:0;box-shadow:none}.big{transform:none!important;opacity:1!important;filter:none!important}.dot{transform:translate(-50%,-50%) scale(1)!important}.ring rect{stroke-dashoffset:0!important}.hole{opacity:1!important}
 }
+
+/* ---------- 비교안: 첫 화면 큰 영상 하나 ---------- */
+.hd .btn{white-space:nowrap;flex:none}
+.hero{padding:104px 24px 24px;max-width:none;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.hero h1{margin:0;font:700 clamp(40px,4.2vw,72px)/1.2 var(--font-sans);letter-spacing:-.03em}
+.hero h1 .ln{display:inline-block;vertical-align:top;padding-bottom:4px}
+.hero .sub{margin:10px 0 24px;font:400 clamp(16px,1.15vw,20px)/1.5 var(--font-sans)}
+.reel{position:relative;flex:1;min-height:400px;display:flex}
+.reel .scr{position:relative;flex:1;border-radius:20px;overflow:hidden;background:#211D19;isolation:isolate}
+.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block;border-radius:inherit}
+.reel .scr::after{border-radius:inherit;content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,rgba(20,16,12,.86) 0,rgba(20,16,12,.55) 26%,transparent 58%)}
+.words{position:absolute;z-index:2;left:clamp(20px,2.6vw,48px);bottom:88px;text-align:left;color:#fff;display:grid}
+.words .w{grid-area:1/1;align-self:end;opacity:0;transform:translateY(24px);transition:opacity .25s,transform .25s}
+.words .w.on{opacity:1;transform:none;transition:opacity .4s .12s,transform .6s .12s var(--ease)}
+.words strong{display:block;font:700 clamp(48px,min(6.6vw,12vh),120px)/1.1 var(--font-sans);letter-spacing:-.04em}
+.words span{display:block;margin-top:10px;font:500 clamp(15px,1.25vw,21px)/1.5 var(--font-sans);color:rgba(255,255,255,.88)}
+.steps{position:absolute;z-index:3;left:clamp(20px,2.6vw,48px);bottom:22px;display:flex;gap:12px;align-items:flex-end}
+.steps button{color:rgba(255,255,255,.78);font:500 14px/20px var(--font-sans);text-align:left;width:clamp(64px,7vw,120px);padding:10px 0 4px;background:none;border:0;cursor:pointer}
+.steps button.on{color:#fff}.steps i{display:block;height:3px;border-radius:9px;background:rgba(255,255,255,.32);margin-bottom:6px;overflow:hidden}
+.steps b{display:block;height:100%;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:0 0}
+.steps .pz{width:36px;height:36px;padding:0;margin-left:4px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center}
+.pz::before{content:"";width:10px;height:12px;border:solid #fff;border-width:0 3px}.pz.off::before{width:0;height:0;border:solid transparent;border-width:6px 0 6px 10px;border-left-color:#fff;margin-left:2px}
+.steps button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.hero .reel .ctas{position:absolute;z-index:3;right:clamp(20px,2.6vw,48px);bottom:28px;margin:0;gap:12px}
+.reel .ctas .btn-out{background:#FAFAF8;color:#1D1D1F;border-color:transparent}
+.ld .reel{opacity:0;transform:translateY(32px)}.reel{transition:opacity .7s .1s var(--ease),transform .9s .1s var(--ease)}
+@media (max-width:1100px){
+  .hero{padding:92px 16px 20px}.hero h1{font-size:clamp(32px,8.6vw,52px)}.hero h1 .ln{display:block}.hero .sub{margin:8px 0 18px;word-break:keep-all}
+  .reel{flex-direction:column;gap:12px}.reel .scr{min-height:380px;border-radius:16px}
+  .hero .reel .ctas{position:static;display:grid;grid-template-columns:1fr 1fr;gap:8px}.reel .ctas .btn{padding:0 12px;height:48px;font-size:16px}.reel .ctas .btn-out{background:none;color:inherit;border-color:var(--outline)}
+  .words strong{font-size:clamp(48px,min(14vw,9vh),88px)}.words span{word-break:keep-all}.steps{right:20px;gap:8px}.steps button:not(.pz){flex:1;width:auto;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){.ld .reel{opacity:1;transform:none}}
 </style>
 </head>
 <body class="ld">
@@ -575,11 +608,16 @@ img{display:block;max-width:100%}
 <main id="top">
   <div class="pinwrap">
   <section class="hero" id="hero">
-    <div class="eyebrow">강의 녹화 · 의료 실습 · AI 번역 · 학원 · 기업 방송</div>
-    <h1 class="t-hero"><span class="ln"><span>녹화부터 번역까지,</span></span><span class="ln"><span>교육 영상의 처음과 끝</span></span></h1>
-    <p class="sub t-blg">녹화 장비부터 영상 관리, AI 번역까지 랩241이 직접 만들고 설치합니다.</p>
-    <div class="ctas"><a class="btn btn-pri" href="#contact">제품 문의하기</a><a class="btn btn-out" href="#solutions">솔루션 보기</a></div>
-    <div class="cards" id="cards"></div>
+    <h1><span class="ln"><span>녹화부터 번역까지,</span></span> <span class="ln"><span>교육 영상의 처음과 끝</span></span></h1>
+    <p class="sub">녹화 장비부터 영상 관리, AI 번역까지 랩241이 직접 만들고 설치합니다.</p>
+    <div class="reel" id="reel">
+      <div class="scr">
+        <video muted loop playsinline preload="auto" aria-hidden="true"></video>
+        <div class="words"><div class="w on"><strong>녹화합니다</strong><span>추적 카메라가 강의하는 사람을 따라갑니다.</span></div><div class="w"><strong>모읍니다</strong><span>녹화가 끝나면 영상이 자동으로 등록됩니다.</span></div><div class="w"><strong>번역합니다</strong><span>말하는 대로 여러 언어 자막이 나옵니다.</span></div><div class="w"><strong>다시 봅니다</strong><span>놓친 수업도 휴대폰으로 이어서 봅니다.</span></div></div>
+        <div class="steps"><button type="button" data-k="0"><i><b></b></i>녹화</button><button type="button" data-k="1"><i><b></b></i>관리</button><button type="button" data-k="2"><i><b></b></i>번역</button><button type="button" data-k="3"><i><b></b></i>다시 보기</button><button type="button" class="pz" id="pz" aria-label="영상 멈추기"></button></div>
+      </div>
+      <div class="ctas"><a class="btn btn-pri" href="#contact">제품 문의하기</a><a class="btn btn-out" href="#solutions">솔루션 보기</a></div>
+    </div>
   </section>
 
   <section class="cover" id="cover">
@@ -703,63 +741,22 @@ const PCAT=[['녹화 장비','이서당 3.0'],['녹화와 영상 관리 S/W','LA
 const SUP=[['고객센터와 A/S','02-6265-3380 · 평일 09–18시'],['원격지원','상담원이 화면을 보며 도와드립니다'],['제품 문의','구성과 견적을 제안합니다'],['자료실','설명서 · 드라이버 · 카탈로그']];
 
 
-/* ---------- 첫 화면 카드 ---------- */
-// 첫 화면 카드 자리(왼쪽부터). sol = 솔루션 번호(0부터), vid = 실제 영상
-const HERO=[
- {sol:0,f:427,ar:'16/9',mt:'8.85%',img:'img/01-lecture.jpg'},
- {sol:1,f:256,ar:'4/5',mt:'2.36%',img:'img/02-medical-corridor.jpg'},
- {sol:2,f:330,ar:'4/3',mt:'4.72%',vid:'video/03-translate.mp4',poster:'video/03-translate-poster.jpg'},
- {sol:3,f:212,ar:'1/1',mt:'11.2%',vid:'video/04-academy-1x1.mp4',poster:'video/04-academy-1x1-poster.jpg'},
- {sol:4,f:427,ar:'16/9',mt:'6.49%'}
-];
-$('#cards').innerHTML=HERO.map(h=>[SOL[h.sol],h,h.sol]).map(([s,h,i])=>`
- <div class="card" data-i="${i}" style="--f:${h.f};--ar:${h.ar};--mt:${h.mt}" tabindex="0" role="button" aria-label="${s.name} 영상 미리보기">
-  <div class="media">${h.vid?`<video src="${h.vid}" poster="${h.poster}" muted loop playsinline preload="auto"></video>`:media(h.img||s.img,'AI 영상 자리<br>'+h.ar.replace('/',':'))}</div>
-  <div class="tag"><b>${s.no}</b>${s.name}</div>
-  <div class="rec">재생 중 <span class="tc">0:00</span> / 0:03</div>
-  <svg class="ring" preserveAspectRatio="none"><rect pathLength="1" x="1" y="1" rx="11" ry="11"/></svg>
- </div>`).join('');
-
-const cardsEl=$('#cards'), cards=$$('.card');
-/* 카드 잇는 곡선 + 흐르는 빛 점 */
-const NS='http://www.w3.org/2000/svg',lk=document.createElementNS(NS,'svg');lk.setAttribute('class','links');cardsEl.prepend(lk);
-let lkPaths=[],lkNodes=[],lkPk=null;
-function drawLinks(){lk.innerHTML='';lkPaths=[];lkNodes=[];
-  const pts=cards.map(c=>({x:c.offsetLeft+c.offsetWidth/2,y:c.offsetTop+c.offsetHeight}));
-  for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],dy=Math.max(a.y,b.y)+70;
-    const p=document.createElementNS(NS,'path');p.setAttribute('d',`M${a.x},${a.y} C${a.x},${dy} ${b.x},${dy} ${b.x},${b.y}`);lk.appendChild(p);lkPaths.push(p)}
-  pts.forEach(q=>{const n=document.createElementNS(NS,'circle');n.setAttribute('class','nd');n.setAttribute('cx',q.x);n.setAttribute('cy',q.y);n.setAttribute('r',4);lk.appendChild(n);lkNodes.push(n)});
-  lkPk=document.createElementNS(NS,'circle');lkPk.setAttribute('class','pk');lkPk.setAttribute('r',4.5);lk.appendChild(lkPk);
-  if(cur>=0)lkNodes[cur].classList.add('on')}
-function travel(i){const p=lkPaths[i];if(!p||reduce)return;const L=p.getTotalLength(),t0=performance.now(),D=700;
-  p.classList.add('on');lkPk.style.opacity=1;
-  (function f(n){const k=Math.min((n-t0)/D,1),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,pt=p.getPointAtLength(L*e);
-    lkPk.setAttribute('cx',pt.x);lkPk.setAttribute('cy',pt.y);if(k<1)requestAnimationFrame(f);else{lkPk.style.opacity=0;setTimeout(()=>p.classList.remove('on'),600)}})(t0)}
-new ResizeObserver(drawLinks).observe(cardsEl);
-function fitRings(){cards.forEach(c=>{const r=c.querySelector('rect'),w=c.clientWidth,h=c.clientHeight;c.querySelector('svg').setAttribute('viewBox',`0 0 ${w} ${h}`);r.setAttribute('width',w-2);r.setAttribute('height',h-2)})}
-const ro=new ResizeObserver(fitRings); ro.observe(cardsEl);
-
-let cur=-1,timer=null,tick=null,hovering=false;
-function play(i){
-  cards.forEach(c=>{c.classList.remove('play');const r=c.querySelector('rect');r.style.animation='none';r.getBoundingClientRect();r.style.animation=''});
-  const prev=cur; clearInterval(tick); cur=i;
-  lkNodes.forEach((n,j)=>n.classList.toggle('on',j===i)); if(prev>=0&&i===prev+1)travel(prev);
-  if(i<0){cardsEl.classList.remove('active');cards.forEach(x=>x.querySelector('video')?.pause());return}
-  const c=cards[i]; c.classList.add('play'); cardsEl.classList.add('active');
-  cards.forEach(x=>{const v=x.querySelector('video');if(v&&x!==c)v.pause()});
-  const v=c.querySelector('video'); if(v){v.currentTime=0;v.play().catch(()=>{})}
-  const tc=c.querySelector('.tc'); let t=0; tc.textContent='0:00';
-  tick=setInterval(()=>{t++;tc.textContent='0:0'+Math.min(t,3)},1000);
-}
-function auto(){clearTimeout(timer);if(hovering||reduce)return;timer=setTimeout(()=>{play((cur+1)%cards.length);auto()},cur<0?600:3000)}
-cards.forEach((c,i)=>{
-  c.addEventListener('mouseenter',()=>{hovering=true;clearTimeout(timer);play(i)});
-  c.addEventListener('focus',()=>{hovering=true;clearTimeout(timer);play(i)});
-  c.addEventListener('mouseleave',()=>{hovering=false;auto()});
-  c.addEventListener('blur',()=>{hovering=false;auto()});
-  c.addEventListener('click',()=>document.getElementById('sol-'+c.dataset.i).scrollIntoView({behavior:'smooth'}));
-});
-
+/* ---------- 첫 화면 큰 영상 ---------- */
+// 영상 한 편(10초) 안에 장면 4개가 2.5초씩. 글자는 재생 위치에 맞춰 바뀜 → 영상 파일만 바꿔도 그대로 동작
+const REEL={wide:'video/hero-reel.mp4',tall:'video/hero-reel-m.mp4',len:2.5};
+const rv=$('#reel video'),rw=$$('#reel .w'),rs=$$('#reel .steps button[data-k]'),pz=$('#pz'),tallQ=matchMedia('(max-width:1100px) and (orientation:portrait)');
+function srcReel(){const f=tallQ.matches?REEL.tall:REEL.wide;rv.poster=f.replace('.mp4','.jpg');rv.src=f;if(!reduce&&!pz.classList.contains('off'))rv.play().catch(()=>{})}
+let rk=-1;
+function reelFrame(){const t=rv.currentTime,n=rw.length,k=Math.min(n-1,Math.floor(t/REEL.len));
+  if(k!==rk){rk=k;rw.forEach((e,i)=>e.classList.toggle('on',i===k));rs.forEach((e,i)=>e.classList.toggle('on',i===k))}
+  rs.forEach((e,i)=>e.querySelector('b').style.transform=`scaleX(${i<k?1:i>k?0:Math.min(1,t/REEL.len-k).toFixed(3)})`)}
+(function lp(){if(!rv.paused)reelFrame();requestAnimationFrame(lp)})();
+rv.addEventListener('seeked',reelFrame);
+const pzSet=off=>{pz.classList.toggle('off',off);pz.setAttribute('aria-label',off?'영상 재생하기':'영상 멈추기')};
+pz.addEventListener('click',()=>{if(rv.paused){pzSet(false);rv.play()}else{pzSet(true);rv.pause()}});
+rs.forEach((b,i)=>b.addEventListener('click',()=>{rv.currentTime=i*REEL.len+.45}));
+if(reduce)pzSet(true);
+tallQ.addEventListener('change',srcReel);srcReel();
 
 /* ---------- 숫자 띠 ---------- */
 $('#stats').innerHTML=STATS.map(s=>`<div class="stat rv"><span class="t-stat">${s[3]||''}<span class="num" data-to="${s[0]}">${s[0]}</span>${s[1]}</span><span class="t-lmd">${s[2]}</span></div>`).join('');
@@ -1037,7 +1034,7 @@ function tickC(now){loop=0;const dt=lastT?Math.min(.05,(now-lastT)/1000):0;lastT
 if(!reduce){pinHero();buildTiles();pCur=pTgt=target();render(pCur);addEventListener('scroll',coverFrame,{passive:true});addEventListener('resize',()=>{pinHero();buildTiles();pCur=pTgt=target();render(pCur)});}
 
 /* ---------- 시작 ---------- */
-requestAnimationFrame(()=>{document.body.classList.remove('ld');setTimeout(()=>{document.body.classList.add('booted');fitRings();auto()},1500)});
+requestAnimationFrame(()=>{document.body.classList.remove('ld');setTimeout(()=>{document.body.classList.add('booted');},1500)});
 }
 </script>
 </body>
