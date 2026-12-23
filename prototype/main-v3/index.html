@@ -284,6 +284,15 @@ img{display:block;max-width:100%}
 .pview .pv .fx.es .btn-in::before{content:"";position:absolute;inset:0;background:url(img/es/es-5.webp) 0 92.82%/100% auto no-repeat;animation:esUp .6s cubic-bezier(.3,1.25,.5,1) 4.85s both}@keyframes esUp{from{transform:translateY(70%);opacity:0}}
 .pview .pv .fx.es i{position:absolute;width:15%;aspect-ratio:1;margin:-7.5% 0 0 -7.5%;border-radius:50%;background:rgba(255,255,255,.42);box-shadow:0 0 0 .12cqw rgba(255,255,255,.75);opacity:0;animation:esTap .55s ease-out 2.45s}
 .pview .pv .fx.es i+i{animation-delay:3.95s}@keyframes esTap{0%{opacity:0;transform:scale(1.5)}35%{opacity:1;transform:scale(.8)}100%{opacity:0;transform:scale(1.35)}}
+/* 완료 화면 옆 말풍선: Transfer Duet 말풍선과 같은 모양 */
+.pview .pv .fx.esb{overflow:visible;display:flex;flex-direction:column;justify-content:center;gap:.68cqw;padding:0 1.05cqw;border-radius:1cqw;background:#1C1D21;border:.07cqw solid #3D5F8F;color:#fff;box-shadow:0 .7cqw 1.9cqw rgba(20,22,28,.3);transform-origin:0 60%;animation:esPop .55s cubic-bezier(.3,1.3,.5,1) 4.75s both}@keyframes esPop{from{opacity:0;transform:translateY(12%) scale(.86)}}
+.pview .fx.esb b{font:600 1.62cqw/1.1 var(--font-sans);letter-spacing:-.02em;white-space:nowrap}
+.pview .fx.esb span{display:flex;align-items:center;gap:.45cqw;font:500 .98cqw/1 var(--font-sans);color:#A9ACB3;white-space:nowrap}
+.pview .fx.esb svg{width:1.5cqw;height:1.5cqw;flex:none}
+.pview .fx.esb em{margin-left:auto;display:flex;align-items:center;gap:.18cqw;font-style:normal;color:#6CB0FF}
+.pview .fx.esb em i{width:.17cqw;height:.9cqw;border-radius:1cqw;background:currentColor;animation:esBar .9s ease-in-out infinite alternate}
+.pview .fx.esb em i:nth-of-type(2){animation-delay:-.35s}.pview .fx.esb em i:nth-of-type(3){animation-delay:-.7s;margin-right:.3cqw}@keyframes esBar{from{transform:scaleY(.35)}}
+@media (prefers-reduced-motion:reduce){.pview .pv .fx.esb,.pview .fx.esb em i{animation:none}}
 @media (prefers-reduced-motion:reduce){.pview .pimg .kb.esz,.pview .pv .fx.es *,.pview .pv .fx.es *::before{animation:none!important}.pview .pimg .kb.esz{transform:scale(1.58)}.pview .pv .fx.es img:nth-of-type(5){opacity:1}}
 /* 디브리핑: 재생 막대가 교수의 멘트가 남은 순간까지 흐르면 말풍선이 떠오름 (3초 안에 끝남) */
 .pview .pv .fx.dbf{overflow:visible;border-radius:9cqw;background:#0A7D5E;transform-origin:left;animation:dbFill 1.3s cubic-bezier(.4,.1,.3,1) .3s both}
@@ -930,7 +939,7 @@ const PFX={
   '디브리핑':s=>`<div class="fx dbf" style="${fxBox(290,770,320,8)}"></div><div class="fx dbd" style="${fxBox(596,760,28,28)}"></div><div class="fx dbb" style="${fxBox(325,640,570,96)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M7 12.4l3.4 3.4L17 9" fill="none" stroke="#0A7D5E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>청진 위치, 정확했어요</div>`,
   'Laby Transfer':s=>`<div class="fx up" style="${fxBox(440,172,822,516)}"><img src="img/transfer-sub.jpg" alt="" style="left:0;top:0;width:100%;height:115.504%"></div>`,
   'Transfer Duet':s=>fxCopy(s,'pop',298,634,312,66,'#1C1D21',.3)+fxCopy(s,'pop',1005,132,315,46,'#1C1D21',1.2),
-  '이서당 3.0':s=>`<div class="fx es" style="${fxBox(593,122,330,585)}">${[1,2,3,4,5].map(n=>`<img src="img/es/es-${n}.webp" alt="">`).join('')}<div class="btn-in" style="left:0;top:84%;width:100%;height:9.5%"></div><i style="left:73%;top:87.3%"></i><i style="left:68%;top:56.8%"></i></div>`
+  '이서당 3.0':s=>`<div class="fx es" style="${fxBox(593,122,330,585)}">${[1,2,3,4,5].map(n=>`<img src="img/es/es-${n}.webp" alt="">`).join('')}<div class="btn-in" style="left:0;top:84%;width:100%;height:9.5%"></div><i style="left:73%;top:87.3%"></i><i style="left:68%;top:56.8%"></i></div><div class="fx esb" style="${fxBox(911,470,266,86)}"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2F6BEB"/><path d="M12 17V7.5M7.8 11.4L12 7.2l4.2 4.2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>클라우드러닝<em><i></i><i></i><i></i>45%</em></span><b>자동 영상 전송 중</b></div>`
 };
 const pmediaHTML=p=>p[4]?`<div class="pv"><video src="${p[4]}" poster="${p[3]}" autoplay muted playsinline></video></div>`:p[3]?`<div class="pv pimg"><div class="kb${p[0]==='이서당 3.0'?' esz':''}"><img src="${p[3]}" alt="${p[0]}">${PFX[p[0]]?PFX[p[0]](p[3]):''}</div></div>`:`<div class="ph"></div>`;
 const metaHTML=p=>`<div class="cat">${p[1]}</div><p class="t-blg">${p[2]}</p><a class="lnk" href="#">${p[0]} 자세히 보기 <span class="ar">→</span></a>`;
