@@ -262,6 +262,9 @@ img{display:block;max-width:100%}
 .plist .th img,.plist .th .ph{width:100%;height:100%;object-fit:cover}
 .pview{position:sticky;top:120px}
 .pview .media{position:relative;aspect-ratio:760/476;border-radius:var(--r-lg);overflow:hidden;background:var(--surface-muted)}
+/* 이미지 전체가 제품 페이지 링크. PC에서는 아래 자세히 보기 링크를 숨김(왼쪽 화살표와 겹침) */
+.pview .pshot{position:relative}.pview .pgo{position:absolute;inset:0;z-index:2;border-radius:var(--r-lg)}
+@media (min-width:1101px){.pview .meta .lnk{display:none}.pview .meta p{margin-bottom:0}}
 .pview .media>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s var(--ease),transform .8s var(--ease)}
 .pview .media .out{opacity:0;transform:scale(1.04)}
 .pview .pv video,.pview .pv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -711,7 +714,7 @@ img{display:block;max-width:100%}
         <ul class="plist" id="plist"></ul>
       </div>
       <div class="pview rv" style="--d:.15s">
-        <div class="media" id="pmedia"></div>
+        <div class="pshot"><div class="media" id="pmedia"></div><a class="pgo" id="pgo" href="#"></a></div>
         <div class="meta" id="pmeta"></div>
         <div class="pnote">마우스를 올린 제품으로 사진과 설명이 바뀝니다. LABY-COS 외 제품 설명은 시안용 임시 문구입니다.</div>
       </div>
@@ -948,7 +951,8 @@ $$('[data-flow]').forEach(fl=>{const sts=[...fl.querySelectorAll('.st')];const f
 
 /* ---------- 제품 ---------- */
 $('#plist').innerHTML=PRD.map((p,i)=>`<li class="${i?'':'on'}" data-i="${i}"><span class="th">${p[5]||p[3]?`<img src="${p[5]||p[3]}" alt="">`:ph('')}</span><button type="button">${p[0]}</button><a class="go" href="#" aria-label="${p[0]} 자세히 보기" tabindex="-1"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>`).join('');
-const pm=$('#pmedia'),pmeta=$('#pmeta');
+const pm=$('#pmedia'),pmeta=$('#pmeta'),pgo=$('#pgo'),setGo=p=>pgo.setAttribute('aria-label',p[0]+' 자세히 보기');
+pgo.addEventListener('click',e=>{if(pgo.getAttribute('href')==='#')e.preventDefault()}); /* 제품 페이지가 생기기 전까지 맨 위로 튀지 않게 */
 const markImg=el=>{if(el&&el.classList.contains('pimg'))setTimeout(()=>el.classList.add('done'),1700)};
 /* 사진(1520×952) 위 영역을 px로 받아 %로 놓음. 복사본 img는 같은 사진을 영역 기준으로 다시 맞춤 */
 const fxBox=(x,y,w,h)=>`left:${x/15.2}%;top:${y/9.52}%;width:${w/15.2}%;height:${h/9.52}%`;
@@ -965,13 +969,13 @@ const metaHTML=p=>`<div class="cat">${p[1]}</div><p class="t-blg">${p[2]}</p><a 
 /* 영상 끝나기 1.3초 전부터 막·제품명이 올라오고, 영상은 끝까지 재생된 뒤 멈춤 */
 pm.addEventListener('timeupdate',e=>{const v=e.target,w=v.closest&&v.closest('.pv');if(w&&v.duration&&v.currentTime>=v.duration-1.3)w.classList.add('done')},true);
 pm.innerHTML=pmediaHTML(PRD[0]);
-{const pio=new IntersectionObserver(es=>{if(es[0].isIntersecting){pio.disconnect();pm.innerHTML=pmediaHTML(PRD[pcur]);const f=pm.firstElementChild;markImg(f);}},{threshold:.6});pio.observe(pm)} pmeta.innerHTML=metaHTML(PRD[0]);
+{const pio=new IntersectionObserver(es=>{if(es[0].isIntersecting){pio.disconnect();pm.innerHTML=pmediaHTML(PRD[pcur]);const f=pm.firstElementChild;markImg(f);}},{threshold:.6});pio.observe(pm)} pmeta.innerHTML=metaHTML(PRD[0]);setGo(PRD[0]);
 let pcur=0;
 function showP(i){if(i===pcur)return;pcur=i;
   $$('#plist li').forEach((li,j)=>li.classList.toggle('on',j===i));
   const olds=[...pm.children]; const tmp=document.createElement('div'); tmp.innerHTML=pmediaHTML(PRD[i]); const nw=tmp.firstElementChild; nw.classList.add('out'); pm.appendChild(nw); markImg(nw);
   requestAnimationFrame(()=>requestAnimationFrame(()=>{nw.classList.remove('out');olds.forEach(o=>{o.classList.add('out');const v=o.querySelector&&o.querySelector('video');if(v)v.pause();setTimeout(()=>o.remove(),600)})}));
-  pmeta.classList.add('out'); setTimeout(()=>{pmeta.innerHTML=metaHTML(PRD[i]);pmeta.classList.remove('out')},200);
+  setGo(PRD[i]);pmeta.classList.add('out'); setTimeout(()=>{pmeta.innerHTML=metaHTML(PRD[i]);pmeta.classList.remove('out')},200);
 }
 /* 지나가는 이름에 바로 바뀌지 않게 잠깐 머물렀을 때만 바꿈 */
 let pHov;$$('#plist li').forEach((li,i)=>{li.addEventListener('mouseenter',()=>{clearTimeout(pHov);pHov=setTimeout(()=>showP(i),140)});li.addEventListener('mouseleave',()=>clearTimeout(pHov));li.querySelector('.go').addEventListener('mouseenter',()=>clearTimeout(pHov));li.querySelector('button').addEventListener('focus',()=>showP(i));li.querySelector('button').addEventListener('click',()=>showP(i))});
