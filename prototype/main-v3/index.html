@@ -292,7 +292,26 @@ img{display:block;max-width:100%}
 .pview .fx.esb em{margin-left:auto;display:flex;align-items:center;gap:.18cqw;font-style:normal;color:#6CB0FF}
 .pview .fx.esb em i{width:.17cqw;height:.9cqw;border-radius:1cqw;background:currentColor;animation:esBar .9s ease-in-out infinite alternate}
 .pview .fx.esb em i:nth-of-type(2){animation-delay:-.35s}.pview .fx.esb em i:nth-of-type(3){animation-delay:-.7s;margin-right:.3cqw}@keyframes esBar{from{transform:scaleY(.35)}}
-@media (prefers-reduced-motion:reduce){.pview .pv .fx.esb,.pview .fx.esb em i{animation:none}}
+/* 45% → 100%로 올라간 뒤(5.7~7.3초) 말풍선이 "전송 완료"와 초록 체크로 바뀜. 키오스크 화면의 업로드 막대도 같이 참 */
+@property --esn{syntax:'<integer>';inherits:false;initial-value:100}
+.pview .es-n{text-decoration:none;counter-reset:esn var(--esn);font-variant-numeric:tabular-nums;animation:esNum 1.6s cubic-bezier(.45,.1,.4,1) 5.7s both}.pview .es-n::after{content:counter(esn) "%"}@keyframes esNum{from{--esn:45}}
+.pview .pv .fx.esb{animation:esPop .55s cubic-bezier(.3,1.3,.5,1) 4.75s both,esDone .4s ease 7.35s forwards}@keyframes esDone{to{border-color:#2F8F6B}}
+.pview .fx.esb b{display:grid}.pview .fx.esb b>*{grid-area:1/1;font:inherit;color:inherit}
+.pview .fx.esb .t1{animation:esOff .25s ease 7.35s forwards}@keyframes esOff{to{opacity:0;transform:translateY(-35%)}}
+.pview .fx.esb .t2{animation:esOn .4s cubic-bezier(.3,1.2,.5,1) 7.5s both}@keyframes esOn{from{opacity:0;transform:translateY(45%)}}
+.pview .fx.esb em{animation:esGreen .4s ease 7.35s forwards}@keyframes esGreen{to{color:#5BD6A2}}
+.pview .fx.esb em i{animation:esBar .9s ease-in-out infinite alternate,esGone .2s ease 7.3s forwards}@keyframes esGone{to{opacity:0}}
+.pview .fx.esb em i:nth-of-type(2){animation-delay:-.35s,7.3s}.pview .fx.esb em i:nth-of-type(3){animation-delay:-.7s,7.3s}
+.pview .fx.esb svg{overflow:visible}.pview .fx.esb svg *{transform-origin:12px 12px}
+.pview .fx.esb .up{animation:esUpGo .3s ease-in 7.3s forwards}@keyframes esUpGo{to{opacity:0;transform:translateY(-7px)}}
+.pview .fx.esb .ok{fill:#22B07D;animation:esOk .5s cubic-bezier(.3,1.7,.5,1) 7.4s both}@keyframes esOk{from{transform:scale(0)}}
+.pview .fx.esb .rg{fill:none;stroke:#22B07D;stroke-width:1.6;opacity:0;animation:esRing .8s ease-out 7.5s}@keyframes esRing{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.9)}}
+.pview .fx.esb .ck{stroke-dasharray:16;animation:esCk .35s ease-out 7.65s both}@keyframes esCk{from{stroke-dashoffset:16}}
+.pview .pv .fx.es .esu{position:absolute;left:0;top:0;width:100%;height:100%;font:400 .4cqw/1 var(--font-sans);color:#A9ACB3;animation:esIn .01s linear 5.7s both;opacity:0}
+.pview .esu>*{position:absolute;background:#17191C;white-space:nowrap;display:flex;align-items:center}
+.pview .esu .bar{background:#2F6BEB;border-radius:1cqw;transform-origin:0 50%;animation:esFill 1.6s cubic-bezier(.45,.1,.4,1) 5.7s both}@keyframes esFill{from{width:36.1%}}
+.pview .esu .fin{color:#fff;animation:esIn .3s ease 7.35s both;opacity:0}
+@media (prefers-reduced-motion:reduce){.pview .pv .fx.esb,.pview .fx.esb *,.pview .es-n{animation:none!important}.pview .fx.esb .t1,.pview .fx.esb .up,.pview .fx.esb em i{opacity:0}.pview .pv .fx.es .esu,.pview .esu .fin{opacity:1}}
 @media (prefers-reduced-motion:reduce){.pview .pimg .kb.esz,.pview .pv .fx.es *,.pview .pv .fx.es *::before{animation:none!important}.pview .pimg .kb.esz{transform:scale(1.58)}.pview .pv .fx.es img:nth-of-type(5){opacity:1}}
 /* 디브리핑: 재생 막대가 교수의 멘트가 남은 순간까지 흐르면 말풍선이 떠오름 (3초 안에 끝남) */
 .pview .pv .fx.dbf{overflow:visible;border-radius:9cqw;background:#0A7D5E;transform-origin:left;animation:dbFill 1.3s cubic-bezier(.4,.1,.3,1) .3s both}
@@ -939,7 +958,7 @@ const PFX={
   '디브리핑':s=>`<div class="fx dbf" style="${fxBox(290,770,320,8)}"></div><div class="fx dbd" style="${fxBox(596,760,28,28)}"></div><div class="fx dbb" style="${fxBox(325,640,570,96)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M7 12.4l3.4 3.4L17 9" fill="none" stroke="#0A7D5E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>청진 위치, 정확했어요</div>`,
   'Laby Transfer':s=>`<div class="fx up" style="${fxBox(440,172,822,516)}"><img src="img/transfer-sub.jpg" alt="" style="left:0;top:0;width:100%;height:115.504%"></div>`,
   'Transfer Duet':s=>fxCopy(s,'pop',298,634,312,66,'#1C1D21',.3)+fxCopy(s,'pop',1005,132,315,46,'#1C1D21',1.2),
-  '이서당 3.0':s=>`<div class="fx es" style="${fxBox(593,122,330,585)}">${[1,2,3,4,5].map(n=>`<img src="img/es/es-${n}.webp" alt="">`).join('')}<div class="btn-in" style="left:0;top:84%;width:100%;height:9.5%"></div><i style="left:73%;top:87.3%"></i><i style="left:68%;top:56.8%"></i></div><div class="fx esb" style="${fxBox(911,470,266,86)}"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2F6BEB"/><path d="M12 17V7.5M7.8 11.4L12 7.2l4.2 4.2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>클라우드러닝<em><i></i><i></i><i></i>45%</em></span><b>자동 영상 전송 중</b></div>`
+  '이서당 3.0':s=>`<div class="fx es" style="${fxBox(593,122,330,585)}">${[1,2,3,4,5].map(n=>`<img src="img/es/es-${n}.webp" alt="">`).join('')}<div class="btn-in" style="left:0;top:84%;width:100%;height:9.5%"></div><div class="esu"><div style="left:77.78%;top:63.23%;width:15.19%;height:1.88%;justify-content:flex-end"><u class="es-n"></u></div><div class="bar" style="left:7.04%;top:65.62%;width:85.93%;height:0.62%"></div><div class="fin" style="left:6.85%;top:63.12%;width:38.89%;height:2.08%">클라우드러닝에 올렸습니다</div><div class="fin" style="left:6.85%;top:66.67%;width:38.89%;height:1.77%"></div></div><i style="left:73%;top:87.3%"></i><i style="left:68%;top:56.8%"></i></div><div class="fx esb" style="${fxBox(911,470,266,86)}"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2F6BEB"/><path class="up" d="M12 17V7.5M7.8 11.4L12 7.2l4.2 4.2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle class="rg" cx="12" cy="12" r="12"/><circle class="ok" cx="12" cy="12" r="12"/><path class="ck" d="M7 12.4l3.4 3.4L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>클라우드러닝<em><i></i><i></i><i></i><u class="es-n"></u></em></span><b><span class="t1">자동 영상 전송 중</span><span class="t2">전송 완료</span></b></div>`
 };
 const pmediaHTML=p=>p[4]?`<div class="pv"><video src="${p[4]}" poster="${p[3]}" autoplay muted playsinline></video></div>`:p[3]?`<div class="pv pimg"><div class="kb${p[0]==='이서당 3.0'?' esz':''}"><img src="${p[3]}" alt="${p[0]}">${PFX[p[0]]?PFX[p[0]](p[3]):''}</div></div>`:`<div class="ph"></div>`;
 const metaHTML=p=>`<div class="cat">${p[1]}</div><p class="t-blg">${p[2]}</p><a class="lnk" href="#">${p[0]} 자세히 보기 <span class="ar">→</span></a>`;
