@@ -680,7 +680,7 @@ img{display:block;max-width:100%}
     <div class="reel" id="reel">
       <div class="scr">
         <video muted loop playsinline preload="auto" aria-hidden="true"></video>
-        <div class="words"><div class="w on"><strong>녹화합니다</strong><span>추적 카메라가 강의하는 사람을 따라갑니다.</span></div><div class="w"><strong>모읍니다</strong><span>녹화가 끝나면 영상이 자동으로 등록됩니다.</span></div><div class="w"><strong>번역합니다</strong><span>말하는 대로 여러 언어 자막이 나옵니다.</span></div><div class="w"><strong>다시 봅니다</strong><span>놓친 수업도 휴대폰으로 이어서 봅니다.</span></div></div>
+        <div class="words"><div class="w on"><strong>녹화합니다</strong><span>추적 카메라가 강의하는 사람을 따라갑니다.</span></div><div class="w"><strong>모읍니다</strong><span>녹화가 끝나면 영상이 자동으로 등록됩니다.</span></div><div class="w"><strong>번역합니다</strong><span>말하는 대로 여러 언어 자막이 나옵니다.</span></div><div class="w"><strong>다시 봅니다</strong><span>놓친 수업도 집에서 이어서 봅니다.</span></div></div>
         <div class="steps"><button type="button" data-k="0"><i><b></b></i>녹화</button><button type="button" data-k="1"><i><b></b></i>관리</button><button type="button" data-k="2"><i><b></b></i>번역</button><button type="button" data-k="3"><i><b></b></i>다시 보기</button><button type="button" class="pz" id="pz" aria-label="영상 멈추기"></button></div>
       </div>
       <div class="ctas"><a class="btn btn-pri" href="#contact">제품 문의하기</a><a class="btn btn-out" href="#solutions">솔루션 보기</a></div>
@@ -810,7 +810,7 @@ const SUP=[['고객센터와 A/S','02-6265-3380 · 평일 09–18시'],['원격�
 
 /* ---------- 첫 화면 큰 영상 ---------- */
 // 영상 한 편(10초) 안에 장면 4개가 2.5초씩. 글자는 재생 위치에 맞춰 바뀜 → 영상 파일만 바꿔도 그대로 동작
-const REEL={wide:'video/hero-reel.mp4',tall:'video/hero-reel-m.mp4',len:2.5};
+const REEL={wide:'video/hero-reel.mp4?v=3',tall:'video/hero-reel-m.mp4?v=3',len:2.5};
 const rv=$('#reel video'),rw=$$('#reel .w'),rs=$$('#reel .steps button[data-k]'),pz=$('#pz'),tallQ=matchMedia('(max-width:1100px) and (orientation:portrait)');
 function srcReel(){const f=tallQ.matches?REEL.tall:REEL.wide;rv.poster=f.replace('.mp4','.jpg');rv.src=f;if(!reduce&&!pz.classList.contains('off'))rv.play().catch(()=>{})}
 let rk=-1;
