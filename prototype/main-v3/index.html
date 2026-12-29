@@ -810,7 +810,7 @@ const SUP=[['고객센터와 A/S','02-6265-3380 · 평일 09–18시'],['원격�
 
 /* ---------- 첫 화면 큰 영상 ---------- */
 // 영상 한 편(10초) 안에 장면 4개가 2.5초씩. 글자는 재생 위치에 맞춰 바뀜 → 영상 파일만 바꿔도 그대로 동작
-const REEL={wide:'video/hero-reel.mp4?v=3',tall:'video/hero-reel-m.mp4?v=3',len:2.5};
+const REEL={wide:'video/hero-reel.mp4?v=4',tall:'video/hero-reel-m.mp4?v=4',len:2.5};
 const rv=$('#reel video'),rw=$$('#reel .w'),rs=$$('#reel .steps button[data-k]'),pz=$('#pz'),tallQ=matchMedia('(max-width:1100px) and (orientation:portrait)');
 function srcReel(){const f=tallQ.matches?REEL.tall:REEL.wide;rv.poster=f.replace('.mp4','.jpg');rv.src=f;if(!reduce&&!pz.classList.contains('off'))rv.play().catch(()=>{})}
 let rk=-1;
